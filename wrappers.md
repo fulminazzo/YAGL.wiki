@@ -185,6 +185,13 @@ Example:
 Sound sound = new Sound("entity_cat_ambient", 1.0f, 2.0f, "ambient");
 ```
 
+You cannot directly convert a YAGL Sound to Bukkit, but you can play it for players.
+To do so, you can use functions from
+[WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/WrappersAdapter.java):
+- `playSound(Player, Location, Sound)`: plays the specified sound for the player at the given location;
+- `playCustomSound(Player, Location, Sound)`: contrary to its normal variant, this function allows to play a sounds for the player **WITHOUT** checking it first.
+This means that, if the sound is invalid, no exception will be thrown.
+
 ### Particle
 [Particles](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/Particle.java)
 cannot be directly created, but instead they can be chosen from
