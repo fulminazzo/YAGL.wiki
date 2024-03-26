@@ -153,6 +153,11 @@ Example:
 Enchantment enchantment = new Enchantment("sharpness", 3);  
 ```
 
+To convert from and to Bukkit, you can use functions from 
+[WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/WrappersAdapter.java):
+- `enchantToWEnchant(Enchantment, int)`: allows to convert a Bukkit enchantment and a level to a YAGL Enchantment;
+- `wEnchantToEnchant(Enchantment)`: allows to convert a YAGL enchantment by returning a tuple with the corresponding Bukkit enchantment and the level.
+
 ### PotionEffect
 The [PotionEffect](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/PotionEffect.java)
 class allows to create a wrapper for a potion effect.
