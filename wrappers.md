@@ -43,7 +43,7 @@ Here are all the accepted ones:
 - the **name** of the sound (**mandatory**);
 - its **volume** (**optional**, by default `1.0`). 
 The volume on vanilla Minecraft is limited between `0.0` (the **quietest**) and `1.0` (the **loudest**).
-Inputting higher values will make farther players to hear the sound as if they were near its source;
+Inputting higher values will make farther players hear the sound as if they were near its source;
 - its **pitch** (**optional**, by default `1.0`).
 The pitch on vanilla Minecraft is limited between `0.0` (the **slowest**) and `2.0` (the **fastest**).
 It defines the speed at which the sound will be played;
@@ -132,7 +132,7 @@ particle:
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
 which is totally independent of any platform.
 If you want to store or load data on files, you will need to import the [serializer module](../tree/main/wrappers/serializer)
-and use `WrappersYAGLParser#addAllParsers` **JUST ONCE** before starting any IO operation.
+and use `WrappersYAGLParser#addAllParsers()` **JUST ONCE** before starting any IO operation.
 Any reference to **bukkit** requires the [bukkit module](../tree/main/wrappers/bukkit) imported.
 
 | **Table of contents**         |
@@ -186,7 +186,7 @@ To create one, a `ParticleType#createParticle()` method is provided.
 The majority of the types will not allow an option to be passed to the `ParticleType#createParticle(ParticleOption)` method.
 However, some can have optional parameters passed that will change their default behaviour.
 To do so, a [ParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleOption.java)
-class is provided, which allows many implementations.
+class is provided with many implementations.
 
 Here are a full list of particles allowing options with examples:
 - `REDSTONE`, requires a [DustParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/DustParticleOption.java) with two parameters:
