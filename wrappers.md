@@ -199,6 +199,16 @@ cannot be directly created, but instead they can be chosen from
 (**Minecraft 1.13+**).
 To create one, a `ParticleType#createParticle()` method is provided.
 
+There are many functions to convert YAGL Particle to Bukkit in
+[WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/WrappersAdapter.java):
+- `wParticleToParticle(Particle)`: converts the given YAGL particle to a tuple containing the corresponding Bukkit particle and its particle option (if specified, see below for more);
+- `spawnParticle(Player, Particle, Location, int, double, double, double)`: spawns the given YAGL particle for the specified player at the given location with the given parameters (count and offset).
+  There is also a counterpart with no offsets required;
+- `spawnParticle(Player, Particle, double, double, double, int, double, double, double)`: constructs a new location from the player current world and the given _x_, _y_, _z_ values.
+  Then, invokes the previous function;
+- `spawnParticle(Player, World, Location, int, double, double, double)`: like its Player counterpart, but for the whole world;
+- `spawnParticle(Player, World, double, double, double, int, double, double, double)`: like its Player counterpart, but for the whole world.
+
 #### Special types of particles
 The majority of the types will not allow an option to be passed to the `ParticleType#createParticle(ParticleOption)` method.
 However, some can have optional parameters passed that will change their default behaviour.
