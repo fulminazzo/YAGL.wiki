@@ -155,8 +155,8 @@ Enchantment enchantment = new Enchantment("sharpness", 3);
 
 To convert from and to Bukkit, you can use functions from 
 [WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/WrappersAdapter.java):
-- `enchantToWEnchant(Enchantment, int)`: allows to convert a Bukkit enchantment and a level to a YAGL Enchantment;
-- `wEnchantToEnchant(Enchantment)`: allows to convert a YAGL enchantment by returning a tuple with the corresponding Bukkit enchantment and the level.
+- `enchantToWEnchant(Enchantment, int)`: allows to convert a **Bukkit** enchantment and a level to a **YAGL** Enchantment;
+- `wEnchantToEnchant(Enchantment)`: allows to convert a **YAGL** enchantment by returning a tuple with the corresponding **Bukkit** enchantment and the level.
 
 ### PotionEffect
 The [PotionEffect](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/PotionEffect.java)
@@ -171,8 +171,8 @@ PotionEffect potionEffect = new PotionEffect("strength", 2, 2, false, true);
 
 To convert from and to Bukkit, you can use functions from
 [WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/WrappersAdapter.java):
-- `potionEffectToWPotionEffect(PotionEffect)`: allows to convert a Bukkit PotionEffect to a YAGL PotionEffect;
-- `wPotionEffectToPotionEffect(PotionEffect)`: allows to convert a YAGL PotionEffect to a Bukkit PotionEffect;
+- `potionEffectToWPotionEffect(PotionEffect)`: allows to convert a **Bukkit** PotionEffect to a **YAGL** PotionEffect;
+- `wPotionEffectToPotionEffect(PotionEffect)`: allows to convert a **YAGL** PotionEffect to a **Bukkit** PotionEffect;
 
 ### Sound
 The [Sound](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Sound.java)
@@ -185,7 +185,7 @@ Example:
 Sound sound = new Sound("entity_cat_ambient", 1.0f, 2.0f, "ambient");
 ```
 
-You cannot directly convert a YAGL Sound to Bukkit, but you can play it for players.
+You cannot directly convert a **YAGL** Sound to Bukkit, but you can play it for players.
 To do so, you can use functions from
 [WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/WrappersAdapter.java):
 - `playSound(Player, Location, Sound)`: plays the specified sound for the player at the given location;
@@ -199,15 +199,15 @@ cannot be directly created, but instead they can be chosen from
 (**Minecraft 1.13+**).
 To create one, a `ParticleType#createParticle()` method is provided.
 
-There are many functions to convert YAGL Particle to Bukkit in
+There are many functions to convert **YAGL** Particle to **Bukkit** in
 [WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/WrappersAdapter.java):
-- `wParticleToParticle(Particle)`: converts the given YAGL particle to a tuple containing the corresponding Bukkit particle and its particle option (if specified, see below for more);
-- `spawnParticle(Player, Particle, Location, int, double, double, double)`: spawns the given YAGL particle for the specified player at the given location with the given parameters (count and offset).
+- `wParticleToParticle(Particle)`: converts the given **YAGL** particle to a tuple containing the corresponding **Bukkit** particle and its particle option (if specified, see below for more);
+- `spawnParticle(Player, Particle, Location, int, double, double, double)`: spawns the given **YAGL** particle for the specified player at the given location with the given parameters (count and offset).
   There is also a counterpart with no offsets required;
-- `spawnParticle(Player, Particle, double, double, double, int, double, double, double)`: constructs a new location from the player current world and the given _x_, _y_, _z_ values.
+- `spawnParticle(Player, Particle, double, double, double, int, double, double, double)`: constructs a new _Location_ from the player current world and the given _x_, _y_, _z_ values.
   Then, invokes the previous function;
-- `spawnParticle(Player, World, Location, int, double, double, double)`: like its Player counterpart, but for the whole world;
-- `spawnParticle(Player, World, double, double, double, int, double, double, double)`: like its Player counterpart, but for the whole world.
+- `spawnParticle(Player, World, Location, int, double, double, double)`: like its _Player_ counterpart, but for the whole world;
+- `spawnParticle(Player, World, double, double, double, int, double, double, double)`: like its _Player_ counterpart, but for the whole world.
 
 #### Special types of particles
 The majority of the types will not allow an option to be passed to the `ParticleType#createParticle(ParticleOption)` method.
