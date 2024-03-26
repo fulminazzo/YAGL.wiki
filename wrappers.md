@@ -175,4 +175,57 @@ Example:
 Sound sound = new Sound("entity_cat_ambient", 1.0f, 2.0f, "ambient");
 ```
 
-# Particle
+### Particle
+[Particles](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/Particle.java)
+cannot be directly created, but instead they can be chosen from
+[ParticleType](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleType.java)
+(**Minecraft 1.13+**).
+To create one, a `ParticleType#createParticle()` method is provided.
+
+#### Special types of particles
+The majority of the types will not allow an option to be passed to the `ParticleType#createParticle(ParticleOption)` method.
+However, some can have optional parameters passed that will change their default behaviour.
+To do so, a [ParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleOption.java)
+class is provided, which allows many implementations.
+
+Here are a full list of particles allowing options with examples:
+- `REDSTONE`, requires a [DustParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/DustParticleOption.java) with two parameters:
+  - the [Color](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/Color.java) of the particle, either with `Color#fromARGB(String)` or by one of the default values:
+    _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_, _FUCHSIA_, _PURPLE_, _ORANGE_;
+  - the size of the particle as a float.
+```java
+Particle particle = ParticleType.REDSTONE.createParticle(new DustParticleOption(Color.fromARGB("#FFFF00AA"), 2.0f));
+```
+- `BLOCK_CRACK`, requires a [BlockDataOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/BlockDataOption.java),
+specifying either the material and the nbt, or both in the format `<material>[<nbt>]`:
+```java
+Particle particle = ParticleType.BLOCK_CRACK.createParticle(new BlockDataOption("oak_log[axis=y]"));
+```
+- `BLOCK_DUST`, requires a [BlockDataOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/BlockDataOption.java),
+  specifying either the material and the nbt, or both in the format `<material>[<nbt>]`:
+```java
+Particle particle = ParticleType.BLOCK_DUST.createParticle(new BlockDataOption("oak_log[axis=y]"));
+```
+- `FALLING_DUST`, requires a [BlockDataOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/BlockDataOption.java),
+  specifying either the material and the nbt, or both in the format `<material>[<nbt>]`:
+```java
+Particle particle = ParticleType.FALLING_DUST.createParticle(new BlockDataOption("oak_log[axis=y]"));
+```
+- `DUST_COLOR_TRANSITION`, requires a [DustTransitionParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/DustTransitionParticleOption.java) with two parameters:
+  - the starting [Color](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/Color.java) of the particle, either with `Color#fromARGB(String)` or by one of the default values:
+    _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_, _FUCHSIA_, _PURPLE_, _ORANGE_;
+  - the ending [Color](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/Color.java);
+  - the size of the particle as a float.
+```java
+Particle particle = ParticleType.REDSTONE.createParticle(new DustTransitionParticleOption(Color.RED, Color.BLUE, 12f));
+```
+- `SCULK_CHARGE`, requires a [PrimitiveParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/PrimitiveParticleOption.java)
+with a float as argument:
+```java
+Particle particle = ParticleType.SCULK_CHARGE.createParticle(new PrimitiveParticleOption(3.0f));
+```
+- `SHRIEK`, requires a [PrimitiveParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/PrimitiveParticleOption.java)
+with an integer as argument:
+```java
+Particle particle = ParticleType.SHRIEK.createParticle(new PrimitiveParticleOption(3));
+```
