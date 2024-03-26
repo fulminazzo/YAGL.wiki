@@ -59,4 +59,71 @@ categorized-sound: "villager_happy:1.0:2.0:hostiles"
 ```
 
 ### Particles
+**Particles** can be specified simply by their **name**.
+
+```yaml
+simple-particle: 
+  type: FLAME
+simple-optionable-particle: 
+  type: REDSTONE # Even though REDSTONE accepts an option, it is NOT required. 
+```
+
 #### Special types of particles
+As anticipated, some particles can have **specific options** that will change their **behaviour**.
+These are particle specific, and **should not be mixed** with others, as they can be either **ignored** or cause **errors**.
+
+Here are a full list with examples:
+- `REDSTONE`, two options can be specified:
+  - the color of the particle, either in [HEX format](https://g.co/kgs/vaHQ1re) or by one of the default values:
+  _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_, _FUCHSIA_, _PURPLE_, _ORANGE_;
+  - the size of the particle (appending an _f_ to a decimal number).
+```yaml
+particle:
+  type: REDSTONE
+  option:
+    color: RED
+    size: 4.0f 
+```
+- `BLOCK_CRACK`, it allows a **block** to be specified and, optionally, its **nbt tags** in square brackets.
+```yaml
+particle:
+  type: BLOCK_CRACK
+  option: oak_log[axis=y]  
+```
+- `BLOCK_DUST`, it allows a **block** to be specified and, optionally, its **nbt tags** in square brackets.
+```yaml
+particle:
+  type: BLOCK_DUST
+  option: oak_log[axis=y]  
+```
+- `FALLING_DUST`, it allows a **block** to be specified and, optionally, its **nbt tags** in square brackets.
+```yaml
+particle:
+  type: FALLING_DUST
+  option: oak_log[axis=y]  
+```
+- `DUST_COLOR_TRANSITION`, three options can be specified:
+    - the color to start from, either in [HEX format](https://g.co/kgs/vaHQ1re) or by one of the default values:
+      _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_, _FUCHSIA_, _PURPLE_, _ORANGE_;
+    - the color to end with;
+    - the size of the particle (appending an _f_ to a decimal number).
+```yaml
+particle:
+  type: DUST_COLOR_TRANSITION
+  option:
+    from: WHITE
+    to: BLACK
+    size: 5.0f
+```
+- `SCULK_CHARGE`, it accepts a decimal number with an _f_ at the end that represents the rotation of the particle (uses radians):
+```yaml
+particle:
+  type: SCULK_CHARGE
+  option: 2.0f
+```
+- `SHRIEK`, after how much time in ticks (1 second = 20 ticks) the particle should be displayed:
+```yaml
+particle:
+  type: SHRIEK
+  option: 3
+```
