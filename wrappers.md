@@ -127,3 +127,17 @@ particle:
   type: SHRIEK
   option: 3
 ```
+
+# For developers
+All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
+which is totally independent of any platform.
+If you want to store or load data on files, you will need to import the [serializer module](../tree/main/wrappers/serializer)
+and use `WrappersYAGLParser#addAllParsers` **JUST ONCE** before starting any IO operation.
+Any reference to **bukkit** requires the [bukkit module](../tree/main/wrappers/bukkit) imported.
+
+| **Table of contents**         |
+|-------------------------------|
+| [Enchantment](#enchantment)   |
+| [PotionEffect](#potioneffect) |
+| [Sound](#sound)               |
+| [Particle](#particle)         |
