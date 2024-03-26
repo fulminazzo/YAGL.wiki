@@ -141,3 +141,38 @@ Any reference to **bukkit** requires the [bukkit module](../tree/main/wrappers/b
 | [PotionEffect](#potioneffect) |
 | [Sound](#sound)               |
 | [Particle](#particle)         |
+
+### Enchantment
+The [Enchantment](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Enchantment.java) 
+class allows to create a wrapper for an enchantment.
+These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
+Check the [relative configurators section](#enchants) to understand the default values of the constructors.
+
+Example:
+```java
+Enchantment enchantment = new Enchantment("sharpness", 3);  
+```
+
+### PotionEffect
+The [PotionEffect](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/PotionEffect.java)
+class allows to create a wrapper for a potion effect.
+These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
+Check the [relative configurators section](#potions) to understand the default values of the constructors.
+
+Example:
+```java
+PotionEffect potionEffect = new PotionEffect("strength", 2, 2, false, true);
+```
+
+### Sound
+The [Sound](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Sound.java)
+class allows to create a wrapper for a sound.
+These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
+Check the [relative configurators section](#sounds) to understand the default values of the constructors.
+
+Example:
+```java
+Sound sound = new Sound("entity_cat_ambient", 1.0f, 2.0f, "ambient");
+```
+
+# Particle
