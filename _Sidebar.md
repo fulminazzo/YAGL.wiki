@@ -1,11 +1,12 @@
-### [wrappers](wrappers.md)
+### [wrappers](wrappers)
 For configurators
-- [Enchants](wrappers.md#enchants)
-- [Potions](wrappers.md#potions)
-- [Sounds](wrappers.md#sounds)
-- [Particles](wrappers.md#particles)
+- [Enchants](wrappers#enchants)
+- [Potions](wrappers#potions)
+- [Sounds](wrappers#sounds)
+- [Particles](wrappers#particles)
+
 For developers
-- [Enchantment](wrappers.md#enchantment)
-- [PotionEffect](wrappers.md#potioneffect)
-- [Sound](wrappers.md#sound)
-- [Particle](wrappers.md#particle)
+- [Enchantment](wrappers#enchantment)
+- [PotionEffect](wrappers#potioneffect)
+- [Sound](wrappers#sound)
+- [Particle](wrappers#particle)
