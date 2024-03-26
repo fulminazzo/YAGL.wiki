@@ -169,6 +169,11 @@ Example:
 PotionEffect potionEffect = new PotionEffect("strength", 2, 2, false, true);
 ```
 
+To convert from and to Bukkit, you can use functions from
+[WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/WrappersAdapter.java):
+- `potionEffectToWPotionEffect(PotionEffect)`: allows to convert a Bukkit PotionEffect to a YAGL PotionEffect;
+- `wPotionEffectToPotionEffect(PotionEffect)`: allows to convert a YAGL PotionEffect to a Bukkit PotionEffect;
+
 ### Sound
 The [Sound](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Sound.java)
 class allows to create a wrapper for a sound.
