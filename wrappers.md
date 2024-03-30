@@ -183,6 +183,22 @@ particle:
   type: ITEM_BREAK
   option: DIAMOND_SWORD
 ```
+- `TILE_BREAK`, allows to specify the material (id) of the item and its data as numbers.
+  For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
+  **WARNING**: this option is deprecated for Minecraft _1.13+_.
+```yaml
+particle:
+  type: TILE_BREAK
+  option: oak_log[1]
+```
+- `TILE_DUST`, allows to specify the material (id) of the item and its data as numbers.
+  For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
+  **WARNING**: this option is deprecated for Minecraft _1.13+_.
+```yaml
+particle:
+  type: TILE_DUST
+  option: oak_log[1]
+```
 
 # For developers
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
