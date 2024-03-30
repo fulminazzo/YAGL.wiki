@@ -161,7 +161,7 @@ Here a full list with examples:
   Any value is accepted, but, based on the platform in use, these can be wrong.
   For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/BlockFace.html);
 ```yaml
-particle:
+effect:
   type: SMOKE
   option: NORTH
 ```
@@ -172,14 +172,14 @@ particle:
   - `splash`: true if it is a splash potion (by default `false`);
   - `extended`: true if it is extended (by default `false`);
 ```yaml
-particle:
+effect:
   type: POTION_BREAK
   option: "strength:2:false:true"
 ```
 - `ITEM_BREAK`, allows to specify the material (id) of the item.
   For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
 ```yaml
-particle:
+effect:
   type: ITEM_BREAK
   option: DIAMOND_SWORD
 ```
@@ -187,7 +187,7 @@ particle:
   For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
   **WARNING**: this option is deprecated for Minecraft _1.13+_.
 ```yaml
-particle:
+effect:
   type: TILE_BREAK
   option: oak_log[1]
 ```
@@ -195,32 +195,32 @@ particle:
   For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
   **WARNING**: this option is deprecated for Minecraft _1.13+_.
 ```yaml
-particle:
+effect:
   type: TILE_DUST
   option: oak_log[1]
 ```
 - `COMPOSTER_FILL_ATTEMPT`, allows to specify if the attempt was successful or not.
 ```yaml
-particle:
+effect:
   type: COMPOSTER_FILL_ATTEMPT
   option: true
 ```
 - `BONE_MEAL_USE`, allows to specify the number of particles.
 ```yaml
-particle:
+effect:
   type: BONE_MEAL_USE
   option: 7
 ```
 - `ELECTRIC_SPARK`, allows to specify the axis of the particle. This can either be `X`, `Y` or `Z`.
 ```yaml
-particle:
+effect:
   type: ELECTRIC_SPARK
   option: Z
 ```
 - `INSTANT_POTION_BREAK`, allows to specify the color of the broken potion, either in [HEX format](https://g.co/kgs/vaHQ1re) or by one of the default values:
   _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_, _FUCHSIA_, _PURPLE_, _ORANGE_.
 ```yaml
-particle:
+effect:
   type: INSTANT_POTION_BREAK
   option: PURPLE
 ```
