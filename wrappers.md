@@ -252,17 +252,17 @@ Particle particle = ParticleType.REDSTONE.createParticle(new DustTransitionParti
 - `SCULK_CHARGE`, requires a [PrimitiveParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/PrimitiveParticleOption.java)
 with a float as argument:
 ```java
-Particle particle = ParticleType.SCULK_CHARGE.createParticle(new PrimitiveParticleOption(3.0f));
+Particle particle = ParticleType.SCULK_CHARGE.createParticle(new PrimitiveParticleOption<>(3.0f));
 ```
 - `SHRIEK`, requires a [PrimitiveParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/PrimitiveParticleOption.java)
 with an integer as argument:
 ```java
-Particle particle = ParticleType.SHRIEK.createParticle(new PrimitiveParticleOption(3));
+Particle particle = ParticleType.SHRIEK.createParticle(new PrimitiveParticleOption<>(3));
 ```
 - `VIBRATION`, requires a [Vibration](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Vibration.html) object.
 There is no official [ParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleOption.java)
 nor parser for this particle. 
 This decision was taken because of the little use case that this particle has, but in the future this might change.
 ```java
-Particle particle = ParticleType.VIBRATION.createParticle(new PrimitiveParticleOption(vibration));
+Particle particle = ParticleType.VIBRATION.createParticle(new PrimitiveParticleOption<>(vibration));
 ```
