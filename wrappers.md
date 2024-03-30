@@ -176,6 +176,12 @@ effect:
   type: POTION_BREAK
   option: "strength:2:false:true"
 ```
+- `VILLAGER_PLANT_GROW`, allows to specify the number of particles.
+```yaml
+effect:
+  type: VILLAGER_PLANT_GROW
+  option: 15
+```
 - `ITEM_BREAK`, allows to specify the material (id) of the item.
   For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
 ```yaml
