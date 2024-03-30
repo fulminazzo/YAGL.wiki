@@ -217,6 +217,13 @@ particle:
   type: ELECTRIC_SPARK
   option: Z
 ```
+- `INSTANT_POTION_BREAK`, allows to specify the color of the broken potion, either in [HEX format](https://g.co/kgs/vaHQ1re) or by one of the default values:
+  _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_, _FUCHSIA_, _PURPLE_, _ORANGE_.
+```yaml
+particle:
+  type: INSTANT_POTION_BREAK
+  option: PURPLE
+```
 
 # For developers
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
