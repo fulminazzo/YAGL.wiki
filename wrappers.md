@@ -70,6 +70,8 @@ simple-optionable-particle:
   type: REDSTONE # Even though REDSTONE accepts an option, it is NOT required. 
 ```
 
+**WARNING**: for **older versions** of Minecraft, check out the [effects section](#effects).
+
 #### Special types of particles
 As anticipated, some particles can have **specific options** that will change their **behaviour**.
 These are particle specific, and **should not be mixed** with others, as they can be either **ignored** or cause **errors**.
@@ -301,6 +303,8 @@ cannot be directly created, but instead they can be chosen from
 [ParticleType](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleType.java)
 (**Minecraft 1.13+**).
 To create one, a `ParticleType#createParticle()` method is provided.
+
+**WARNING**: for **older versions** of Minecraft, check out the [effects section](#effect).
 
 There are many functions to convert **YAGL** Particle to **Bukkit** in
 [WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/WrappersAdapter.java):
