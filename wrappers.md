@@ -86,6 +86,14 @@ particle:
     color: RED
     size: 4.0f 
 ```
+- `ITEM_CRACK`, it allows an **item** to be specified. It requires an **Item** from the [item](/item) module to be passed.
+For more specific documentation, check [the official documentation](/item).
+```yaml
+particle:
+  type: ITEM_CRACK
+  option:
+    material: DIAMOND_SWORD
+```
 - `BLOCK_CRACK`, it allows a **block** to be specified and, optionally, its **nbt tags** in square brackets.
 ```yaml
 particle:
