@@ -61,6 +61,8 @@ categorized-sound: "villager_happy:1.0:2.0:hostiles"
 ### Particles
 **Particles** can be specified simply by their **name**.
 
+You can find a **full list** [here](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleType.java).
+
 ```yaml
 simple-particle: 
   type: FLAME
