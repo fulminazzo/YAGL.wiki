@@ -366,3 +366,18 @@ Particle particle = ParticleType.SHRIEK.createParticle(new PrimitiveParticleOpti
 ```java
 Particle particle = ParticleType.VIBRATION.createParticle(new PrimitiveParticleOption<>(vibration));
 ```
+
+#### Effect
+**WARNING**: the following section contains some deprecated features for Minecraft versions prior to _1.13_.
+
+In older versions of Minecraft, **particles** were handled differently, and they were named **effects**.
+Although some **effects** remained during the course of the years, many were dropped in favor of **particles**.
+
+The class from which they can be created is [LegacyParticleType](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/LegacyParticleType.java)
+which, despite its name, it contains effects present in both Minecraft _1.8_ and _1.20+_.
+
+Similarly to its [Particle](#particle) counterpart, to create one, a `LegacyParticleType#createParticle()` method is provided.
+
+The functions to spawn such effects are similar to the ones previously seen in [Particle](#particle),
+but they are named with _Effect_ instead of _Particle_.
+For example: `spawnParticle(Player, Particle, Location, int, double, double, double)` becomes `spawnEffect(Player, Particle, Location)`.
