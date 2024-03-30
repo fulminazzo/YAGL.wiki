@@ -165,6 +165,17 @@ particle:
   type: SMOKE
   option: NORTH
 ```
+- `POTION_BREAK`, allows to specify a potion in a format similar to [Potions](#potions).
+The allowed values are:
+  - `type`: the type of the potion (name);
+  - `level`: the level of the potion (can be either `1` or `2`, by default `1`);
+  - `splash`: true if it is a splash potion (by default `false`);
+  - `extended`: true if it is extended (by default `false`);
+```yaml
+particle:
+  type: POTION_BREAK
+  option: "strength:2:false:true"
+```
 
 # For developers
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
