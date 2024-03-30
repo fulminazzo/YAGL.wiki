@@ -139,6 +139,20 @@ particle:
 ```
 - `VIBRATION`, there is no official way of modifying values for this type, therefore its interchangeability will depend on the developer.
 
+#### Effects
+**WARNING**: the following section contains some deprecated features for Minecraft versions prior to _1.13_.
+
+In older versions of Minecraft, **particles** were handled differently, and they were named **effects**.
+Although some **effects** remained during the course of the years, many were dropped in favor of **particles**.
+Luckily, their configuration methods are unchanged: both `type` and `option` are still valid (and required) fields.
+
+[Here](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/LegacyParticleType.java)
+you will find a **full list** of supported effects, with a clear separation between _1.13-_ and _1.20+_ specific effects.
+
+```yaml
+simple-effect: ENDER_SIGNAL
+```
+
 # For developers
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
 which is totally independent of any platform.
