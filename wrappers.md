@@ -42,14 +42,14 @@ Similarly to [potions](#potions), also Sounds allow for multiple values to be sp
 Here are all the accepted ones:
 - the **name** of the sound (**mandatory**);
 - its **volume** (**optional**, by default `1.0`). 
-The volume on vanilla Minecraft is limited between `0.0` (the **quietest**) and `1.0` (the **loudest**).
-Inputting higher values will make farther players hear the sound as if they were near its source;
+  The volume on vanilla Minecraft is limited between `0.0` (the **quietest**) and `1.0` (the **loudest**).
+  Inputting higher values will make farther players hear the sound as if they were near its source;
 - its **pitch** (**optional**, by default `1.0`).
-The pitch on vanilla Minecraft is limited between `0.0` (the **slowest**) and `2.0` (the **fastest**).
-It defines the speed at which the sound will be played;
+  The pitch on vanilla Minecraft is limited between `0.0` (the **slowest**) and `2.0` (the **fastest**).
+  It defines the speed at which the sound will be played;
 - its **category** (**optional**).
-Specifying the category will allow the sound to be played for the said category.
-For example, if the category is `hostiles` and the player muted it, they will not hear the sound.
+  Specifying the category will allow the sound to be played for the said category.
+  For example, if the category is `hostiles` and the player muted it, they will not hear the sound.
 
 Examples:
 ```yaml
@@ -77,7 +77,7 @@ These are particle specific, and **should not be mixed** with others, as they ca
 Here are a full list with examples:
 - `REDSTONE`, two options can be specified:
   - the color of the particle, either in [HEX format](https://g.co/kgs/vaHQ1re) or by one of the default values:
-  _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_, _FUCHSIA_, _PURPLE_, _ORANGE_;
+    _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_, _FUCHSIA_, _PURPLE_, _ORANGE_;
   - the size of the particle (appending an _f_ to a decimal number).
 ```yaml
 particle:
@@ -158,15 +158,15 @@ As for the **particles** case, also **effects** support specific options based o
 
 Here a full list with examples:
 - `SMOKE`, allows to specify the direction of the smoke. 
-Any value is accepted, but, based on the platform in use, these can be wrong.
-For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/BlockFace.html);
+  Any value is accepted, but, based on the platform in use, these can be wrong.
+  For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/BlockFace.html);
 ```yaml
 particle:
   type: SMOKE
   option: NORTH
 ```
 - `POTION_BREAK`, allows to specify a potion in a format similar to [Potions](#potions).
-The allowed values are:
+  The allowed values are:
   - `type`: the type of the potion (name);
   - `level`: the level of the potion (can be either `1` or `2`, by default `1`);
   - `splash`: true if it is a splash potion (by default `false`);
@@ -177,7 +177,7 @@ particle:
   option: "strength:2:false:true"
 ```
 - `ITEM_BREAK`, allows to specify the material (id) of the item.
-For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
+  For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
 ```yaml
 particle:
   type: ITEM_BREAK
@@ -287,7 +287,7 @@ To do so, you can use functions from
 [WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/WrappersAdapter.java):
 - `playSound(Player, Location, Sound)`: plays the specified sound for the player at the given location;
 - `playCustomSound(Player, Location, Sound)`: contrary to its normal variant, this function allows to play a sounds for the player **WITHOUT** checking it first.
-This means that, if the sound is invalid, no exception will be thrown.
+  This means that, if the sound is invalid, no exception will be thrown.
 
 ### Particle
 [Particles](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/Particle.java)
@@ -321,13 +321,13 @@ Here are a full list of particles allowing options with examples:
 Particle particle = ParticleType.REDSTONE.createParticle(new DustParticleOption(Color.fromARGB("#FFFF00AA"), 2.0f));
 ```
 - `ITEM_CRACK`, requires a [ItemParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ItemParticleOptiom.java)
-with an **Item** from the [item](/item) module to be passed.
-For more specific documentation, check [the official documentation](/item).
+  with an **Item** from the [item](/item) module to be passed.
+  For more specific documentation, check [the official documentation](/item).
 ```java
 Particle particle = ParticleType.ITEM_CRACK.create(new ItemParticleOption(item));
 ```
 - `BLOCK_CRACK`, requires a [BlockDataOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/BlockDataOption.java),
-specifying either the material and the nbt, or both in the format `<material>[<nbt>]`:
+  specifying either the material and the nbt, or both in the format `<material>[<nbt>]`:
 ```java
 Particle particle = ParticleType.BLOCK_CRACK.createParticle(new BlockDataOption("oak_log[axis=y]"));
 ```
@@ -350,19 +350,19 @@ Particle particle = ParticleType.FALLING_DUST.createParticle(new BlockDataOption
 Particle particle = ParticleType.REDSTONE.createParticle(new DustTransitionParticleOption(Color.RED, Color.BLUE, 12f));
 ```
 - `SCULK_CHARGE`, requires a [PrimitiveParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/PrimitiveParticleOption.java)
-with a float as argument:
+  with a float as argument:
 ```java
 Particle particle = ParticleType.SCULK_CHARGE.createParticle(new PrimitiveParticleOption<>(3.0f));
 ```
 - `SHRIEK`, requires a [PrimitiveParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/PrimitiveParticleOption.java)
-with an integer as argument:
+  with an integer as argument:
 ```java
 Particle particle = ParticleType.SHRIEK.createParticle(new PrimitiveParticleOption<>(3));
 ```
 - `VIBRATION`, requires a [Vibration](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Vibration.html) object.
-There is no official [ParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleOption.java)
-nor parser for this particle. 
-This decision was taken because of the little use case that this particle has, but in the future this might change.
+  There is no official [ParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleOption.java)
+  nor parser for this particle. 
+  This decision was taken because of the little use case that this particle has, but in the future this might change.
 ```java
 Particle particle = ParticleType.VIBRATION.createParticle(new PrimitiveParticleOption<>(vibration));
 ```
