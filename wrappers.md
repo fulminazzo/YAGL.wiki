@@ -234,6 +234,12 @@ Here are a full list of particles allowing options with examples:
 ```java
 Particle particle = ParticleType.REDSTONE.createParticle(new DustParticleOption(Color.fromARGB("#FFFF00AA"), 2.0f));
 ```
+- `ITEM_CRACK`, requires a [ItemParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ItemParticleOptiom.java)
+with an **Item** from the [item](/item) module to be passed.
+For more specific documentation, check [the official documentation](/item).
+```java
+Particle particle = ParticleType.ITEM_CRACK.create(new ItemParticleOption(item));
+```
 - `BLOCK_CRACK`, requires a [BlockDataOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/BlockDataOption.java),
 specifying either the material and the nbt, or both in the format `<material>[<nbt>]`:
 ```java
