@@ -153,6 +153,19 @@ you will find a **full list** of supported effects, with a clear separation betw
 simple-effect: ENDER_SIGNAL
 ```
 
+#### Special types of effects
+As for the **particles** case, also **effects** support specific options based on the effect.
+
+Here a full list with examples:
+- `SMOKE`, allows to specify the direction of the smoke. 
+Any value is accepted, but, based on the platform in use, these can be wrong.
+For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/BlockFace.html);
+```yaml
+particle:
+  type: SMOKE
+  option: NORTH
+```
+
 # For developers
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
 which is totally independent of any platform.
