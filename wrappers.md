@@ -176,6 +176,13 @@ particle:
   type: POTION_BREAK
   option: "strength:2:false:true"
 ```
+- `ITEM_BREAK`, allows to specify the material (id) of the item.
+For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
+```yaml
+particle:
+  type: ITEM_BREAK
+  option: DIAMOND_SWORD
+```
 
 # For developers
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
