@@ -129,6 +129,7 @@ particle:
   type: SHRIEK
   option: 3
 ```
+- `VIBRATION`, there is no official way of modifying values for this type, therefore its interchangeability will depend on the developer.
 
 # For developers
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
