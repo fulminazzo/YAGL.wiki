@@ -211,6 +211,12 @@ particle:
   type: BONE_MEAL_USE
   option: 7
 ```
+- `ELECTRIC_SPARK`, allows to specify the axis of the particle. This can either be `X`, `Y` or `Z`.
+```yaml
+particle:
+  type: ELECTRIC_SPARK
+  option: Z
+```
 
 # For developers
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
