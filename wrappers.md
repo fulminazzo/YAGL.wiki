@@ -387,3 +387,59 @@ Similarly to its [Particle](#particle) counterpart, to create one, a `LegacyPart
 The functions to spawn such effects are similar to the ones previously seen in [Particle](#particle),
 but they are named with _Effect_ instead of _Particle_.
 For example: `spawnParticle(Player, Particle, Location, int, double, double, double)` becomes `spawnEffect(Player, Particle, Location)`.
+
+#### Special types of effects
+As seen for **particles**, also **effects** can have specific options.
+
+Here are a full list of effects allowing options with examples:
+- `SMOKE`, allows to specify the direction of the smoke.
+  Any value is accepted, but, based on the platform in use, these can be wrong.
+  For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/BlockFace.html);
+```java
+Particle particle = ParticleType.SMOKE.createParticle(new PrimitiveParticleOption<>("NORTH"));
+```
+- `POTION_BREAK`, requires a [PotionParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/PotionParticleOption.java)
+  with a [Potion](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Potion.java) passed.
+  These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
+```java
+Particle particle = ParticleType.POTION_BREAK.createParticle(new PotionParticleOption(new Potion("strength", 2, true, false)));
+```
+- `VILLAGER_PLANT_GROW`, allows to specify the number of particles.
+```java
+Particle particle = ParticleType.VILLAGER_PLANT_GROW.createParticle(new PrimitiveParticleOption<>(15));
+```
+- `ITEM_BREAK`, allows to specify the material (id) of the item.
+  For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
+```java
+Particle particle = ParticleType.ITEM_BREAK.createParticle(new PrimitiveParticleOption<>("DIAMOND_SWORD"));
+```
+- `TILE_BREAK`, requires a [MaterialDataOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/MaterialDataOption.java),
+  specifying either the material and its data in byte, or both in the format `<material>[<data>]`
+  **WARNING**: this option is deprecated for Minecraft _1.13+_.
+```java
+Particle particle = ParticleType.TILE_BREAK.createParticle(new MaterialDataOption("oak_log[1]"));
+```
+- `TILE_DUST`, requires a [MaterialDataOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/MaterialDataOption.java),
+  specifying either the material and its data in byte, or both in the format `<material>[<data>]`
+  **WARNING**: this option is deprecated for Minecraft _1.13+_.
+```java
+Particle particle = ParticleType.TILE_DUST.createParticle(new MaterialDataOption("oak_log[1]"));
+```
+- `COMPOSTER_FILL_ATTEMPT`, allows to specify if the attempt was successful or not.
+```java
+Particle particle = ParticleType.COMPOSTER_FILL_ATTEMPT.createParticle(new PrimitiveParticleOption<>(true));
+```
+- `BONE_MEAL_USE`, allows to specify the number of particles.
+```java
+Particle particle = ParticleType.BONE_MEAL_USE.createParticle(new PrimitiveParticleOption<>(7));
+```
+- `ELECTRIC_SPARK`, allows to specify the axis of the particle. This can either be `X`, `Y` or `Z`.
+```java
+Particle particle = ParticleType.ELECTRIC_SPARK.createParticle(new PrimitiveParticleOption<>("X"));
+```
+- `INSTANT_POTION_BREAK`, requires a [ColorParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ColorParticleOption.java)
+  with a [Color](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/Color.java), either with `Color#fromARGB(String)` or by one of the default values:
+  _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_, _FUCHSIA_, _PURPLE_, _ORANGE_.
+```java
+Particle particle = ParticleType.INSTANT_POTION_BREAK.createParticle(new ColorParticleOption(Color.PURPLE));
+```
