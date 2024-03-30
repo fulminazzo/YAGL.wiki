@@ -353,7 +353,7 @@ Particle particle = ParticleType.FALLING_DUST.createParticle(new BlockDataOption
   - the ending [Color](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/Color.java);
   - the size of the particle as a float.
 ```java
-Particle particle = ParticleType.REDSTONE.createParticle(new DustTransitionParticleOption(Color.RED, Color.BLUE, 12f));
+Particle particle = ParticleType.DUST_COLOR_TRANSITION.createParticle(new DustTransitionParticleOption(Color.RED, Color.BLUE, 12f));
 ```
 - `SCULK_CHARGE`, requires a [PrimitiveParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/PrimitiveParticleOption.java)
   with a float as argument:
