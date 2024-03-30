@@ -205,6 +205,12 @@ particle:
   type: COMPOSTER_FILL_ATTEMPT
   option: true
 ```
+- `BONE_MEAL_USE`, allows to specify the number of particles.
+```yaml
+particle:
+  type: BONE_MEAL_USE
+  option: 7
+```
 
 # For developers
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
