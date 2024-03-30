@@ -199,6 +199,12 @@ particle:
   type: TILE_DUST
   option: oak_log[1]
 ```
+- `COMPOSTER_FILL_ATTEMPT`, allows to specify if the attempt was successful or not.
+```yaml
+particle:
+  type: COMPOSTER_FILL_ATTEMPT
+  option: true
+```
 
 # For developers
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
