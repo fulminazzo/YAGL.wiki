@@ -259,3 +259,10 @@ with an integer as argument:
 ```java
 Particle particle = ParticleType.SHRIEK.createParticle(new PrimitiveParticleOption(3));
 ```
+- `VIBRATION`, requires a [Vibration](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Vibration.html) object.
+There is no official [ParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleOption.java)
+nor parser for this particle. 
+This decision was taken because of the little use case that this particle has, but in the future this might change.
+```java
+Particle particle = ParticleType.VIBRATION.createParticle(new PrimitiveParticleOption(vibration));
+```
