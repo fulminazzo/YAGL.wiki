@@ -1,5 +1,5 @@
 ### [wrappers](wrappers)
-For configurators
+For server admins
 - [Enchantments](wrappers#enchants)
 - [Potions](wrappers#potions)
 - [Sounds](wrappers#sounds)
