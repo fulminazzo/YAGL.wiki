@@ -1,14 +1,13 @@
-### [wrappers](wrappers)
-For server admins
+### [wrappers for server admins](wrappers)
 - [Enchantments](wrappers#enchants)
 - [Potions](wrappers#potions)
 - [Sounds](wrappers#sounds)
 - [Particles](wrappers#particles)
 - [Effects](wrappers#effects)
 
-For developers
-- [Enchantments](wrappers#enchantment)
-- [Potions](wrappers#potioneffect)
-- [Sounds](wrappers#sound)
-- [Particles](wrappers#particle)
-- [Effects](wrappers#effect)
+### [wrappers for developers](wrappers-dev)
+- [Enchantments](wrappers-dev#enchantment)
+- [Potions](wrappers-dev#potioneffect)
+- [Sounds](wrappers-dev#sound)
+- [Particles](wrappers-dev#particle)
+- [Effects](wrappers-dev#effect)
