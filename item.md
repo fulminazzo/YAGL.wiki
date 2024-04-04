@@ -84,6 +84,28 @@ item:
 
 #### Shaped recipe
 #### Shapeless recipe
+The `SHAPELESS` type recipe defines a recipe that **does not require an order** for the ingredients.
+They can be put in any position in the crafting table and the result will always be the same.
+The available fields are:
+- `ingredients`: a list of [valid items](#item) specified in sections. 
+  The name of the sections should be a **numerical index** that counts from `0`.
+
+```yaml
+item:
+  material: "redstone"
+  custom-model-data: 7
+  display-name: "Gem"
+  recipes:
+    '0':
+      ingredients:
+        '0':
+          material: "redstone_block"
+          custom-model-data: 7
+          display-name: "Gem Block"
+      id: "gem-block-shapeless-recipe"
+      type: "SHAPELESS"
+```
+
 #### Furnace recipe
 The `FURNACE` type recipe allows to set the current item as the result of smelting in the furnace.
 The available fields are:
