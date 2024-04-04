@@ -1,0 +1,42 @@
+# Glossary
+In this page, you will find examples for every value described in the previous pages for specific platforms and versions.
+
+## General
+### [Particles](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleType.java)
+
+### [Colors](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/Color.java)
+
+### [Item fields](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/items/fields/ItemField.java)
+
+### [Item flags](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/items/fields/ItemFlag.java)
+
+## Bukkit/Spigot 1.13+
+### [Materials](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
+
+### [Enchantments](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/enchantments/Enchantment.html)
+They can be specified by using the name found in this page, by their `key` or by their `name` (from **Minecraft**).
+
+### [Potions](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionEffectType.html)
+
+### [Potion items](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionType.html)
+Currently only used by the [particle `POTION_BREAK`](wrappers.md#special-types-of-effects).
+
+### [Sounds](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html)
+
+### [Sound categories](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/SoundCategory.html)
+
+## Bukkit/Spigot 1.12-
+### [Materials](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
+
+### [Enchantments](https://helpch.at/docs/1.12.2/org/bukkit/enchantments/Enchantment.html)
+They can be specified by using the name found in this page or by their `name` (from **Minecraft**).
+
+### [Potions](https://helpch.at/docs/1.12.2/org/bukkit/potion/PotionEffectType.html)
+
+### [Potion items](https://helpch.at/docs/1.12.2/org/bukkit/potion/PotionType.html)
+Currently only used by the [particle `POTION_BREAK`](wrappers.md#special-types-of-effects).
+
+### [Sounds](https://helpch.at/docs/1.12.2/org/bukkit/Sound.html)
+
+### [Sound categories](https://helpch.at/docs/1.12.2/org/bukkit/SoundCategory.html)
+**WARNING**: these were **NOT** available on **Minecraft 1.8**.
