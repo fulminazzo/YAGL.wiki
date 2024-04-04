@@ -3,7 +3,7 @@ The [item module](../tree/main/item) is a specific module that allows **serializ
 Its main focus is to **ease** and **uniform** the **developers** work with **server admins** configurations, 
 to allow a seamless integration for custom plugins.
 **Developers** can use this library to introduce new **customized items**,
-and **server admins** will have all the advantages in configuration that this project provides.
+and **server admins** will have all the advantages that this project provides.
 
 | **Table of contents**              |
 |------------------------------------|
@@ -39,11 +39,11 @@ item:
   custom-model-data: 1337
 ```
 
-Here are a few notes for every field:
+Here are a few notes for the fields:
 - `material`: this is the type of the item, basically its **Minecraft id**.
   
   **WARNING**: in **Minecraft obsolete** versions like **1.8.8**, not all items were identified by their name. 
-  For example, **dyes** were identified by the `dye` material and the `duration` set to a certain value based on the color.
+  For example, **dyes** were identified by the `dye` material and the `durability` set to a certain value based on the color.
   ```yaml
   item:
     material: "dye"
@@ -56,7 +56,7 @@ Here are a few notes for every field:
 ### Item recipes
 By default, **every item supports multiple recipes** to be added.
 However, it is up to the developer to **register** them:
-if they explicitly stated that the **recipes** should be **ignored**, adding or modifying the `recipes` section will **not cause errors**, but rather cause the whole configuration to be **discarded**.
+if they explicitly stated that the **recipes** should be **ignored**, adding or modifying the `recipes` section will **not cause errors**, but rather, the whole configuration will be **discarded**.
 
 An item can have multiple recipes, which are identified by some common values:
 - `index`: the name of the section should be a **numerical index** that counts from `0` all the recipes;
@@ -84,11 +84,11 @@ item:
 
 #### Shaped recipe
 The `SHAPED` type recipe allows to create a recipe that **requires an order** for which the ingredients are put in.
-If the ingredients are not put in the correct order, the item will not be created.
+If the ingredients are not put in the correct order, the item will not be crafted.
 The available fields are:
 - `shape`: the shape of the recipe in the crafting table.
-  It can be specified in the format `<rows>x<columns>` where the values cannot be lower than `0` and higher than `3`;
-- `ingredients`: a list of [valid items](#item) specified in sections.
+  It can be specified in the format `<rows>x<columns>` where the values cannot be lower than `1` and higher than `3`;
+- `ingredients`: a list of [valid items](#items) specified in sections.
   The name of the sections should be a **numerical index** that counts from `0`, and it will impact the order in which they are put.
   They should also not exceed the product between `rows` and `columns` specified in the `shape` field.
   So, for example, specifying three items in a `3x1` shape, will put the first ingredient on top, the second in the middle and the third on the bottom.
@@ -120,7 +120,7 @@ item:
 The `SHAPELESS` type recipe defines a recipe that **does not require an order** for the ingredients.
 They can be put in any position in the crafting table and the result will always be the same.
 The available fields are:
-- `ingredients`: a list of [valid items](#item) specified in sections. 
+- `ingredients`: a list of [valid items](#items) specified in sections. 
   The name of the sections should be a **numerical index** that counts from `0`.
 
 ```yaml
@@ -142,7 +142,7 @@ item:
 #### Furnace recipe
 The `FURNACE` type recipe allows to set the current item as the result of smelting in the furnace.
 The available fields are:
-- `ingredient`: the item that should be smelted. Has to be a [valid item](#item);
+- `ingredient`: the item that should be smelted. Has to be a [valid item](#items);
 - `experience`: the resulting experience of the smelting;
 - `cooking-time`: how many seconds the smelting should take;
 
