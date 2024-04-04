@@ -160,8 +160,7 @@ As for the **particles** case, also **effects** support specific options based o
 
 Here a full list with examples:
 - `SMOKE`, allows to specify the direction of the smoke. 
-  Any value is accepted, but, based on the platform in use, these can be wrong.
-  For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/BlockFace.html);
+  Any value is accepted, but, based on the platform in use, these can be wrong;
 ```yaml
 effect:
   type: SMOKE
@@ -184,23 +183,20 @@ effect:
   type: VILLAGER_PLANT_GROW
   option: 15
 ```
-- `ITEM_BREAK`, allows to specify the material (id) of the item.
-  For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
+- `ITEM_BREAK`, allows to specify the material (id) of the item;
 ```yaml
 effect:
   type: ITEM_BREAK
   option: DIAMOND_SWORD
 ```
-- `TILE_BREAK`, allows to specify the material (id) of the item and its data as numbers.
-  For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
+- `TILE_BREAK`, allows to specify the material (id) of the item and its data as numbers;
   **WARNING**: this option is deprecated for Minecraft _1.13+_.
 ```yaml
 effect:
   type: TILE_BREAK
   option: oak_log[1]
 ```
-- `TILE_DUST`, allows to specify the material (id) of the item and its data as numbers.
-  For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
+- `TILE_DUST`, allows to specify the material (id) of the item and its data as numbers;
   **WARNING**: this option is deprecated for Minecraft _1.13+_.
 ```yaml
 effect:

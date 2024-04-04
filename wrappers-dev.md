@@ -163,8 +163,7 @@ As seen for **particles**, also **effects** can have specific options.
 
 Here are a full list of effects allowing options with examples:
 - `SMOKE`, allows to specify the direction of the smoke.
-  Any value is accepted, but, based on the platform in use, these can be wrong.
-  For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/BlockFace.html);
+  Any value is accepted, but, based on the platform in use, these can be wrong;
 ```java
 Particle particle = ParticleType.SMOKE.createParticle(new PrimitiveParticleOption<>("NORTH"));
 ```
@@ -174,17 +173,16 @@ Particle particle = ParticleType.SMOKE.createParticle(new PrimitiveParticleOptio
 ```java
 Particle particle = ParticleType.POTION_BREAK.createParticle(new PotionParticleOption(new Potion("strength", 2, true, false)));
 ```
-- `VILLAGER_PLANT_GROW`, allows to specify the number of particles.
+- `VILLAGER_PLANT_GROW`, allows to specify the number of particles;
 ```java
 Particle particle = ParticleType.VILLAGER_PLANT_GROW.createParticle(new PrimitiveParticleOption<>(15));
 ```
-- `ITEM_BREAK`, allows to specify the material (id) of the item.
-  For **Bukkit**, [these are the valid values](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html).
+- `ITEM_BREAK`, allows to specify the material (id) of the item;
 ```java
 Particle particle = ParticleType.ITEM_BREAK.createParticle(new PrimitiveParticleOption<>("DIAMOND_SWORD"));
 ```
 - `TILE_BREAK`, requires a [MaterialDataOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/MaterialDataOption.java),
-  specifying either the material and its data in byte, or both in the format `<material>[<data>]`
+  specifying either the material and its data in byte, or both in the format `<material>[<data>]`.
   **WARNING**: this option is deprecated for Minecraft _1.13+_.
 ```java
 Particle particle = ParticleType.TILE_BREAK.createParticle(new MaterialDataOption("oak_log[1]"));
