@@ -10,6 +10,9 @@ In this page, you will find examples for every value described in the previous p
 
 ### [Item flags](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/items/fields/ItemFlag.java)
 
+## General Bukkit/Spigot
+### [BlockFace](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/BlockFace.html)
+
 ## Bukkit/Spigot 1.13+
 ### [Materials](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)
 
