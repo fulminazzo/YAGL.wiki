@@ -5,12 +5,10 @@ to allow a seamless integration for custom plugins.
 **Developers** can use this library to introduce new **customized items**,
 and **server admins** will have all the advantages in configuration that this project provides.
 
-## For server admins
-
-| **Table of contents**             |
-|-----------------------------------|
-| [Items](#item)                    |
-| [Items with Recipes](#recipeitem) |
+| **Table of contents**              |
+|------------------------------------|
+| [Items](#item)                     |
+| [Recipes for items](#item-recipes) |
 
 ### Item
 An **Item** can be created by specifying its values with their **Minecraft names**.
@@ -55,4 +53,35 @@ Here are a few notes for every field:
 - `display-name` and `lore`: on versions higher than **Minecraft 1.16**, [HEX colors](https://g.co/kgs/vaHQ1re) can be used;
 - `enchantments`: these can be specified using the format described in the [relative wrappers section](wrappers#enchants);
 
-### RecipeItem
+### Item recipes
+By default, **every item supports multiple recipes** to be added.
+However, it is up to the developer to **register** them:
+if they explicitly stated that the **recipes** should be **ignored**, adding or modifying the `recipes` section will **not cause errors**, but rather cause the whole configuration to be **discarded**.
+
+An item can have multiple recipes, which are identified by some common values:
+- `index`: the name of the section should be a **numerical index** that counts from `0` all the recipes;
+- `type`: the type of the recipe (see below for all the available types);
+- `id`: a unique identifier (name) for the recipe that **has to be unique** across the whole server.
+
+```yaml
+item:
+  material: "diamond_sword"
+  display-name: "&e&lSuper Sword"
+  recipes:
+    '0':
+      # ...
+      id: "super-sword-shaped-recipe"
+      type: "SHAPED"
+    '1':
+      # ...
+      id: "super-sword-shapeless-recipe"
+      type: "SHAPELESS"
+    '2':
+      # ...
+      id: "super-sword-furnace-recipe"
+      type: "FURNACE"
+```
+
+#### Shaped recipe
+#### Shapeless recipe
+#### Furnace recipe
