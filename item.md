@@ -42,7 +42,16 @@ item:
 ```
 
 Here are a few notes for every field:
-- `material`: this is the type of the item, basically its **Minecraft id**;
+- `material`: this is the type of the item, basically its **Minecraft id**.
+  
+  **WARNING**: in **Minecraft obsolete** versions like **1.8.8**, not all items were identified by their name. 
+  For example, **dyes** were identified by the `dye` material and the `duration` set to a certain value based on the color.
+  ```yaml
+  item:
+    material: "dye"
+    durability: 4
+    display-name: "&9Custom Lapis Lazuli"
+  ```
 - `display-name` and `lore`: on versions higher than **Minecraft 1.16**, [HEX colors](https://g.co/kgs/vaHQ1re) can be used;
 - `enchantments`: these can be specified using the format described in the [relative wrappers section](wrappers#enchants);
 
