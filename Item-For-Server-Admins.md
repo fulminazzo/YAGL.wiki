@@ -1,6 +1,6 @@
 **This section is dedicated to server admins. If you are looking for the developers page, [click here](item-dev)**
 
-**Many of the fields referenced on this page might be or required platform specific values. [Check the glossary](Glossary)**
+**Many of the fields referenced on this page might be or require platform specific values. [Check the glossary](Glossary)**
 
 The [item module](../tree/main/item) is a specific module that allows **serialization** and creation of custom **items** in **Minecraft**.
 
