@@ -85,3 +85,25 @@ item:
 #### Shaped recipe
 #### Shapeless recipe
 #### Furnace recipe
+The `FURNACE` type recipe allows to set the current item as the result of smelting in the furnace.
+The available fields are:
+- `ingredient`: the item that should be smelted. Has to be a [valid item](#item);
+- `experience`: the resulting experience of the smelting;
+- `cooking-time`: how many seconds the smelting should take;
+
+```yaml
+item:
+  material: "redstone"
+  custom-model-data: 7
+  display-name: "Gem"
+  recipes:
+    '0':
+      ingredient:
+        material: "redstone_ore"
+        custom-model-data: 7
+        display-name: "Gem Ore"
+      experience: 50.0
+      cooking-time: 5.0
+      id: "gem-ore-furnace-recipe"
+      type: "FURNACE"
+```
