@@ -83,6 +83,39 @@ item:
 ```
 
 #### Shaped recipe
+The `SHAPED` type recipe allows to create a recipe that **requires an order** for which the ingredients are put in.
+If the ingredients are not put in the correct order, the item will not be created.
+The available fields are:
+- `shape`: the shape of the recipe in the crafting table.
+  It can be specified in the format `<rows>x<columns>` where the values cannot be lower than `0` and higher than `3`;
+- `ingredients`: a list of [valid items](#item) specified in sections.
+  The name of the sections should be a **numerical index** that counts from `0`, and it will impact the order in which they are put.
+  They should also not exceed the product between `rows` and `columns` specified in the `shape` field.
+  So, for example, specifying three items in a `3x1` shape, will put the first ingredient on top, the second in the middle and the third on the bottom.
+
+```yaml
+item:
+  material: "diamond_sword"
+  custom-model-data: 7
+  display-name: "Gem Sword"
+  recipes:
+    '0':
+      ingredients:
+        '0':
+          material: "redstone"
+          custom-model-data: 7
+          display-name: "Gem"
+        '1':
+          material: "redstone"
+          custom-model-data: 7
+          display-name: "Gem"
+        '2':
+          material: "stick"
+      shape: "3x1"
+      id: "gem-sword-shaped-recipe"
+      type: "SHAPED"
+```
+
 #### Shapeless recipe
 The `SHAPELESS` type recipe defines a recipe that **does not require an order** for the ingredients.
 They can be put in any position in the crafting table and the result will always be the same.
