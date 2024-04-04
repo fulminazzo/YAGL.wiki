@@ -1,9 +1,5 @@
-The [wrappers module](../tree/main/wrappers) is a general subproject for holding multiple **Minecraft objects**.
-Its main focus is to provide an **easy solution** for both **server admins** and **developers** to **store** and **load** Minecraft specific **data from any platform**.
+**This section is dedicated to developers. If you are looking for the server admins page, [click here](wrappers.md)**
 
-On this page we go over all the available wrappers and their usages.
-
-# For developers
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
 which is totally independent of any platform.
 If you want to store or load data on files, you will need to import the [serializer module](../tree/main/wrappers/serializer)

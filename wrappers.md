@@ -1,9 +1,9 @@
+**This section is dedicated to server admins. If you are looking for the developers page, [click here](wrappers-dev.md)**
+
 The [wrappers module](../tree/main/wrappers) is a general subproject for holding multiple **Minecraft objects**.
 Its main focus is to provide an **easy solution** for both **server admins** and **developers** to **store** and **load** Minecraft specific **data from any platform**.
 
 On this page we go over all the available wrappers and their usages.
-
-## For server admins
 
 | **Table of contents**   |
 |-------------------------|
