@@ -17,7 +17,7 @@ Any reference to **bukkit** requires the [bukkit module](../tree/main/wrappers/b
 The [Enchantment](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Enchantment.java) 
 class allows to create a wrapper for an enchantment.
 These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
-Check the [relative server admins section](#enchants) to understand the default values of the constructors.
+Check the [relative server admins section](wrappers#enchants) to understand the default values of the constructors.
 
 Example:
 ```java
@@ -33,7 +33,7 @@ To convert from and to Bukkit, you can use functions from
 The [PotionEffect](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/PotionEffect.java)
 class allows to create a wrapper for a potion effect.
 These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
-Check the [relative server admins section](#potions) to understand the default values of the constructors.
+Check the [relative server admins section](wrappers#potions) to understand the default values of the constructors.
 
 Example:
 ```java
@@ -49,7 +49,7 @@ To convert from and to Bukkit, you can use functions from
 The [Sound](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Sound.java)
 class allows to create a wrapper for a sound.
 These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
-Check the [relative server admins section](#sounds) to understand the default values of the constructors.
+Check the [relative server admins section](wrappers#sounds) to understand the default values of the constructors.
 
 Example:
 ```java
