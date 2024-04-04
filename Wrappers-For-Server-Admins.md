@@ -90,8 +90,8 @@ particle:
     color: RED
     size: 4.0f 
 ```
-- `ITEM_CRACK`, it allows an **item** to be specified. It requires an **Item** from the [item](/item) module to be passed.
-For more specific documentation, check [the official documentation](/item).
+- `ITEM_CRACK`, it allows an **item** to be specified. It requires an **Item** from the [item](/Item-For-Server-Admins) module to be passed.
+For more specific documentation, check [the official documentation](/Item-For-Server-Admins).
 ```yaml
 particle:
   type: ITEM_CRACK
