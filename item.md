@@ -35,8 +35,8 @@ item:
     - "infinity"
     - "mending:3" # Conflicting enchantments can be added
   item-flags:
-    - "HIDE_ATTRIBUTES"
-    - "HIDE_UNBREAKABLE"
+    - "hide_attributes"
+    - "hide_unbreakable"
   unbreakable: true
   custom-model-data: 1337
 ```
