@@ -1,4 +1,4 @@
-**This section is dedicated to server admins. If you are looking for the developers page, [click here](wrappers-dev)**
+**This section is dedicated to server admins. If you are looking for the developers page, [click here](Wrappers-For-Developers)**
 
 **Many of the fields referenced on this page might be or required platform specific values. [Check the glossary](glossary)**
 
