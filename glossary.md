@@ -22,7 +22,7 @@ They can be specified by using the name found in this page, by their `key` or by
 ### [Potions](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionEffectType.html)
 
 ### [Potion items](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/potion/PotionType.html)
-Currently only used by the [particle `POTION_BREAK`](wrappers#special-types-of-effects).
+Currently only used by the [particle `POTION_BREAK`](Wrappers-For-Server-Admins#special-types-of-effects).
 
 ### [Sounds](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Sound.html)
 
@@ -37,7 +37,7 @@ They can be specified by using the name found in this page or by their `name` (f
 ### [Potions](https://helpch.at/docs/1.12.2/org/bukkit/potion/PotionEffectType.html)
 
 ### [Potion items](https://helpch.at/docs/1.12.2/org/bukkit/potion/PotionType.html)
-Currently only used by the [particle `POTION_BREAK`](wrappers#special-types-of-effects).
+Currently only used by the [particle `POTION_BREAK`](Wrappers-For-Server-Admins#special-types-of-effects).
 
 ### [Sounds](https://helpch.at/docs/1.12.2/org/bukkit/Sound.html)
 

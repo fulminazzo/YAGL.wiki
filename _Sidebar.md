@@ -2,12 +2,12 @@
 - [Items](item#items)
 - [Recipes](item#item-recipes)
 
-### [wrappers for server admins](wrappers)
-- [Enchantments](wrappers#enchants)
-- [Potions](wrappers#potions)
-- [Sounds](wrappers#sounds)
-- [Particles](wrappers#particles)
-- [Effects](wrappers#effects)
+### [wrappers for server admins](Wrappers-For-Server-Admins)
+- [Enchantments](Wrappers-For-Server-Admins#enchants)
+- [Potions](Wrappers-For-Server-Admins#potions)
+- [Sounds](Wrappers-For-Server-Admins#sounds)
+- [Particles](Wrappers-For-Server-Admins#particles)
+- [Effects](Wrappers-For-Server-Admins#effects)
 
 ### [wrappers for developers](wrappers-dev)
 - [Enchantments](wrappers-dev#enchantment)
