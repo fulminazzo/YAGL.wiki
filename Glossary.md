@@ -42,4 +42,4 @@ Currently only used by the [particle `POTION_BREAK`](Wrappers-For-Server-Admins#
 ### [Sounds](https://helpch.at/docs/1.12.2/org/bukkit/Sound.html)
 
 ### [Sound categories](https://helpch.at/docs/1.12.2/org/bukkit/SoundCategory.html)
-**WARNING**: these were **NOT** available on **Minecraft 1.8**.
+**WARNING**: these were **NOT** available in **Minecraft 1.8**.
