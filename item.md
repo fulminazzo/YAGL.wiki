@@ -7,10 +7,10 @@ and **server admins** will have all the advantages in configuration that this pr
 
 | **Table of contents**              |
 |------------------------------------|
-| [Items](#item)                     |
+| [Items](#items)                    |
 | [Recipes for items](#item-recipes) |
 
-### Item
+### Items
 An **Item** can be created by specifying its values with their **Minecraft names**.
 The only one required for the actual creation of the item is `material`:
 
