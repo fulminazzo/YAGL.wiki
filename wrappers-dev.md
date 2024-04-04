@@ -1,4 +1,6 @@
-**This section is dedicated to developers. If you are looking for the server admins page, [click here](wrappers.md)**
+**This section is dedicated to developers. If you are looking for the server admins page, [click here](wrappers)**
+
+**Many of the fields referenced on this page might be or required platform specific values. [Check the glossary](glossary)**
 
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
 which is totally independent of any platform.

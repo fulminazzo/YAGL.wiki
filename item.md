@@ -1,3 +1,7 @@
+**This section is dedicated to server admins. If you are looking for the developers page, [click here](item-dev)**
+
+**Many of the fields referenced on this page might be or required platform specific values. [Check the glossary](glossary)**
+
 The [item module](../tree/main/item) is a specific module that allows **serialization** and creation of custom **items** in **Minecraft**.
 
 Its main focus is to **ease** and **uniform** the **developers** work with **server admins** configurations, 
