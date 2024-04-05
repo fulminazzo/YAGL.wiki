@@ -15,7 +15,7 @@ If you want to store or load data on files, you will need to import the [seriali
 and use `ItemYAGLParser#addAllParsers()` **JUST ONCE** before starting any IO operation (it also includes calls to `WrappersYAGLParser#addAllParsers()` so you are not needed to specify that).
 Any reference to **bukkit** requires the [bukkit module](../tree/main/item/bukkit) imported.
 
-## Items
+### Items
 The core class of this module is [Item](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/Item.java).
 This interface introduces various methods to add, edit or remove attributes in the current item.
 
@@ -35,14 +35,14 @@ Before proceeding, the reader must know the two most important functions:
 | [RecipeItem](#recipeitem)                       |
 | [PersistentItem](#persistentitem)               |
 
-### Item
+#### Item
 [Item](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/Item.java) is the parent of all other items.
 As previously anticipated,
 it provides a huge number of methods to facilitate the developer creation and declaration of items.
 It does so by allowing **method chaining** for every **setter**,
 **adder** or **remover** method, thus keeping alive the coding flow.
 
-#### BukkitItem
+##### BukkitItem
 When using the [item-bukkit module](../tree/main/item/bukkit), the developer will be able to convert the item in [ItemStacks](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html).
 To do so, it is required to _copy_ the current item to a [BukkitItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/BukkitItem.java) and then invoke the `BukkitItem#create` method:
 ```java
@@ -61,13 +61,13 @@ ItemStack skull = BukkitItem.newItem(Material.PLAYER_HEAD).create(SkullMeta.clas
 });
 ```
 
-### RecipeItem
+#### RecipeItem
 [RecipeItem](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/RecipeItem.java), which directly inherits from [Item](#item), introduces only one feature: **custom crafting recipes**.
 While we will look later at [how to create different recipes](#recipes), it is worth nothing that this special implementation allows specifying as many recipes as the user desires, thanks to the `setRecipes(Recipe[])` and `addRecipes(Recipe[])` methods.
 
 A [RecipeItem](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/RecipeItem.java) can be created by _copying_ the current item or by using `Item#newRecipeItem`.
 
-#### BukkitRecipeItem
+##### BukkitRecipeItem
 **WARNING**: by default, these will **not be registrable**. 
 To actually register the recipes on the server and start using them, an instance of [BukkitRecipeItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/BukkitRecipeItem.java) is required.
 This inherits from both [RecipeItem](#recipeitem) and [BukkitItem](#bukkititem) and provides actual uses for the methods `registerRecipes` and `unregisterRecipes`.
@@ -82,7 +82,7 @@ recipeItem.unregisterRecipes();
 recipeItem.clearRecipes();
 ```
 
-### PersistentItem
+#### PersistentItem
 **WARNING**: this section requires the [bukkit module](../tree/main/item/bukkit) to be imported.
 
 The [PersistentItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/PersistentItem.java) is a special type of item that,
