@@ -54,6 +54,7 @@ The following is a list of **some** methods with their usages:
   ```java
   Item.newItem().setMaterial("dye").setAmount(4).setDisplayName("&9Custom Lapis Lazuli");
   ```
+- `addEnchantments(Enchantment[])`: adds all the given [enchantments](Wrappers-For-Developers#enchantment);
 - `removeEnchantments(String[])`: removes the enchantments based on their name;
 - `setCustomModelData(int)`: for Minecraft 1.14+, this value allows setting custom texture packs for the item in question;
 - `isSimilar(Item, ItemField[])`: compares the current item with the given one.
