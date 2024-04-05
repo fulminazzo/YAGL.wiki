@@ -155,7 +155,7 @@ This is the typical case for **swords**, **tools**, **armors** and similar items
 
 You can create one by stating its id (used only in **Minecraft 1.13+**) and shape (has to be between _1_ and _3_):
 ```java
-ShapedRecipe recipe = new ShapedRecipe("gem-id").setShape(3, 2);
+ShapedRecipe recipe = new ShapedRecipe("gem-shaped-recipe").setShape(3, 2);
 ```
 After setting the shape, every ingredient can be added using `setIngredient(int, Item)`,
 where the index is limited by the chosen shape.
@@ -191,4 +191,15 @@ Here are some examples:
   | 3 | 4 | 5 |
   | 6 | 7 | 8 |
   ```
-  
+
+#### ShapelessRecipe
+Contrary to [ShapedRecipe](#shapedrecipe),
+[ShapelessRecipe](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/recipes/ShapelessRecipe.java)
+allows to define a recipe where the **order** of the **ingredients** **does not matter**.
+An example is every **Minecraft dye** or **every mineral block converted to its corresponding mineral**.
+
+You can create one by stating its id (used only in **Minecraft 1.13+**):
+```java
+ShapelessRecipe recipe = new ShapelessRecipe("gem-shapeless-recipe");
+```
+Then, every ingredient can be added using `addIngredient(Item)` up to **9** ingredients.
