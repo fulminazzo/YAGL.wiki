@@ -203,3 +203,18 @@ You can create one by stating its id (used only in **Minecraft 1.13+**):
 ShapelessRecipe recipe = new ShapelessRecipe("gem-shapeless-recipe");
 ```
 Then, every ingredient can be added using `addIngredient(Item)` up to **9** ingredients.
+
+#### FurnaceRecipe
+A [FurnaceRecipe](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/recipes/FurnaceRecipe.java)
+is a particular type of recipe, as it does not work in the crafting table, but rather in the **furnace**.
+
+It allows three fields to be specified:
+- `ingredient`: the **ingredient** (only one) that should be smelted;
+- `experience`: the resulting experience of the smelting;
+- `cookingTime`: the time (in seconds) for completing the smelting.
+
+  You can create one by stating its id (used only in **Minecraft 1.13+**):
+```java
+FurnaceRecipe recipe = new FurnaceRecipe("gem-furnace-recipe");
+recipe.setIngredient(Item.newItem("redstone_ore")).setExperience(10.0f).setCookingTime(0.5);
+```
