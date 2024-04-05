@@ -82,3 +82,37 @@ recipeItem.registerRecipes();
 recipeItem.unregisterRecipes();
 recipeItem.clearRecipes();
 ```
+
+### PersistentItem
+**WARNING**: this section requires the [bukkit module](../tree/main/item/bukkit) to be imported.
+
+The [PersistentItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/PersistentItem.java) is a special type of item that,
+once in the player inventory, it **cannot be moved**, **dropped** or **given**.
+Instead, the developer can choose **actions** for **click** or **interact** events,
+as well as behaviours in the player's inventory and upon death.
+
+A [PersistentItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/PersistentItem.java) can be directly created
+using its constructor,
+or by _copying_ it from an [Item](#item) (useful when loading from configuration files).
+Once created,
+it can always be retrieved by its corresponding [ItemStack](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html) using `PersistentItem#getPersistentItem(ItemStack)`.
+
+Here is a list of useful methods provided by this implementation:
+- `setMobility(Mobility)`: uses [Mobility](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/Mobility.java) to specify if the item should be **movable** inside the **player's inventory** or **totally static**;
+- `setDeathAction(DeathAction)`: uses [DeathAction](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/DeathAction.java) to specify if, upon the **player's death**, the item should **disappear** or **be respawned**;
+- `onClick(ClickItemAction)`: executes the given action upon the [InventoryClickEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/inventory/InventoryClickEvent.html) being called.
+  It supplies:
+  - the [Player](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Player.html) that clicked;
+  - the [PersistentItem](#persistentitem) in the form of [ItemStack](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html);
+  - the [ClickType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/inventory/ClickType.html).
+- `onInteract(InteractItemAction)`: executes the given action
+  upon the [PlayerInteractEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/player/PlayerInteractEvent.html) being called.
+  It supplies:
+  - the [Player](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Player.html) that interacted;
+  - the [PersistentItem](#persistentitem) in the form of [ItemStack](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html);
+  - the [Action](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/block/Action.html).
+
+**NOTE**: in order for the [PersistentItem](#persistentitem) to work properly,
+it is **mandatory**
+to register [PersistentListener](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/listeners/PersistentListener.java)
+in the `onEnable` plugin method.
