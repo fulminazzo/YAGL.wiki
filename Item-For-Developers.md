@@ -143,6 +143,8 @@ to add different recipes that will be later loaded in the server and used by pla
   for (Item ingredient : recipe)
       /* ... */
   ```
+  
+Every recipe can be **automatically loaded** and **saved** using the [serializer module](../tree/main/item/serializer).
 
 As per **Minecraft specification**, there are **three** types of recipes:
 
@@ -189,3 +191,4 @@ Here are some examples:
   | 3 | 4 | 5 |
   | 6 | 7 | 8 |
   ```
+  
