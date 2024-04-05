@@ -128,3 +128,64 @@ class MockPlugin extends JavaPlugin {
     
 }
 ```
+
+### Recipes
+When using [RecipeItem](#recipeitem) and derivatives, you will have access to the item **crafting recipe**.
+You are enabled
+to add different recipes that will be later loaded in the server and used by players to create your custom items.
+
+[Recipe](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/recipes/Recipe.java) is the core interface for each one of the implementations, and it provides some useful methods:
+- `setOutput(Item)`: sets the result in the crafting table (not necessary when using [RecipeItem](#recipeitem));
+- `size()`: shows the number of ingredients currently added;
+- `iterator()` (and more generally, it extends [Iterable](https://docs.oracle.com/javase/8/docs/api/java/lang/Iterable.html)):
+  allows using the recipe in an **enhanced for-loop** where the elements are **the ingredients**:
+  ```java
+  for (Item ingredient : recipe)
+      /* ... */
+  ```
+
+As per **Minecraft specification**, there are **three** types of recipes:
+
+#### ShapedRecipe
+A [ShapedRecipe](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/recipes/ShapedRecipe.java) requires a **certain order**
+for which the ingredients are inserted in the crafting table.
+This is the typical case for **swords**, **tools**, **armors** and similar items.
+
+You can create one by stating its id (used only in **Minecraft 1.13+**) and shape (has to be between _1_ and _3_):
+```java
+ShapedRecipe recipe = new ShapedRecipe("gem-id").setShape(3, 2);
+```
+After setting the shape, every ingredient can be added using `setIngredient(int, Item)`,
+where the index is limited by the chosen shape.
+
+Here are some examples:
+- `1x1` shape:
+  ```
+  | 0 | x | x |
+  | x | x | x |
+  | x | x | x |
+  ```
+- `1x3` shape:
+  ```
+  | 0 | 1 | 2 |
+  | x | x | x |
+  | x | x | x |
+  ```
+- `2x2` shape:
+  ```
+  | 0 | 1 | x |
+  | 2 | 3 | x |
+  | x | x | x |
+  ```
+- `3x1` shape:
+  ```
+  | 0 | x | x |
+  | 1 | x | x |
+  | 2 | x | x |
+  ```
+- `3x3` shape:
+  ```
+  | 0 | 1 | 2 |
+  | 3 | 4 | 5 |
+  | 6 | 7 | 8 |
+  ```
