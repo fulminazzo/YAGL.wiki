@@ -27,6 +27,8 @@ Before proceeding, the reader must know the two most important functions:
   This is extremely useful for converting items, but be aware that in some cases **it may cause information loss**.
   For example, converting a [RecipeItem](#recipeitem) to an [Item](#item) will discard every previous configured recipe.
 
+  Every time in this Wiki the `copy` keyword is present, it means that the item in question should invoke the `copy()` function.
+
 | **Item implementations**                        |
 |-------------------------------------------------|
 | [Item](#item)                                   |
