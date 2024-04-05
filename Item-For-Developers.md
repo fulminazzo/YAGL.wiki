@@ -42,6 +42,26 @@ it provides a huge number of methods to facilitate the developer creation and de
 It does so by allowing **method chaining** for every **setter**,
 **adder** or **remover** method, thus keeping alive the coding flow.
 
+The following is a list of **some** methods with their usages:
+- `setDurability(int)`: allows setting the durability of the item.
+  In Minecraft older versions, the durability changed the color of the object.
+  For example, dyes were identified by the `dye` material and the durability set to a certain value:
+  ```java
+  Item.newItem().setMaterial("dye").setAmount(4).setDisplayName("&9Custom Lapis Lazuli");
+  ```
+- `removeEnchantments(String[])`: removes the enchantments based on their name;
+- `setCustomModelData(int)`: for Minecraft 1.14+, this value allows setting custom texture packs for the item in question;
+- `isSimilar(Item, ItemField[])`: compares the current item with the given one.
+  They match only
+  if all the [ItemFields](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/fields/ItemField.java)
+  not specified in the second parameter are equal.
+  ```java
+  Item i1 = Item.newItem().setMaterial("stone_sword").addEnchantments("sharpness", "unbreaking");
+  Item i2 = Item.newItem().setMaterial("stone_sword").addEnchantments("sharpness", "mending");
+  i1.isSimilar(i2); // false, different enchantments
+  i1.isSimilar(i2, ItemField.ENCHANTMENTS); // true, enchantments are ignored
+  ```
+
 ##### BukkitItem
 When using the [item-bukkit module](../tree/main/item/bukkit), the developer will be able to convert the item in [ItemStacks](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html).
 To do so, it is required to _copy_ the current item to a [BukkitItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/BukkitItem.java) and then invoke the `BukkitItem#create` method:
@@ -56,8 +76,8 @@ As an example, let's go over the creation of a skull with the skin of a player:
 ```java
 // The Material enum can be used as well!
 ItemStack skull = BukkitItem.newItem(Material.PLAYER_HEAD).create(SkullMeta.class, skullMeta -> {
-  OfflinePlayer player = Bukkit.getOfflinePlayer(uuid);
-  if (player != null) skullMeta.setOwningPlayer(player);
+    OfflinePlayer player = Bukkit.getOfflinePlayer(uuid);
+    if (player != null) skullMeta.setOwningPlayer(player);
 });
 ```
 
