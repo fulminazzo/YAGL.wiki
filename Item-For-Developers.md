@@ -1,6 +1,6 @@
-**This section is dedicated to developers. If you are looking for the server admins page, [click here](Item-For-Server-Admins)**
+**This section is dedicated to developers. If you are looking for the server admins' page, [click here](Item-For-Server-Admins)**
 
-**Many of the fields referenced on this page might be or require platform specific values. [Check the glossary](Glossary)**
+**Many of the fields referenced on this page might be or require platform-specific values. [Check the glossary](Glossary)**
 
 The [item module](../tree/main/item) aims to **ease** and **improve** the **QOL** of both **server admins** and **developers** by providing **common**, **intuitive** methods of creating and customizing objects.
 
@@ -21,9 +21,9 @@ This interface introduces various methods to add, edit or remove attributes in t
 
 In this section, we will go over every implementation of [Item](#item), how they can be used and what are their capabilities.
 Before proceeding, the reader must know the two most important functions:
-- `Item#newItem()`: allows to **create** a new empty implementation of [Item](#item).
+- `Item#newItem()`: allows **creating** a new empty implementation of [Item](#item).
   This will create an empty item ready to be used;
-- `Item#copy(Class)`: allows to **copy** the current [Item](#item) to another **implementation** of it.
+- `Item#copy(Class)`: allows **copying** the current [Item](#item) to another **implementation** of it.
   This is extremely useful for converting items, but be aware that in some cases **it may cause information loss**.
   For example, converting a [RecipeItem](#recipeitem) to an [Item](#item) will discard every previous configured recipe.
 
@@ -38,8 +38,10 @@ Before proceeding, the reader must know the two most important functions:
 
 ### Item
 [Item](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/Item.java) is the parent of all other items.
-As previously anticipated, it provides a huge amount of methods to facilitate the developer creation and declaration of items.
-It does so by allowing **method chaining** for every **setter**, **adder** or **remover** method, thus keeping alive the coding flow.
+As previously anticipated,
+it provides a huge number of methods to facilitate the developer creation and declaration of items.
+It does so by allowing **method chaining** for every **setter**,
+**adder** or **remover** method, thus keeping alive the coding flow.
 
 #### BukkitItem
 When using the [item-bukkit module](../tree/main/item/bukkit), the developer will be able to convert the item in [ItemStacks](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html).
@@ -50,7 +52,7 @@ ItemStack stack = Item.newItem("diamond_sword").setAmount(1).copy(BukkitItem.cla
 **NOTE**: you can also use `BukkitItem#newItem` to immediately have access to the `create` method, without calling `copy`.
 
 In case the developer wants more control, or requires a feature in the moment of the creation that **YAGL** does not introduce, a `BukkitItem#create(Class, Consumer)` is provided:
-this allows to change the final stack meta at the moment of the creation.
+this allows changing the final stack meta at the moment of the creation.
 As an example, let's go over the creation of a skull with the skin of a player:
 ```java
 // The Material enum can be used as well!
@@ -62,7 +64,7 @@ ItemStack skull = BukkitItem.newItem(Material.PLAYER_HEAD).create(SkullMeta.clas
 
 ### RecipeItem
 [RecipeItem](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/RecipeItem.java), which directly inherits from [Item](#item), introduces only one feature: **custom crafting recipes**.
-While we will look later at [how to create different recipes](#recipes), it is worth nothing that this special implementation allows to specify as many recipes as the user desires, thanks to the `setRecipes(Recipe[])` and `addRecipes(Recipe[])` methods.
+While we will look later at [how to create different recipes](#recipes), it is worth nothing that this special implementation allows specifying as many recipes as the user desires, thanks to the `setRecipes(Recipe[])` and `addRecipes(Recipe[])` methods.
 
 A [RecipeItem](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/RecipeItem.java) can be created by _copying_ the current item or by using `Item#newRecipeItem`.
 

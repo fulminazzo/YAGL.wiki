@@ -1,6 +1,6 @@
-**This section is dedicated to developers. If you are looking for the server admins page, [click here](Wrappers-For-Server-Admins)**
+**This section is dedicated to developers. If you are looking for the server admins' page, [click here](Wrappers-For-Server-Admins)**
 
-**Many of the fields referenced on this page might be or require platform specific values. [Check the glossary](Glossary)**
+**Many of the fields referenced on this page might be or require platform-specific values. [Check the glossary](Glossary)**
 
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
 which is totally independent of any platform.
@@ -17,7 +17,7 @@ Any reference to **bukkit** requires the [bukkit module](../tree/main/wrappers/b
 
 ### Enchantment
 The [Enchantment](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Enchantment.java) 
-class allows to create a wrapper for an enchantment.
+class allows creating a wrapper for an enchantment.
 These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
 Check the [relative server admins section](Wrappers-For-Server-Admins#enchants) to understand the default values of the constructors.
 
@@ -28,12 +28,12 @@ Enchantment enchantment = new Enchantment("sharpness", 3);
 
 To convert from and to Bukkit, you can use functions from 
 [WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/WrappersAdapter.java):
-- `enchantToWEnchant(Enchantment, int)`: allows to convert a **Bukkit** enchantment and a level to a **YAGL** Enchantment;
-- `wEnchantToEnchant(Enchantment)`: allows to convert a **YAGL** enchantment by returning a tuple with the corresponding **Bukkit** enchantment and the level.
+- `enchantToWEnchant(Enchantment, int)`: allows converting a **Bukkit** enchantment and a level to a **YAGL** Enchantment;
+- `wEnchantToEnchant(Enchantment)`: allows converting a **YAGL** enchantment by returning a tuple with the corresponding **Bukkit** enchantment and the level.
 
 ### PotionEffect
 The [PotionEffect](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/PotionEffect.java)
-class allows to create a wrapper for a potion effect.
+class allows creating a wrapper for a potion effect.
 These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
 Check the [relative server admins section](Wrappers-For-Server-Admins#potions) to understand the default values of the constructors.
 
@@ -44,12 +44,12 @@ PotionEffect potionEffect = new PotionEffect("strength", 2, 2, false, true);
 
 To convert from and to Bukkit, you can use functions from
 [WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/WrappersAdapter.java):
-- `potionEffectToWPotionEffect(PotionEffect)`: allows to convert a **Bukkit** PotionEffect to a **YAGL** PotionEffect;
-- `wPotionEffectToPotionEffect(PotionEffect)`: allows to convert a **YAGL** PotionEffect to a **Bukkit** PotionEffect;
+- `potionEffectToWPotionEffect(PotionEffect)`: allows converting a **Bukkit** PotionEffect to a **YAGL** PotionEffect;
+- `wPotionEffectToPotionEffect(PotionEffect)`: allows converting a **YAGL** PotionEffect to a **Bukkit** PotionEffect;
 
 ### Sound
 The [Sound](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Sound.java)
-class allows to create a wrapper for a sound.
+class allows creating a wrapper for a sound.
 These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
 Check the [relative server admins section](Wrappers-For-Server-Admins#sounds) to understand the default values of the constructors.
 
@@ -62,7 +62,7 @@ You cannot directly convert a **YAGL** Sound to Bukkit, but you can play it for 
 To do so, you can use functions from
 [WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/WrappersAdapter.java):
 - `playSound(Player, Location, Sound)`: plays the specified sound for the player at the given location;
-- `playCustomSound(Player, Location, Sound)`: contrary to its normal variant, this function allows to play a sounds for the player **WITHOUT** checking it first.
+- `playCustomSound(Player, Location, Sound)`: contrary to its normal variant, this function allows playing a sound for the player **WITHOUT** checking it first.
   This means that, if the sound is invalid, no exception will be thrown.
 
 ### Particle
@@ -80,7 +80,7 @@ There are many functions to convert **YAGL** Particle to **Bukkit** in
 - `spawnParticle(Player, Particle, Location, int, double, double, double)`: spawns the given **YAGL** particle for the specified player at the given location with the given parameters (count and offset).
   There is also a counterpart with no offsets required;
 - `spawnParticle(Player, Particle, double, double, double, int, double, double, double)`: constructs a new _Location_ from the player current world and the given _x_, _y_, _z_ values.
-  Then, invokes the previous function;
+  Then, it invokes the previous function;
 - `spawnParticle(Player, World, Location, int, double, double, double)`: like its _Player_ counterpart, but for the whole world;
 - `spawnParticle(Player, World, double, double, double, int, double, double, double)`: like its _Player_ counterpart, but for the whole world.
 
@@ -90,7 +90,7 @@ However, some can have optional parameters passed that will change their default
 To do so, a [ParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleOption.java)
 class is provided with many implementations.
 
-Here are a full list of particles allowing options with examples:
+Here is a full list of particles allowing options with examples:
 - `REDSTONE`, requires a [DustParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/DustParticleOption.java) with two parameters:
   - the [Color](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/Color.java) of the particle, either with `Color#fromARGB(String)` or by one of the default values:
     _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_, _FUCHSIA_, _PURPLE_, _ORANGE_;
@@ -163,8 +163,8 @@ For example: `spawnParticle(Player, Particle, Location, int, double, double, dou
 #### Special types of effects
 As seen for **particles**, also **effects** can have specific options.
 
-Here are a full list of effects allowing options with examples:
-- `SMOKE`, allows to specify the direction of the smoke.
+Here is a full list of effects allowing options with examples:
+- `SMOKE`, allows specifying the direction of the smoke.
   Any value is accepted, but, based on the platform in use, these can be wrong;
 ```java
 Particle particle = ParticleType.SMOKE.createParticle(new PrimitiveParticleOption<>("NORTH"));
@@ -175,11 +175,11 @@ Particle particle = ParticleType.SMOKE.createParticle(new PrimitiveParticleOptio
 ```java
 Particle particle = ParticleType.POTION_BREAK.createParticle(new PotionParticleOption(new Potion("strength", 2, true, false)));
 ```
-- `VILLAGER_PLANT_GROW`, allows to specify the number of particles;
+- `VILLAGER_PLANT_GROW`, allows specifying the number of particles;
 ```java
 Particle particle = ParticleType.VILLAGER_PLANT_GROW.createParticle(new PrimitiveParticleOption<>(15));
 ```
-- `ITEM_BREAK`, allows to specify the material (id) of the item;
+- `ITEM_BREAK`, allows specifying the material (id) of the item;
 ```java
 Particle particle = ParticleType.ITEM_BREAK.createParticle(new PrimitiveParticleOption<>("DIAMOND_SWORD"));
 ```
@@ -195,15 +195,15 @@ Particle particle = ParticleType.TILE_BREAK.createParticle(new MaterialDataOptio
 ```java
 Particle particle = ParticleType.TILE_DUST.createParticle(new MaterialDataOption("oak_log[1]"));
 ```
-- `COMPOSTER_FILL_ATTEMPT`, allows to specify if the attempt was successful or not.
+- `COMPOSTER_FILL_ATTEMPT`, allows specifying if the attempt was successful or not.
 ```java
 Particle particle = ParticleType.COMPOSTER_FILL_ATTEMPT.createParticle(new PrimitiveParticleOption<>(true));
 ```
-- `BONE_MEAL_USE`, allows to specify the number of particles.
+- `BONE_MEAL_USE`, allows specifying the number of particles.
 ```java
 Particle particle = ParticleType.BONE_MEAL_USE.createParticle(new PrimitiveParticleOption<>(7));
 ```
-- `ELECTRIC_SPARK`, allows to specify the axis of the particle. This can either be `X`, `Y` or `Z`.
+- `ELECTRIC_SPARK`, allows specifying the axis of the particle. This can either be `X`, `Y` or `Z`.
 ```java
 Particle particle = ParticleType.ELECTRIC_SPARK.createParticle(new PrimitiveParticleOption<>("X"));
 ```

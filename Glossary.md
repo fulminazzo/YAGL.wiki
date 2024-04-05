@@ -1,5 +1,5 @@
 In this page, you will find all the possible values for many fields described in the wiki.
-They are divided in **general** and **platform specific**.
+They are divided in **general** and **platform-specific**.
 
 ## General
 ### [Particles](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleType.java)

@@ -1,6 +1,6 @@
-**This section is dedicated to server admins. If you are looking for the developers page, [click here](Wrappers-For-Developers)**
+**This section is dedicated to server admins. If you are looking for the developers' page, [click here](Wrappers-For-Developers)**
 
-**Many of the fields referenced on this page might be or require platform specific values. [Check the glossary](Glossary)**
+**Many of the fields referenced on this page might be or require platform-specific values. [Check the glossary](Glossary)**
 
 The [wrappers module](../tree/main/wrappers) is a general subproject for holding multiple **Minecraft objects**.
 Its main focus is to provide an **easy solution** for both **server admins** and **developers** to **store** and **load** Minecraft specific **data from any platform**.
@@ -76,9 +76,10 @@ simple-optionable-particle:
 
 #### Special types of particles
 As anticipated, some particles can have **specific options** that will change their **behaviour**.
-These are particle specific, and **should not be mixed** with others, as they can be either **ignored** or cause **errors**.
+These are particle-specific, and **should not be mixed** with others,
+as they can be either **ignored** or cause **errors**.
 
-Here are a full list with examples:
+Here is a full list of examples:
 - `REDSTONE`, two options can be specified:
   - the color of the particle, either in [HEX format](https://g.co/kgs/vaHQ1re) or by one of the default values:
     _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_, _FUCHSIA_, _PURPLE_, _ORANGE_;
@@ -141,7 +142,7 @@ particle:
   type: SHRIEK
   option: 3
 ```
-- `VIBRATION`, there is no official way of modifying values for this type, therefore its interchangeability will depend on the developer.
+- `VIBRATION`, there is no official way of modifying values for this type; therefore, its interchangeability will depend on the developer.
 
 #### Effects
 **WARNING**: the following section contains some deprecated features for Minecraft versions prior to _1.13_.
@@ -160,15 +161,15 @@ simple-effect: ENDER_SIGNAL
 #### Special types of effects
 As for the **particles** case, also **effects** support specific options based on the effect.
 
-Here a full list with examples:
-- `SMOKE`, allows to specify the direction of the smoke. 
+Here a full list of examples:
+- `SMOKE`, allows specifying the direction of the smoke. 
   Any value is accepted, but, based on the platform in use, these can be wrong;
 ```yaml
 effect:
   type: SMOKE
   option: NORTH
 ```
-- `POTION_BREAK`, allows to specify a potion in a format similar to [Potions](#potions).
+- `POTION_BREAK`, allows specifying a potion in a format similar to [Potions](#potions).
   The allowed values are:
   - `type`: the type of the potion (name);
   - `level`: the level of the potion (can be either `1` or `2`, by default `1`);
@@ -179,52 +180,54 @@ effect:
   type: POTION_BREAK
   option: "strength:2:false:true"
 ```
-- `VILLAGER_PLANT_GROW`, allows to specify the number of particles.
+- `VILLAGER_PLANT_GROW`, allows specifying the number of particles.
 ```yaml
 effect:
   type: VILLAGER_PLANT_GROW
   option: 15
 ```
-- `ITEM_BREAK`, allows to specify the material (id) of the item;
+- `ITEM_BREAK`, allows specifying the material (id) of the item;
 ```yaml
 effect:
   type: ITEM_BREAK
   option: DIAMOND_SWORD
 ```
-- `TILE_BREAK`, allows to specify the material (id) of the item and its data as numbers;
+- `TILE_BREAK`, allows specifying the material (id) of the item and its data as numbers;
   **WARNING**: this option is deprecated for Minecraft _1.13+_.
 ```yaml
 effect:
   type: TILE_BREAK
   option: oak_log[1]
 ```
-- `TILE_DUST`, allows to specify the material (id) of the item and its data as numbers;
+- `TILE_DUST`, allows specifying the material (id) of the item and its data as numbers;
   **WARNING**: this option is deprecated for Minecraft _1.13+_.
 ```yaml
 effect:
   type: TILE_DUST
   option: oak_log[1]
 ```
-- `COMPOSTER_FILL_ATTEMPT`, allows to specify if the attempt was successful or not.
+- `COMPOSTER_FILL_ATTEMPT`, allows specifying if the attempt was successful or not.
 ```yaml
 effect:
   type: COMPOSTER_FILL_ATTEMPT
   option: true
 ```
-- `BONE_MEAL_USE`, allows to specify the number of particles.
+- `BONE_MEAL_USE`, allows specifying the number of particles.
 ```yaml
 effect:
   type: BONE_MEAL_USE
   option: 7
 ```
-- `ELECTRIC_SPARK`, allows to specify the axis of the particle. This can either be `X`, `Y` or `Z`.
+- `ELECTRIC_SPARK`, allows specifying the axis of the particle. This can either be `X`, `Y` or `Z`.
 ```yaml
 effect:
   type: ELECTRIC_SPARK
   option: Z
 ```
-- `INSTANT_POTION_BREAK`, allows to specify the color of the broken potion, either in [HEX format](https://g.co/kgs/vaHQ1re) or by one of the default values:
-  _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_, _FUCHSIA_, _PURPLE_, _ORANGE_.
+- `INSTANT_POTION_BREAK`, allows specifying the color of the broken potion,
+  either in [HEX format](https://g.co/kgs/vaHQ1re) or by one of the default values:
+  _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_,
+  _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_, _FUCHSIA_, _PURPLE_, _ORANGE_.
 ```yaml
 effect:
   type: INSTANT_POTION_BREAK

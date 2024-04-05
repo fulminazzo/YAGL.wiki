@@ -1,6 +1,6 @@
-**This section is dedicated to server admins. If you are looking for the developers page, [click here](Item-For-Developers)**
+**This section is dedicated to server admins. If you are looking for the developers' page, [click here](Item-For-Developers)**
 
-**Many of the fields referenced on this page might be or require platform specific values. [Check the glossary](Glossary)**
+**Many of the fields referenced on this page might be or require platform-specific values. [Check the glossary](Glossary)**
 
 The [item module](../tree/main/item) is a specific module that allows **serialization** and creation of custom **items** in **Minecraft**.
 
@@ -87,7 +87,7 @@ item:
 ```
 
 #### Shaped recipe
-The `SHAPED` type recipe allows to create a recipe that **requires an order** for which the ingredients are put in.
+The `SHAPED` type recipe allows creating a recipe that **requires an order** for which the ingredients are put in.
 If the ingredients are not put in the correct order, the item will not be crafted.
 The available fields are:
 - `shape`: the shape of the recipe in the crafting table.
@@ -122,7 +122,7 @@ item:
 
 #### Shapeless recipe
 The `SHAPELESS` type recipe defines a recipe that **does not require an order** for the ingredients.
-They can be put in any position in the crafting table and the result will always be the same.
+They can be put in any position in the crafting table, and the result will always be the same.
 The available fields are:
 - `ingredients`: a list of [valid items](#items) specified in sections. 
   The name of the sections should be a **numerical index** that counts from `0`.
@@ -144,7 +144,7 @@ item:
 ```
 
 #### Furnace recipe
-The `FURNACE` type recipe allows to set the current item as the result of smelting in the furnace.
+The `FURNACE` type recipe allows setting the current item as the result of smelting in the furnace.
 The available fields are:
 - `ingredient`: the item that should be smelted. Has to be a [valid item](#items);
 - `experience`: the resulting experience of the smelting;
