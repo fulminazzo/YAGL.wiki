@@ -6,6 +6,9 @@ The [item module](../tree/main/item) aims to **ease** and **improve** the **QOL*
 
 It does so by providing a comprehensive **API** with **method chaining** and **basic constructors** that reduces the overhead introduced by [ItemMeta](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/meta/ItemMeta.html).
 
+**NOTE**: the [item module](../tree/main/item) automatically imports the corresponding [wrappers module](Wrappers-For-Developers) (when working with the `item-base` module, the `wrappers-base` will be imported, with the `item-serializer` the `wrappers-serializer` is and so on).
+This is required for features like [enchantments](Wrappers-For-Developers#enchantment) to work properly and across versions.
+
 All the objects described in this section are part of the [base module](../tree/main/item/base),
 which is totally independent of any platform.
 If you want to store or load data on files, you will need to import the [serializer module](../tree/main/item/serializer)
@@ -30,3 +33,8 @@ Before proceeding, the reader must know the two most important functions:
 | [RecipeItem](#recipeitem)                       |
 | [PersistentItem](#persistentitem)               |
 | [MovablePersistentItem](#movablepersistentitem) |
+
+### Item
+[Item](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/Item.java) is the parent of all other items.
+As previously anticipated, it provides a huge amount of methods to facilitate the developer creation and declaration of items.
+It does so by allowing **method chaining** for every **setter**, **adder** or **remover** method, thus keeping alive the coding flow.
