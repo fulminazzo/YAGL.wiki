@@ -2,7 +2,9 @@
 
 **Many of the fields referenced on this page might be or require platform-specific values. [Check the glossary](Glossary)**
 
-The [item module](../tree/main/item) aims to **ease** and **improve** the **QOL** of both **server admins** and **developers** by providing **common**, **intuitive** methods of creating and customizing objects.
+The [item module](../tree/main/item) aims to **ease**
+and **improve** the **QoL** of both **server admins** and **developers** by providing **common**,
+**intuitive** methods of creating and customizing objects.
 
 It does so by providing a comprehensive **API** with **method chaining** and **basic constructors** that reduces the overhead introduced by [ItemMeta](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/meta/ItemMeta.html).
 
@@ -12,7 +14,7 @@ This is required for features like [enchantments](Wrappers-For-Developers#enchan
 All the objects described in this section are part of the [base module](../tree/main/item/base),
 which is totally independent of any platform.
 If you want to store or load data on files, you will need to import the [serializer module](../tree/main/item/serializer)
-and use `ItemYAGLParser#addAllParsers()` **JUST ONCE** before starting any IO operation (it also includes calls to `WrappersYAGLParser#addAllParsers()` so you are not needed to specify that).
+and use `ItemYAGLParser#addAllParsers()` **JUST ONCE** before starting any IO operation (it also includes calls to `WrappersYAGLParser#addAllParsers()` so you are not required to specify that).
 Any reference to **bukkit** requires the [bukkit module](../tree/main/item/bukkit) imported.
 
 | **Table of contents** |
@@ -32,7 +34,8 @@ Before proceeding, the reader must know the two most important functions:
   This is extremely useful for converting items, but be aware that in some cases **it may cause information loss**.
   For example, converting a [RecipeItem](#recipeitem) to an [Item](#item) will discard every previous configured recipe.
 
-  Every time in this Wiki the `copy` keyword is present, it means that the item in question should invoke the `copy()` function.
+  Every time in this Wiki the _copy_ keyword is present,
+  it means that the item in question should invoke the `copy()` function.
 
 | **Item implementations**                        |
 |-------------------------------------------------|
@@ -47,16 +50,16 @@ it provides a huge number of methods to facilitate the developer creation and de
 It does so by allowing **method chaining** for every **setter**,
 **adder** or **remover** method, thus keeping alive the coding flow.
 
-The following is a list of **some** methods with their usages:
-- `setDurability(int)`: allows setting the durability of the item.
-  In Minecraft older versions, the durability changed the color of the object.
-  For example, dyes were identified by the `dye` material and the durability set to a certain value:
+The following is a list of **some** of them with their usages:
+- `setDurability(int)`: allows setting the **durability** of the item.
+  In **Minecraft older versions**, the durability changed the **color** of the object.
+  For example, dyes were identified by the `dye` **material** and the **durability** set to a certain value:
   ```java
-  Item.newItem().setMaterial("dye").setAmount(4).setDisplayName("&9Custom Lapis Lazuli");
+  Item.newItem().setMaterial("dye").setDurability(4).setDisplayName("&9Custom Lapis Lazuli");
   ```
 - `addEnchantments(Enchantment[])`: adds all the given [enchantments](Wrappers-For-Developers#enchantment);
 - `removeEnchantments(String[])`: removes the enchantments based on their name;
-- `setCustomModelData(int)`: for Minecraft 1.14+, this value allows setting custom texture packs for the item in question;
+- `setCustomModelData(int)`: for **Minecraft 1.14+**, this value allows setting **custom texture packs** for the item in question;
 - `isSimilar(Item, ItemField[])`: compares the current item with the given one.
   They match only
   if all the [ItemFields](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/fields/ItemField.java)
@@ -77,7 +80,7 @@ ItemStack stack = Item.newItem("diamond_sword").setAmount(1).copy(BukkitItem.cla
 **NOTE**: you can also use `BukkitItem#newItem` to immediately have access to the `create` method, without calling `copy`.
 
 In case the developer wants more control, or requires a feature in the moment of the creation that **YAGL** does not introduce, a `BukkitItem#create(Class, Consumer)` is provided:
-this allows changing the final stack meta at the moment of the creation.
+this allows changing the final stack meta before returning.
 As an example, let's go over the creation of a skull with the skin of a player:
 ```java
 // The Material enum can be used as well!
@@ -96,7 +99,7 @@ A [RecipeItem](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/Reci
 ##### BukkitRecipeItem
 **WARNING**: by default, these will **not be registrable**. 
 To actually register the recipes on the server and start using them, an instance of [BukkitRecipeItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/BukkitRecipeItem.java) is required.
-This inherits from both [RecipeItem](#recipeitem) and [BukkitItem](#bukkititem) and provides actual uses for the methods `registerRecipes` and `unregisterRecipes`.
+This implementation is the fusion of [RecipeItem](#recipeitem) and [BukkitItem](#bukkititem), and supplies functionality for the methods `registerRecipes` and `unregisterRecipes`.
 
 **NOTE**: a `clearRecipes` method is also present, which will **delete** all the previously set recipes. 
 Doing so will **NOT unregister them**, so it is advised to manually unsubscribe all of them before proceeding.
