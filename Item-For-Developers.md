@@ -115,3 +115,16 @@ Here is a list of useful methods provided by this implementation:
 it is **mandatory**
 to register [PersistentListener](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/listeners/PersistentListener.java)
 in the `onEnable` plugin method.
+
+```java
+class MockPlugin extends JavaPlugin {
+    
+    @Override
+    public void onEnable() {
+        /* ... */
+        Bukkit.getPluginManager().registerEvents(new PersistentListener(), this);
+        /* ... */
+    }
+    
+}
+```
