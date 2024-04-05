@@ -15,6 +15,11 @@ If you want to store or load data on files, you will need to import the [seriali
 and use `ItemYAGLParser#addAllParsers()` **JUST ONCE** before starting any IO operation (it also includes calls to `WrappersYAGLParser#addAllParsers()` so you are not needed to specify that).
 Any reference to **bukkit** requires the [bukkit module](../tree/main/item/bukkit) imported.
 
+| **Table of contents** |
+|-----------------------|
+| [Items](#items)       |
+| [Recipes](#recipes)   |
+
 ### Items
 The core class of this module is [Item](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/Item.java).
 This interface introduces various methods to add, edit or remove attributes in the current item.
