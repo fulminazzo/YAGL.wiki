@@ -59,3 +59,24 @@ ItemStack skull = BukkitItem.newItem(Material.PLAYER_HEAD).create(SkullMeta.clas
   if (player != null) skullMeta.setOwningPlayer(player);
 });
 ```
+
+### RecipeItem
+[RecipeItem](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/RecipeItem.java), which directly inherits from [Item](#item), introduces only one feature: **custom crafting recipes**.
+While we will look later at [how to create different recipes](#recipes), it is worth nothing that this special implementation allows to specify as many recipes as the user desires, thanks to the `setRecipes(Recipe[])` and `addRecipes(Recipe[])` methods.
+
+A [RecipeItem](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/RecipeItem.java) can be created by _copying_ the current item or by using `Item#newRecipeItem`.
+
+#### BukkitRecipeItem
+**WARNING**: by default, these will **not be registrable**. 
+To actually register the recipes on the server and start using them, an instance of [BukkitRecipeItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/BukkitRecipeItem.java) is required.
+This inherits from both [RecipeItem](#recipeitem) and [BukkitItem](#bukkititem) and provides actual uses for the methods `registerRecipes` and `unregisterRecipes`.
+
+**NOTE**: a `clearRecipes` method is also present, which will **delete** all the previously set recipes. 
+Doing so will **NOT unregister them**, so it is advised to manually unsubscribe all of them before proceeding.
+```java
+RecipeItem recipeItem = BukkitItem.newRecipeItem("diamond_block").setRecipes(/* ... */);
+recipeItem.registerRecipes();
+/* ... */
+recipeItem.unregisterRecipes();
+recipeItem.clearRecipes();
+```
