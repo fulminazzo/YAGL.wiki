@@ -34,7 +34,6 @@ Before proceeding, the reader must know the two most important functions:
 | [Item](#item)                                   |
 | [RecipeItem](#recipeitem)                       |
 | [PersistentItem](#persistentitem)               |
-| [MovablePersistentItem](#movablepersistentitem) |
 
 ### Item
 [Item](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/Item.java) is the parent of all other items.
