@@ -1,6 +1,10 @@
 ### [item for server admins](Item-For-Server-Admins)
 - [Items](Item-For-Server-Admins#items)
 - [Recipes](Item-For-Server-Admins#item-recipes)
+- 
+### [item for developers](Item-For-Developers)
+- [Items](Item-For-Developers#items)
+- [Recipes](Item-For-Developers#recipes)
 
 ### [wrappers for server admins](Wrappers-For-Server-Admins)
 - [Enchantments](Wrappers-For-Server-Admins#enchants)
