@@ -12,3 +12,21 @@ If you want to store or load data on files, you will need to import the [seriali
 and use `ItemYAGLParser#addAllParsers()` **JUST ONCE** before starting any IO operation (it also includes calls to `WrappersYAGLParser#addAllParsers()` so you are not needed to specify that).
 Any reference to **bukkit** requires the [bukkit module](../tree/main/item/bukkit) imported.
 
+## Items
+The core class of this module is [Item](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/Item.java).
+This interface introduces various methods to add, edit or remove attributes in the current item.
+
+In this section, we will go over every implementation of [Item](#item), how they can be used and what are their capabilities.
+Before proceeding, the reader must know the two most important functions:
+- `Item#newItem()`: allows to **create** a new empty implementation of [Item](#item).
+  This will create an empty item ready to be used;
+- `Item#copy(Class)`: allows to **copy** the current [Item](#item) to another **implementation** of it.
+  This is extremely useful for converting items, but be aware that in some cases **it may cause information loss**.
+  For example, converting a [RecipeItem](#recipeitem) to an [Item](#item) will discard every previous configured recipe.
+
+| **Item implementations**                        |
+|-------------------------------------------------|
+| [Item](#item)                                   |
+| [RecipeItem](#recipeitem)                       |
+| [PersistentItem](#persistentitem)               |
+| [MovablePersistentItem](#movablepersistentitem) |
