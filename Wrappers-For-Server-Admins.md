@@ -2,6 +2,8 @@
 
 **Many of the fields referenced on this page might be or require platform-specific values. [Check the glossary](Glossary)**
 
+<br/>
+
 The [wrappers module](../tree/main/wrappers) is a general subproject for holding multiple **Minecraft objects**.
 Its main focus is to provide an **easy solution** for both **server admins** and **developers** to **store** and **load** Minecraft specific **data from any platform**.
 

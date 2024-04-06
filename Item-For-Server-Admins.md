@@ -2,6 +2,8 @@
 
 **Many of the fields referenced on this page might be or require platform-specific values. [Check the glossary](Glossary)**
 
+<br/>
+
 The [item module](../tree/main/item) is a specific module that allows **serialization** and creation of custom **items** in **Minecraft**.
 
 Its main focus is to **ease** and **uniform** the **developers** work with **server admins** configurations, 

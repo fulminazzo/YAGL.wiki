@@ -2,6 +2,8 @@
 
 **Many of the fields referenced on this page might be or require platform-specific values. [Check the glossary](Glossary)**
 
+<br/>
+
 All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
 which is totally independent of any platform.
 If you want to store or load data on files, you will need to import the [serializer module](../tree/main/wrappers/serializer)
