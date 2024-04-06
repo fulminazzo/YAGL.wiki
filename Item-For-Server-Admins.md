@@ -16,7 +16,7 @@ and **server admins** will have all the advantages that this project provides.
 | [Items](#items)                    |
 | [Recipes for items](#item-recipes) |
 
-### Items
+## Items
 An **Item** can be created by specifying its values with their **Minecraft names**.
 The only one required for the actual creation of the item is `material`:
 
@@ -59,7 +59,7 @@ Here are a few notes for the fields:
 - `display-name` and `lore`: on versions higher than **Minecraft 1.16**, [HEX colors](https://g.co/kgs/vaHQ1re) can be used;
 - `enchantments`: these can be specified using the format described in the [relative wrappers section](Wrappers-For-Server-Admins#enchants);
 
-### Item recipes
+## Item recipes
 By default, **every item supports multiple recipes** to be added.
 However, it is up to the developer to **register** them:
 if they explicitly stated that the **recipes** should be **ignored**, adding or modifying the `recipes` section will **not cause errors**, but rather, the whole configuration will be **discarded**.
@@ -88,7 +88,7 @@ item:
       type: "FURNACE"
 ```
 
-#### Shaped recipe
+### Shaped recipe
 The `SHAPED` type recipe allows creating a recipe that **requires an order** for which the ingredients are put in.
 If the ingredients are not put in the correct order, the item will not be crafted.
 The available fields are:
@@ -122,7 +122,7 @@ item:
       type: "SHAPED"
 ```
 
-#### Shapeless recipe
+### Shapeless recipe
 The `SHAPELESS` type recipe defines a recipe that **does not require an order** for the ingredients.
 They can be put in any position in the crafting table, and the result will always be the same.
 The available fields are:
@@ -145,7 +145,7 @@ item:
       type: "SHAPELESS"
 ```
 
-#### Furnace recipe
+### Furnace recipe
 The `FURNACE` type recipe allows setting the current item as the result of smelting in the furnace.
 The available fields are:
 - `ingredient`: the item that should be smelted. Has to be a [valid item](#items);

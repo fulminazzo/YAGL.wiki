@@ -29,7 +29,7 @@ Any reference to **bukkit** requires the [bukkit module](../tree/main/item/bukki
 | [Items](#items)       |
 | [Recipes](#recipes)   |
 
-### Items
+## Items
 The core class of this module is [Item](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/Item.java).
 This interface introduces various methods to add, edit or remove attributes in the current item.
 
@@ -50,7 +50,7 @@ Before proceeding, the reader must know the two most important functions:
 | [RecipeItem](#recipeitem)                       |
 | [PersistentItem](#persistentitem)               |
 
-#### Item
+### Item
 [Item](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/Item.java) is the parent of all other items.
 As previously anticipated,
 it provides a huge number of utilities to facilitate the developer in the creation and declaration of items.
@@ -78,7 +78,7 @@ The following is a list of the **remarkable ones** with their usages:
   i1.isSimilar(i2, ItemField.ENCHANTMENTS); // true, enchantments are ignored
   ```
 
-##### BukkitItem
+#### BukkitItem
 When using the [item-bukkit module](../tree/main/item/bukkit), the developer will be able to convert the item in [ItemStacks](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html).
 To do so, it is required to _copy_ the current item to a [BukkitItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/BukkitItem.java) and then invoke the `BukkitItem#create` method:
 ```java
@@ -97,7 +97,7 @@ ItemStack skull = BukkitItem.newItem(Material.PLAYER_HEAD).create(SkullMeta.clas
 });
 ```
 
-#### RecipeItem
+### RecipeItem
 [RecipeItem](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/RecipeItem.java), which directly inherits from [Item](#item), introduces only one feature: **custom crafting recipes**.
 While we will look later at [how to create different recipes](#recipes), 
 it is worth nothing that this special implementation allows specifying as many recipes as the user desires, 
@@ -116,7 +116,7 @@ A [RecipeItem](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/Reci
 To actually add them in the server,
 an instance of [BukkitRecipeItem](#bukkitrecipeitem) is required.
 
-##### BukkitRecipeItem
+#### BukkitRecipeItem
 [BukkitRecipeItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/BukkitRecipeItem.java) 
 is an implementation fusion of [RecipeItem](#recipeitem) and [BukkitItem](#bukkititem);
 it supplies real functionality for the methods `registerRecipes` and `unregisterRecipes`.
@@ -131,7 +131,7 @@ recipeItem.unregisterRecipes();
 recipeItem.clearRecipes();
 ```
 
-#### PersistentItem
+### PersistentItem
 **WARNING**: this section requires the [bukkit module](../tree/main/item/bukkit) to be imported.
 
 The [PersistentItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/PersistentItem.java) is a special type of item that,
@@ -178,7 +178,7 @@ class MockPlugin extends JavaPlugin {
 }
 ```
 
-### Recipes
+## Recipes
 When using [RecipeItem](#recipeitem) and derivatives, you will have access to the item **crafting recipe**.
 You are enabled
 to add different recipes that will be later loaded in the server and used by players to create your custom items.
@@ -198,7 +198,7 @@ Every recipe can be **automatically loaded** and **saved** using the [serializer
 
 As per **Minecraft specification**, there are **three** types of recipes:
 
-#### ShapedRecipe
+### ShapedRecipe
 A [ShapedRecipe](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/recipes/ShapedRecipe.java) requires a **certain order**
 for which the ingredients are inserted in the crafting table.
 This is the typical case for **swords**, **tools**, **armors** and similar items.
@@ -242,7 +242,7 @@ Here are some examples:
   | 6 | 7 | 8 |
   ```
 
-#### ShapelessRecipe
+### ShapelessRecipe
 Contrary to [ShapedRecipe](#shapedrecipe),
 [ShapelessRecipe](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/recipes/ShapelessRecipe.java)
 allows to define a recipe where the **order** of the **ingredients** **does not matter**.
@@ -254,7 +254,7 @@ ShapelessRecipe recipe = new ShapelessRecipe("gem-shapeless-recipe");
 ```
 Then, every ingredient can be added using `addIngredient(Item)` up to **9** ingredients.
 
-#### FurnaceRecipe
+### FurnaceRecipe
 A [FurnaceRecipe](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/recipes/FurnaceRecipe.java)
 is a particular type of recipe, as it does not work in the crafting table, but rather in the **furnace**.
 

@@ -17,7 +17,7 @@ Any reference to **bukkit** requires the [bukkit module](../tree/main/wrappers/b
 | [Sound](#sound)               |
 | [Particle](#particle)         |
 
-### Enchantment
+## Enchantment
 The [Enchantment](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Enchantment.java) 
 class allows creating a wrapper for an enchantment.
 These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
@@ -33,7 +33,7 @@ To convert from and to Bukkit, you can use functions from
 - `enchantToWEnchant(Enchantment, int)`: allows converting a **Bukkit** enchantment and a level to a **YAGL** Enchantment;
 - `wEnchantToEnchant(Enchantment)`: allows converting a **YAGL** enchantment by returning a tuple with the corresponding **Bukkit** enchantment and the level.
 
-### PotionEffect
+## PotionEffect
 The [PotionEffect](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/PotionEffect.java)
 class allows creating a wrapper for a potion effect.
 These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
@@ -49,7 +49,7 @@ To convert from and to Bukkit, you can use functions from
 - `potionEffectToWPotionEffect(PotionEffect)`: allows converting a **Bukkit** PotionEffect to a **YAGL** PotionEffect;
 - `wPotionEffectToPotionEffect(PotionEffect)`: allows converting a **YAGL** PotionEffect to a **Bukkit** PotionEffect;
 
-### Sound
+## Sound
 The [Sound](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Sound.java)
 class allows creating a wrapper for a sound.
 These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
@@ -67,7 +67,7 @@ To do so, you can use functions from
 - `playCustomSound(Player, Location, Sound)`: contrary to its normal variant, this function allows playing a sound for the player **WITHOUT** checking it first.
   This means that, if the sound is invalid, no exception will be thrown.
 
-### Particle
+## Particle
 [Particles](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/Particle.java)
 cannot be directly created, but instead they can be chosen from
 [ParticleType](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleType.java)
@@ -86,7 +86,7 @@ There are many functions to convert **YAGL** Particle to **Bukkit** in
 - `spawnParticle(Player, World, Location, int, double, double, double)`: like its _Player_ counterpart, but for the whole world;
 - `spawnParticle(Player, World, double, double, double, int, double, double, double)`: like its _Player_ counterpart, but for the whole world.
 
-#### Special types of particles
+### Special types of particles
 The majority of the types will not allow an option to be passed to the `ParticleType#createParticle(ParticleOption)` method.
 However, some can have optional parameters passed that will change their default behaviour.
 To do so, a [ParticleOption](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleOption.java)
@@ -147,7 +147,7 @@ Particle particle = ParticleType.SHRIEK.createParticle(new PrimitiveParticleOpti
 Particle particle = ParticleType.VIBRATION.createParticle(new PrimitiveParticleOption<>(vibration));
 ```
 
-#### Effect
+### Effect
 **WARNING**: the following section contains some deprecated features for Minecraft versions prior to _1.13_.
 
 In older versions of Minecraft, **particles** were handled differently, and they were named **effects**.
@@ -162,7 +162,7 @@ The functions to spawn such effects are similar to the ones previously seen in [
 but they are named with _Effect_ instead of _Particle_.
 For example: `spawnParticle(Player, Particle, Location, int, double, double, double)` becomes `spawnEffect(Player, Particle, Location)`.
 
-#### Special types of effects
+### Special types of effects
 As seen for **particles**, also **effects** can have specific options.
 
 Here is a full list of effects allowing options with examples:

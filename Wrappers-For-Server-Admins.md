@@ -16,7 +16,7 @@ On this page we go over all the available wrappers and their usages.
 | [Sounds](#sounds)       |
 | [Particles](#particles) |
 
-### Enchants
+## Enchants
 **Enchantments** can be specified by following the format `<enchantment>:<level>` where the level is optional.
 
 Examples:
@@ -25,7 +25,7 @@ enchant: "unbreaking" # The default value is 1
 levelled-enchant: "sharpness:3" 
 ```
 
-### Potions
+## Potions
 There are many ways to specify **Potions**, but the main idea is that each value is separated by `:`.
 Here are all the accepted values:
 - the **name** of the potion (**mandatory**);
@@ -41,7 +41,7 @@ normal-potion: "strength:10.0:3"
 extended-potion: "strength:10.0:3:false:true"
 ```
 
-### Sounds
+## Sounds
 Similarly to [potions](#potions), also Sounds allow for multiple values to be specified.
 Here are all the accepted ones:
 - the **name** of the sound (**mandatory**);
@@ -62,7 +62,7 @@ high-sound: "villager_happy:10.0"
 categorized-sound: "villager_happy:1.0:2.0:hostiles"
 ```
 
-### Particles
+## Particles
 **Particles** can be specified simply by their **name**.
 
 You can find a **full list** [here](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleType.java).
@@ -76,7 +76,7 @@ simple-optionable-particle:
 
 **WARNING**: for **older versions** of Minecraft, check out the [effects section](#effects).
 
-#### Special types of particles
+### Special types of particles
 As anticipated, some particles can have **specific options** that will change their **behaviour**.
 These are particle-specific, and **should not be mixed** with others,
 as they can be either **ignored** or cause **errors**.
@@ -146,7 +146,7 @@ particle:
 ```
 - `VIBRATION`, there is no official way of modifying values for this type; therefore, its interchangeability will depend on the developer.
 
-#### Effects
+### Effects
 **WARNING**: the following section contains some deprecated features for Minecraft versions prior to _1.13_.
 
 In older versions of Minecraft, **particles** were handled differently, and they were named **effects**.
@@ -160,7 +160,7 @@ you will find a **full list** of supported effects, with a clear separation betw
 simple-effect: ENDER_SIGNAL
 ```
 
-#### Special types of effects
+### Special types of effects
 As for the **particles** case, also **effects** support specific options based on the effect.
 
 Here a full list of examples:
