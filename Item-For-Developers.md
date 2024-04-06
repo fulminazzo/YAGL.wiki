@@ -94,7 +94,16 @@ ItemStack skull = BukkitItem.newItem(Material.PLAYER_HEAD).create(SkullMeta.clas
 
 #### RecipeItem
 [RecipeItem](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/RecipeItem.java), which directly inherits from [Item](#item), introduces only one feature: **custom crafting recipes**.
-While we will look later at [how to create different recipes](#recipes), it is worth nothing that this special implementation allows specifying as many recipes as the user desires, thanks to the `setRecipes(Recipe[])` and `addRecipes(Recipe[])` methods.
+While we will look later at [how to create different recipes](#recipes), 
+it is worth nothing that this special implementation allows specifying as many recipes as the user desires, 
+thanks to the `setRecipes(Recipe[])` and `addRecipes(Recipe[])` methods.
+There is also the possibility to use it in an **enhanced for-loop** to go over every current recipe:
+```java
+RecipeItem item;
+/* ... */
+for (Recipe recipe : item)
+    /* ... */
+```
 
 A [RecipeItem](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/RecipeItem.java) can be created by _copying_ the current item or by using `Item#newRecipeItem`.
 
