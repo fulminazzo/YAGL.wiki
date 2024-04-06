@@ -183,6 +183,7 @@ to add different recipes that will be later loaded in the server and used by pla
   for (Item ingredient : recipe)
       /* ... */
   ```
+- `getIngredients()`: gets a **copy** of the current ingredients list. 
   
 Every recipe can be **automatically loaded** and **saved** using the [serializer module](../tree/main/item/serializer).
 
