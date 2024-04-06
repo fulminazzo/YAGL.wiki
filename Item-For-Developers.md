@@ -5,18 +5,23 @@
 <br/>
 
 The [item module](../tree/main/item) aims to **ease**
-and **improve** the **QoL** of both **server admins** and **developers** by providing **common**,
-**intuitive** methods of creating and customizing objects.
+and **improve** the **QoL** of both **server admins** and **developers** by adding **common**,
+**intuitive** methods for creating and customizing objects.
 
 It does so by providing a comprehensive **API** with **method chaining** and **basic constructors** that reduces the overhead introduced by [ItemMeta](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/meta/ItemMeta.html).
 
-**NOTE**: the [item module](../tree/main/item) automatically imports the corresponding [wrappers module](Wrappers-For-Developers) (when working with the `item-base` module, the `wrappers-base` will be imported, with the `item-serializer` the `wrappers-serializer` is and so on).
-This is required for features like [enchantments](Wrappers-For-Developers#enchantment) to work properly and across versions.
+**NOTE**:
+the [item module](../tree/main/item) automatically imports the corresponding [wrappers module](Wrappers-For-Developers)
+(when working with the `item-base` module, the `wrappers-base` will be imported, 
+with the `item-serializer`, the `wrappers-serializer` is and so on).
+This is required for features like [enchantments](Wrappers-For-Developers#enchantment)
+to work properly and across different versions.
 
-All the objects described in this section are part of the [base module](../tree/main/item/base),
+All the objects described on this page are part of the [base module](../tree/main/item/base),
 which is totally independent of any platform.
 If you want to store or load data on files, you will need to import the [serializer module](../tree/main/item/serializer)
-and use `ItemYAGLParser#addAllParsers()` **JUST ONCE** before starting any IO operation (it also includes calls to `WrappersYAGLParser#addAllParsers()` so you are not required to specify that).
+and use `ItemYAGLParser#addAllParsers()` **JUST ONCE** before starting any IO operation 
+(it also includes calls to `WrappersYAGLParser#addAllParsers()` so you are not required to specify that).
 Any reference to **bukkit** requires the [bukkit module](../tree/main/item/bukkit) imported.
 
 | **Table of contents** |
@@ -48,11 +53,11 @@ Before proceeding, the reader must know the two most important functions:
 #### Item
 [Item](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/Item.java) is the parent of all other items.
 As previously anticipated,
-it provides a huge number of methods to facilitate the developer creation and declaration of items.
+it provides a huge number of utilities to facilitate the developer in the creation and declaration of items.
 It does so by allowing **method chaining** for every **setter**,
-**adder** or **remover** method, thus keeping alive the coding flow.
+**adder** or **remover** method, thus keeping alive the _coding flow_.
 
-The following is a list of **some** of them with their usages:
+The following is a list of the **remarkable ones** with their usages:
 - `setDurability(int)`: allows setting the **durability** of the item.
   In **Minecraft older versions**, the durability changed the **color** of the object.
   For example, dyes were identified by the `dye` **material** and the **durability** set to a certain value:
@@ -82,8 +87,8 @@ ItemStack stack = Item.newItem("diamond_sword").setAmount(1).copy(BukkitItem.cla
 **NOTE**: you can also use `BukkitItem#newItem` to immediately have access to the `create` method, without calling `copy`.
 
 In case the developer wants more control, or requires a feature in the moment of the creation that **YAGL** does not introduce, a `BukkitItem#create(Class, Consumer)` is provided:
-this allows changing the final stack meta before returning.
-As an example, let's go over the creation of a skull with the skin of a player:
+this allows **changing** the final **item stack meta** before returning it.
+As an example, let's go over the creation of a **skull with the skin of a player**:
 ```java
 // The Material enum can be used as well!
 ItemStack skull = BukkitItem.newItem(Material.PLAYER_HEAD).create(SkullMeta.class, skullMeta -> {
@@ -107,10 +112,14 @@ for (Recipe recipe : item)
 
 A [RecipeItem](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/RecipeItem.java) can be created by _copying_ the current item or by using `Item#newRecipeItem`.
 
+**WARNING**: by default, the added recipes **will not be registered**.
+To actually add them in the server,
+an instance of [BukkitRecipeItem](#bukkitrecipeitem) is required.
+
 ##### BukkitRecipeItem
-**WARNING**: by default, these will **not be registrable**. 
-To actually register the recipes on the server and start using them, an instance of [BukkitRecipeItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/BukkitRecipeItem.java) is required.
-This implementation is the fusion of [RecipeItem](#recipeitem) and [BukkitItem](#bukkititem), and supplies functionality for the methods `registerRecipes` and `unregisterRecipes`.
+[BukkitRecipeItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/BukkitRecipeItem.java) 
+is an implementation fusion of [RecipeItem](#recipeitem) and [BukkitItem](#bukkititem);
+it supplies real functionality for the methods `registerRecipes` and `unregisterRecipes`.
 
 **NOTE**: a `clearRecipes` method is also present, which will **delete** all the previously set recipes. 
 Doing so will **NOT unregister them**, so it is advised to manually unsubscribe all of them before proceeding.
@@ -136,7 +145,7 @@ or by _copying_ it from an [Item](#item) (useful when loading from configuration
 Once created,
 it can always be retrieved by its corresponding [ItemStack](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html) using `PersistentItem#getPersistentItem(ItemStack)`.
 
-Here is a list of useful methods provided by this implementation:
+Here is a list of important methods provided by this implementation:
 - `setMobility(Mobility)`: uses [Mobility](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/Mobility.java) to specify if the item should be **movable** inside the **player's inventory** or **totally static**;
 - `setDeathAction(DeathAction)`: uses [DeathAction](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/DeathAction.java) to specify if, upon the **player's death**, the item should **disappear** or **be respawned**;
 - `onClick(ClickItemAction)`: executes the given action upon the [InventoryClickEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/inventory/InventoryClickEvent.html) being called.
@@ -174,7 +183,7 @@ When using [RecipeItem](#recipeitem) and derivatives, you will have access to th
 You are enabled
 to add different recipes that will be later loaded in the server and used by players to create your custom items.
 
-[Recipe](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/recipes/Recipe.java) is the core interface for each one of the implementations, and it provides some useful methods:
+[Recipe](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/recipes/Recipe.java) is the core interface for each one of the implementations that provides the most important methods:
 - `setOutput(Item)`: sets the result in the crafting table (not necessary when using [RecipeItem](#recipeitem));
 - `size()`: shows the number of ingredients currently added;
 - `iterator()` (and more generally, it extends [Iterable](https://docs.oracle.com/javase/8/docs/api/java/lang/Iterable.html)):
