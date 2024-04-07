@@ -65,7 +65,6 @@ However, it is up to the developer to **register** them:
 if they explicitly stated that the **recipes** should be **ignored**, adding or modifying the `recipes` section will **not cause errors**, but rather, the whole configuration will be **discarded**.
 
 An item can have multiple recipes, which are identified by some common values:
-- `index`: the name of the section should be a **numerical index** that counts from `0` all the recipes;
 - `type`: the type of the recipe (see below for all the available types);
 - `id`: a unique identifier (name) for the recipe that **has to be unique** across the whole server.
 
@@ -74,18 +73,15 @@ item:
   material: "diamond_sword"
   display-name: "&e&lSuper Sword"
   recipes:
-    '0':
-      # ...
-      id: "super-sword-shaped-recipe"
+    - id: "super-sword-shaped-recipe"
       type: "SHAPED"
-    '1':
       # ...
-      id: "super-sword-shapeless-recipe"
+    - id: "super-sword-shapeless-recipe"
       type: "SHAPELESS"
-    '2':
       # ...
-      id: "super-sword-furnace-recipe"
+    - id: "super-sword-furnace-recipe"
       type: "FURNACE"
+      # ...
 ```
 
 ### Shaped recipe
@@ -105,7 +101,9 @@ item:
   custom-model-data: 7
   display-name: "Gem Sword"
   recipes:
-    '0':
+    - id: "gem-sword-shaped-recipe"
+      type: "SHAPED"
+      shape: "3x1"
       ingredients:
         '0':
           material: "redstone"
@@ -117,9 +115,6 @@ item:
           display-name: "Gem"
         '2':
           material: "stick"
-      shape: "3x1"
-      id: "gem-sword-shaped-recipe"
-      type: "SHAPED"
 ```
 
 ### Shapeless recipe
@@ -135,14 +130,13 @@ item:
   custom-model-data: 7
   display-name: "Gem"
   recipes:
-    '0':
+    - id: "gem-block-shapeless-recipe"
+      type: "SHAPELESS"
       ingredients:
         '0':
           material: "redstone_block"
           custom-model-data: 7
           display-name: "Gem Block"
-      id: "gem-block-shapeless-recipe"
-      type: "SHAPELESS"
 ```
 
 ### Furnace recipe
@@ -158,13 +152,12 @@ item:
   custom-model-data: 7
   display-name: "Gem"
   recipes:
-    '0':
+    - id: "gem-ore-furnace-recipe"
+      type: "FURNACE"
+      experience: 50.0
+      cooking-time: 5.0
       ingredient:
         material: "redstone_ore"
         custom-model-data: 7
         display-name: "Gem Ore"
-      experience: 50.0
-      cooking-time: 5.0
-      id: "gem-ore-furnace-recipe"
-      type: "FURNACE"
 ```
