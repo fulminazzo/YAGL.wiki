@@ -91,4 +91,20 @@ The sound option can be specified as [previously described](Wrappers-For-Server-
 and represents the sound that will be played when the user clicks on the content.
 
 ## Actions
+
 ## Variables
+Similarly to what happens for GUIs, also contents accept variables that can be declared in this section.
+They will be then replaced upon displaying the full content:
+```yaml
+gui:
+  contents:
+    '0':
+      - item:
+          material: stone_sword
+          amount: 1
+          durability: 1337
+          display-name: "<name>"
+        variables: 
+          name: "Strong sword"
+        type: ITEM
+```
