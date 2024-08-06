@@ -87,5 +87,8 @@ gui:
 ```
 
 ## Sound
+The sound option can be specified as [previously described](Wrappers-For-Server-Admins#sound)
+and represents the sound that will be played when the user clicks on the content.
+
 ## Actions
 ## Variables
