@@ -1,0 +1,40 @@
+**This section is dedicated to server admins. If you are looking for the developers' page, [click here](GUI-Contents-For-Server-Admins)**
+
+**Many of the fields referenced on this page might be or require platform-specific values. [Check the glossary](Glossary)**
+
+<br/>
+
+In this guide, we will go over the creation and management of GUI contents, 
+the elements that will be displayed upon opening the GUIs.
+The goal of this page is to teach the developer how they can create, manage interactions and special effects 
+with these special objects.
+
+At the moment, only one implementation is present:
+[ItemGUIContent](../tree/main/gui/base/src/main/java/it/angrybear/yagl/contents/ItemGUIContent.java).
+Since this class inherits from [Item](Item-For-Developers#items), its creation is very similar to the one of items,
+thanks to the method chaining system:
+```java
+ItemGUIContent.newInstance("stone_sword").setDisplayName("Strong sword").setDurability(1337);
+```
+This means that all the [Item](Item-For-Developers#items) methods are available, and the content can be handled as such.
+One might even create an Item first, and then convert it to an ItemGUIContent thanks to the `copy(Class)` method:
+```java
+Item.newItem().setMaterial("dye").setDurability(4).setDisplayName("&9Custom Lapis Lazuli").copy(ItemGUIContent.class);
+```
+
+However, GUI contents allow further customization and more control over normal items.
+We will go through each option one by one to analyze them deeply and understand their meaning:
+
+| Table of contents             |
+|-------------------------------|
+| [Requirements](#requirements) |
+| [Priorities](#priorities)     |
+| [Sound](#sound)               |
+| [Actions](#actions)           |
+| [Variables](#variables)       |
+
+## Requirements
+## Priorities
+## Sound
+## Actions
+## Variables
