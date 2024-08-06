@@ -34,6 +34,23 @@ We will go through each option one by one to analyze them deeply and understand 
 | [Variables](#variables)       |
 
 ## Requirements
+The display of GUI contents can be controlled thanks to **requirements**.
+It is possible for certain elements
+to be **hidden** or **replaced** for users who do not meet some conditions.
+This can be done with the `GUIContent#setViewRequirements(RequirementChecker)` method in two ways:
+- using [PermissionRequirement](../tree/main/gui/base/src/main/java/it/angrybear/yagl/contents/requirements/PermissionRequirement.java):
+  a special type of requirement that will check if the viewer has the specified **Minecraft permission**;
+  ```java
+  ItemGUIContent.newInstance().setViewRequirements(new PermissionRequirement("bukkit.command.version"));
+  // Or, short version
+  ItemGUIContent.newInstance().setViewRequirements("bukkit.command.version");
+  ```
+- using [RequirementChecker](../tree/main/gui/base/src/main/java/it/angrybear/yagl/contents/requirements/RequirementChecker.java),
+  a general functional interface that accepts a lambda function with the viewer as the parameter and requires a boolean to be returned.
+  ```java
+  ItemGUIContent.newInstance().setViewRequirements(v -> v.getName().equals("Fulminazzo"));
+  ```
+
 ## Priorities
 The **priority** allows defining which content should be displayed first in the case of a conflict.
 Being of type `int`, negative values are allowed, but natural numbers are to be preferred.
