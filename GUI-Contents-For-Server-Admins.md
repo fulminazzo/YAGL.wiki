@@ -54,16 +54,13 @@ If the user does not meet the specified requirements, they will not be able to v
 and might see a fallback item instead.
 
 At the time of writing this guide, requirements can be of two types:
-- developer-defined, an apparently random combination of numbers and letters which should not be touched (only the developer has control over it);
-- permission-based, a string that represents a Minecraft permission. If the player does not have the said permission, they will be refused.
-```yaml
-gui:
-  contents:
-    '0':
-      - item: {}
-        permission: "bukkit.command.version"
-        type: ITEM
-```
+- PERMISSION_REQUIREMENT, a string that represents a Minecraft permission. If the player does not have the said permission, they will be refused;
+  ```yaml
+  requirements:
+    type: PERMISSION_REQUIREMENT
+    content: "bukkit.command.version"
+  ```
+- developer-defined, an apparently random combination of numbers and letters which should not be touched (only the developer has control over it).
 
 ## Priorities
 The priority option allows specifying which content will be shown first,
