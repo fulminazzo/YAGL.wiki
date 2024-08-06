@@ -91,6 +91,23 @@ The sound option can be specified as [previously described](Wrappers-For-Server-
 and represents the sound that will be played when the user clicks on the content.
 
 ## Actions
+The action option allows defining the behavior of the content upon interacting (clicking) with it.
+An action can be defined with its type and its content, and there are three types of actions:
+- GUI_ITEM_COMMAND: requires a command to be specified in the content section;
+  ```yaml
+  click-action:
+    type: GUI_ITEM_COMMAND
+    content: "say Hello"
+  ```
+- GUI_ITEM_CLOSE: closes the current GUI (the content can be not declared);
+  ```yaml
+  click-action:
+    type: GUI_ITEM_CLOSE
+  ```
+- developer-defined: in this case, there will usually be a strange name as the type, 
+  and the content will be an apparently random combination of numbers and letters. 
+  This means that the developer defined a customized action for the interaction with the content, 
+  that cannot be edited by the user.
 
 ## Variables
 Similarly to what happens for GUIs, also contents accept variables that can be declared in this section.
