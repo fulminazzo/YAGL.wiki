@@ -45,5 +45,15 @@ content.setPriority(10);
 ```
 
 ## Sound
+As the names of the methods suggest, a **sound** for clicking with the content can be specified.
+The sound has to be of type [Sound](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Sound.java)
+from the [wrappers](Wrappers-For-Developers) module.
+
+```java
+GUIContent content = ItemGUIContent.newInstance(); 
+// ...
+content.setClickSound(new Sound("VILLAGER_HAPPY", 10.0F, 1.0F));
+```
+
 ## Actions
 ## Variables
