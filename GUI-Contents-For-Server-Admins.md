@@ -42,14 +42,35 @@ We will go through each option one by one to analyze them deeply and understand 
 
 | Table of contents             |
 |-------------------------------|
-| [Priorities](#priorities)     |
 | [Requirements](#requirements) |
+| [Priorities](#priorities)     |
 | [Sound](#sound)               |
 | [Actions](#actions)           |
 | [Variables](#variables)       |
 
-## Priorities
 ## Requirements
+
+## Priorities
+The priority option allows specifying which content will be shown first,
+in case two or more are specified for the same slot.
+This is useful mainly during configuration and testing phases,
+but it can also be used in conjunction with the [requirements](#requirements) of the contents.
+
+Say two contents with requirements are specified, and the viewer has both the requirements.
+Stating the priority of the objects will help the GUI
+to understand which one should be displayed and which one should be hidden.
+
+The priority is a natural number (positive non-decimal), where the higher will be privileged over the others.
+
+```yaml
+gui:
+  contents:
+    '0':
+      - item: {}
+        priority: 10
+        type: ITEM
+```
+
 ## Sound
 ## Actions
 ## Variables
