@@ -62,7 +62,7 @@ content.setPriority(10);
 ```
 
 ### Sound
-As the names of the methods suggest, a **sound** for clicking with the content can be specified.
+As the name of the method suggests, a **sound** for clicking with the content can be specified.
 The sound has to be of type [Sound](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Sound.java)
 from the [wrappers](Wrappers-For-Developers) module.
 ```java
@@ -72,6 +72,29 @@ content.setClickSound(new Sound("VILLAGER_HAPPY", 10.0F, 1.0F));
 ```
 
 ### Actions
+It is possible to define various **actions** upon interacting with the content. 
+At the time of writing, there are three types available:
+- [GUIItemCommand](../tree/main/gui/base/src/main/java/it/angrybear/yagl/actions/GUIItemCommand.java),
+  will force the user to execute the given command;
+  ```java
+  ItemGUIContent.newInstance().onClickItem(new GUIItemCommand("say Hello"));
+  // Or, short version
+  ItemGUIContent.newInstance().onClickItem("say Hello");
+  ```
+- [GUIItemClose](../tree/main/gui/base/src/main/java/it/angrybear/yagl/actions/GUIItemClose.java),
+  will close the GUI;
+  ```java
+  ItemGUIContent.newInstance().onClickItem(new GUIItemClose());
+  // Or, short version
+  ItemGUIContent.newInstance().onClickItemClose();
+  ```
+- [GUIItemAction](../tree/main/gui/base/src/main/java/it/angrybear/yagl/actions/GUIItemAction.java),
+  a general functional interface that accepts a lambda function with the viewer,
+  the gui and the content itself as the parameters.
+  ```java
+  ItemGUIContent.newInstance().onClickItem((v, g, c) -> v.sendMessage("You clicked me!"));
+  ```
+
 ### Variables
 Similarly to what happens for GUIs, also contents accept **variables** that can be declared in this section.
 They will be then replaced upon displaying the full content:
