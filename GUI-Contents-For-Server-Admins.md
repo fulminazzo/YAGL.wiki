@@ -49,6 +49,21 @@ We will go through each option one by one to analyze them deeply and understand 
 | [Variables](#variables)       |
 
 ## Requirements
+As the name suggests, specifying the requirement option will declare if the viewer can see the said content or not.
+If the user does not meet the specified requirements, they will not be able to visualize the object,
+and might see a fallback item instead.
+
+At the time of writing this guide, requirements can be of two types:
+- developer-defined, an apparently random combination of numbers and letters which should not be touched (only the developer has control over it);
+- permission-based, a string that represents a Minecraft permission. If the player does not have the said permission, they will be refused.
+```yaml
+gui:
+  contents:
+    '0':
+      - item: {}
+        permission: "bukkit.command.version"
+        type: ITEM
+```
 
 ## Priorities
 The priority option allows specifying which content will be shown first,
