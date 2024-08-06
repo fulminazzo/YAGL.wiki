@@ -48,7 +48,7 @@ We will go through each option one by one to analyze them deeply and understand 
 | [Actions](#actions)           |
 | [Variables](#variables)       |
 
-## Requirements
+### Requirements
 As the name suggests, specifying the requirement option will declare if **the viewer can see** the said content or not.
 If the user does not meet the specified requirements, they will not be able to visualize the object,
 and might see a **fallback item** instead.
@@ -62,7 +62,7 @@ At the time of writing this guide, requirements can be of two types:
   ```
 - **developer-defined**, an apparently random combination of numbers and letters which should not be touched (only the developer has control over it).
 
-## Priorities
+### Priorities
 The **priority** option allows specifying **which content will be shown first**,
 in case two or more are specified for the **same slot**.
 This is useful mainly during configuration and testing phases,
@@ -83,11 +83,11 @@ gui:
         type: ITEM
 ```
 
-## Sound
+### Sound
 The **sound** option can be specified as [previously described](Wrappers-For-Server-Admins#sound)
 and represents the sound that will be played when the user clicks on the content.
 
-## Actions
+### Actions
 The **action** option allows defining the behavior of the content upon interacting (clicking) with it.
 An action can be defined with its type and its content, and there are three types of actions:
 - **GUI_ITEM_COMMAND**: requires a command to be specified in the content section;
@@ -106,7 +106,7 @@ An action can be defined with its type and its content, and there are three type
   This means that the developer defined a customized action for the interaction with the content, 
   that cannot be edited by the user.
 
-## Variables
+### Variables
 Similarly to what happens for GUIs, also contents accept **variables** that can be declared in this section.
 They will be then replaced upon displaying the full content:
 ```yaml

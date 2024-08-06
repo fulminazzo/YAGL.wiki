@@ -33,7 +33,7 @@ We will go through each option one by one to analyze them deeply and understand 
 | [Actions](#actions)           |
 | [Variables](#variables)       |
 
-## Requirements
+### Requirements
 The display of GUI contents can be controlled thanks to **requirements**.
 It is possible for certain elements
 to be **hidden** or **replaced** for users who do not meet some conditions.
@@ -51,7 +51,7 @@ This can be done with the `GUIContent#setViewRequirements(RequirementChecker)` m
   ItemGUIContent.newInstance().setViewRequirements(v -> v.getName().equals("Fulminazzo"));
   ```
 
-## Priorities
+### Priorities
 The **priority** allows defining which content should be displayed first in the case of a conflict.
 Being of type `int`, negative values are allowed, but natural numbers are to be preferred.
 The content with **higher priority** will be displayed **first**.
@@ -61,7 +61,7 @@ GUIContent content = ItemGUIContent.newInstance();
 content.setPriority(10);
 ```
 
-## Sound
+### Sound
 As the names of the methods suggest, a **sound** for clicking with the content can be specified.
 The sound has to be of type [Sound](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Sound.java)
 from the [wrappers](Wrappers-For-Developers) module.
@@ -71,8 +71,8 @@ GUIContent content = ItemGUIContent.newInstance();
 content.setClickSound(new Sound("VILLAGER_HAPPY", 10.0F, 1.0F));
 ```
 
-## Actions
-## Variables
+### Actions
+### Variables
 Similarly to what happens for GUIs, also contents accept **variables** that can be declared in this section.
 They will be then replaced upon displaying the full content:
 ```java
