@@ -35,6 +35,15 @@ We will go through each option one by one to analyze them deeply and understand 
 
 ## Requirements
 ## Priorities
+The **priority** allows defining which content should be displayed first in the case of a conflict.
+Being of type `int`, negative values are allowed, but natural numbers are to be preferred.
+The content with **higher priority** will be displayed **first**.
+```java
+GUIContent content = ItemGUIContent.newInstance(); 
+// ...
+content.setPriority(10);
+```
+
 ## Sound
 ## Actions
 ## Variables
