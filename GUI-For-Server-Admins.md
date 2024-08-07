@@ -47,6 +47,13 @@ dedicated to [contents](GUI-Contents-For-Server-Admins)
 that is highly advised to better understand how to properly configure this section.
 
 ### Title
+As the name suggests, the **title** is the name that will appear on top of the **GUI**.
+**Colored names** with the **&** character can be used.
+```yaml
+gui:
+  title: "&cSuper GUI"
+```
+
 ### Size
 ### Movable Slots
 ### Variables
