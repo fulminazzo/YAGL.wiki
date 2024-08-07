@@ -55,6 +55,13 @@ gui:
 ```
 
 ### Size
+The **size** of the **GUI** is responsible for the number of slots in the page.
+Except for [certain cases](#type-gui), this number has to be a **multiple of 9** and **not higher than 54**.
+```yaml
+gui:
+  size: 45
+```
+
 ### Movable Slots
 ### Variables
 ### Actions
