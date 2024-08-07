@@ -93,4 +93,22 @@ for example, when setting the name of a server or to display the name of the pla
 but also for developers, that might use this technique [for more advanced GUIs](#pageable-gui).
 
 ### Actions
+As the name suggests, **actions** are tasks executed in response to certain events happening.
+At the time of writing, there are four supported events:
+- **opening the GUI** (`open-gui-action`);
+- **closing the GUI** (`close-gui-action`);
+- **closing the GUI because another one is being opened** (`change-gui-action`);
+- **clicking on a content** (check the [dedicated section](GUI-Contents-For-Server-Admins#actions)).
+
+To define an action, you can specify one of the given `keywords` as a section, and declare its type and content:
+```yaml
+gui:
+  open-gui-action:
+    type: GUI_COMMAND
+    content: "say I opened the GUI!"
+```
+
+At the moment, only the type `GUI_COMMAND` (`BI_GUI_COMMAND` for `change-gui-action`) is allowed,
+that will force the viewer to execute the specified command.
+
 ### Types
