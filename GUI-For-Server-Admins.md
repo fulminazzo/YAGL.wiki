@@ -4,9 +4,10 @@
 
 <br/>
 
-GUIs are the main focus and the reason why this library has been created.
-They are graphical interfaces that can be manipulated via the configuration file to display proper content to the user.
-While there are different types of GUIs, most of them are similar and can be interchanged.
+**GUIs** are the main focus and the reason why this library has been created.
+They are **graphical interfaces**
+that can be manipulated via the configuration file to **display proper content** to the user.
+While there are **different types** of GUIs, most of them are similar and can be interchanged.
 
 In this section, we will first look over the common options, then we will take a deeper look to the various types and their advantages.
 
@@ -21,6 +22,30 @@ In this section, we will first look over the common options, then we will take a
 | [Types](#types)                 |
 
 ### Contents
+The main thing that one might be interested in is **adding content** in the GUI.
+**Contents** are **elements on the page** that can be **interacted with** and will **display information** to the viewer.
+
+Since **GUIs** are divided in **slots**, for each, **one or more content** can be **indicated**.
+This is possible to allow **fallback objects** to show in case certain conditions are not met.
+So, for example, to add two contents on slot 0, it is possible to use a list:
+```yaml
+gui:
+  contents:
+    '0':
+      # First
+      - item: {} 
+        priority: 0
+        type: ITEM
+      # Second
+      - item: {}
+        priority: 0
+        type: ITEM
+```
+
+There is a [full guide](GUI-Contents-For-Server-Admins)
+dedicated to [contents](GUI-Contents-For-Server-Admins)
+that is highly advised to better understand how to properly configure this section.
+
 ### Title
 ### Size
 ### Movable Slots
