@@ -10,6 +10,9 @@ They are divided in **general** and **platform-specific**.
 
 ### [Item flags](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/items/fields/ItemFlag.java)
 
+### [Special GUI types](../tree/main/gui/base/src/main/java/it/angrybear/yagl/guis/GUIType.java)
+Note that some of these will not available in all Minecraft versions.
+
 ## General Bukkit/Spigot
 ### [BlockFace](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/BlockFace.html)
 
