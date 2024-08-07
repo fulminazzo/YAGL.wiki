@@ -56,7 +56,7 @@ gui:
 
 ### Size
 The **size** of the **GUI** is responsible for the number of slots in the page.
-Except for [certain cases](#type-gui), this number has to be a **multiple of 9** and **not higher than 54**.
+Except for [certain cases](#type), this number has to be a **multiple of 9** and **not higher than 54**.
 ```yaml
 gui:
   size: 45
@@ -90,7 +90,7 @@ it will be replaced with `Super cool GUI`.
 
 This is useful both for server admins,
 for example, when setting the name of a server or to display the name of the player,
-but also for developers, that might use this technique [for more advanced GUIs](#pageable-gui).
+but also for developers, that might use this technique [for more advanced GUIs](#pageable).
 
 ### Actions
 As the name suggests, **actions** are tasks executed in response to certain events happening.
@@ -112,3 +112,115 @@ At the moment, only the type `GUI_COMMAND` (`BI_GUI_COMMAND` for `change-gui-act
 that will force the viewer to execute the specified command.
 
 ### Types
+Now that we overlooked all the common features of the GUIs, we can focus on specific types with different uses.
+
+#### Default
+As the name suggests, this is the default type, which requires the size to be a multiple of 9 not higher than 54.
+```yaml
+gui:
+  type: DEFAULT
+```
+
+#### Resizable
+Virtually the same as [default](#default), grants benefits only to the developer.
+```yaml
+gui:
+  type: RESIZABLE
+```
+
+#### Type
+Defines a **special GUI** from one of the **inventories** already present in **game**. 
+This is useful for creating custom **anvils**, **workbenches**, **furnaces**, **hoppers** and **more**.
+Check out the [glossary](Glossary) to see all the available types.
+```yaml
+gui:
+  type: TYPE
+```
+
+#### Pageable
+This is a special type of GUI that allows to create **links among many interfaces**.
+What this means is that it is possible to define **one general GUI** with **common contents**,
+**title**, **size** and **type**.
+Then, you can add as **many pages** as you'd like,
+and they will all have the previously defined values (unless overwritten).
+For example, it is possible to define a content just for the first page, one for the second and so on.
+```yaml
+gui:
+  type: PAGEABLE
+  pages: 4
+  # These settings apply to all the pages
+  contents: {} # The common contents
+  movable-slots: [] # The common movable slots
+  variables:
+    hello: "friend"
+  size: 9
+  gui-type: DEFAULT # The type of the GUIs, from the previously defined ones
+  # Individual GUIs settings
+  gui-pages:
+    # Settings for the first page
+    '0':
+      title: "First page"
+    # Settings for the second page; will override the previous variable
+    '2':
+      variables:
+        hello: "world"
+    # Settings for the third page
+    '3':
+      movable-slots:
+        - 3
+```
+**NOTE:**
+in order to access the previous or the next page, two other options are available: `next-page` and `previous-page`.
+They require a number as the slot where they will be placed in, and a [content](GUI-Contents-For-Server-Admins):
+```yaml
+gui:
+  type: PAGEABLE
+  # ...
+  previous-page:
+    slot: 1
+    content:
+      item:
+        material: paper
+        amount: 1
+        durability: 0
+        display-name: '&ePrevious Page'
+        lore: []
+        enchantments:
+          - unbreaking:3
+        item-flags:
+          - hide_unbreakable
+        unbreakable: false
+        custom-model-data: 0
+      priority: 0
+      variables: {}
+      type: ITEM
+  next-page:
+    slot: 1
+    content:
+      item:
+        material: paper
+        amount: 1
+        durability: 0
+        display-name: '&eNext Page'
+        lore: []
+        enchantments:
+          - unbreaking:3
+        item-flags:
+          - hide_unbreakable
+        unbreakable: false
+        custom-model-data: 0
+      priority: 0
+      variables: {}
+      type: ITEM
+```
+
+#### Data
+**Data** GUIs are an extension of [Pageable](#pageable) ones 
+that help the developer display multiple information in GUIs in a simple and convenient way.
+They have the same configuration as Pageable, so for the server admin these types are basically the same.
+```yaml
+gui:
+  type: DATA
+  pages: 4
+  # ...
+```
