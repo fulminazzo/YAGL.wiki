@@ -63,6 +63,18 @@ gui:
 ```
 
 ### Movable Slots
+By default, each **content** added to the GUI will **not be movable**.
+This means that, upon interacting, the viewer will not be able to pick up the item and move it around.
+This behavior can be changed by specifying for which contents in the slots this should be allowed.
+```yaml
+gui:
+  movable-slots:
+    - 3
+    - 7
+```
+**NOTE:** this description only applies when first showing the GUI. 
+Moving a movable object from a **movable slot** to a **non-movable** one, will **not** make it **non-movable**.
+
 ### Variables
 ### Actions
 ### Types
