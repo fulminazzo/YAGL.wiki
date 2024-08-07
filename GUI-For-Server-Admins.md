@@ -76,5 +76,21 @@ gui:
 Moving a movable object from a **movable slot** to a **non-movable** one, will **not** make it **non-movable**.
 
 ### Variables
+**Variables** are a special option of the **GUIs**
+that allow the configurator to define commonly used words or phrases inside the GUI.
+Say the configuration is something along the lines of:
+```yaml
+gui:
+  variables:
+    name: "Super cool GUI"
+```
+What this means is that **everytime** the word `<name>` is present in the GUI
+(for example in the title, or in the contents names, lores, materials or anything else literal),
+it will be replaced with `Super cool GUI`.
+
+This is useful both for server admins,
+for example, when setting the name of a server or to display the name of the player,
+but also for developers, that might use this technique [for more advanced GUIs](#pageable-gui).
+
 ### Actions
 ### Types
