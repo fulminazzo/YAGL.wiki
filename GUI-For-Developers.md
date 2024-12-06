@@ -147,29 +147,37 @@ gui:
 ```
 
 ### Types
-Now that we overlooked all the common features of the GUIs, we can focus on specific types with different uses.
+After looking at all the different common features that **GUIs** offer, it is now time to learn how to properly **initialize** them.
+There are several versions of **GUIs** which are all described in the following section.
+
+| Table of Contents       |
+|-------------------------|
+| [Default](#default)     |
+| [Resizable](#resizable) |
+| [Type](#type)           |
+| [Pageable](#pageable)   |
+| [Data](#data)           |
 
 #### Default
-As the name suggests, this is the default type, which requires the size to be a multiple of 9 not higher than 54.
-```yaml
-gui:
-  type: DEFAULT
+As the name suggests, this is the default regular type of menus in Minecraft, corresponding to a **chest inventory**.
+It requires the size to be a multiple of 9 not higher than 54.
+```java
+GUI gui = GUI.newGUI(9);
 ```
 
 #### Resizable
-Virtually the same as [default](#default), grants benefits only to the developer.
-```yaml
-gui:
-  type: RESIZABLE
+This **GUI** is an extension of the [default one](#default) offering a new feature: the ability to resize it as the developer pleases.
+The bounds for the new size are still the same (multiple of 9 not higher than 54).
+```java
+GUI gui = GUI.newResizableGUI(9).resize(27);
 ```
 
 #### Type
-Defines a **special GUI** from one of the **inventories** already present in **game**.
+This **GUI** is a **special menu** from one of the **inventories** already present in **game**.
 This is useful for creating custom **anvils**, **workbenches**, **furnaces**, **hoppers** and **more**.
-Check out the [glossary](Glossary) to see all the available types.
+Check out the [glossary](Glossary) to see all the available **special GUI types**.
 ```yaml
-gui:
-  type: TYPE
+GUI gui = GUI.newGUI(GUIType.ANVIL);
 ```
 
 #### Pageable
