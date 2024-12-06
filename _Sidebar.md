@@ -30,4 +30,14 @@
 - [Actions](GUI-For-Server-Admins#actions)
 - [Types](GUI-For-Server-Admins#types)
 
+### [GUI for developers](GUI-For-Developers)
+- [Contents](GUI-For-Developers#contents)
+- [Contents advanced](GUI-Contents-For-Developers)
+- [Title](GUI-For-Developers#title)
+- [Size](GUI-For-Developers#size)
+- [Movable Slots](GUI-For-Developers#movable-slots)
+- [Variables](GUI-For-Developers#variables)
+- [Actions](GUI-For-Developers#actions)
+- [Types](GUI-For-Developers#types)
+
 ### [Glossary](Glossary)
