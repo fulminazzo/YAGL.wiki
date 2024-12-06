@@ -36,9 +36,9 @@ gui:
       - item: {} 
         priority: 0
         type: ITEM
-      # Second
+      # Second will be displayed as first
       - item: {}
-        priority: 0
+        priority: 10
         type: ITEM
 ```
 
@@ -63,7 +63,7 @@ gui:
 ```
 
 ### Movable Slots
-By default, each **content** added to the GUI will **not be movable**.
+By default, each **content** added to the **GUI** will **not be movable**.
 This means that, upon interacting, the viewer will not be able to pick up the item and move it around.
 This behavior can be changed by specifying for which contents in the slots this should be allowed.
 ```yaml
@@ -177,7 +177,7 @@ gui:
   type: PAGEABLE
   # ...
   previous-page:
-    slot: 1
+    slot: 3
     content:
       item:
         material: paper
@@ -195,7 +195,7 @@ gui:
       variables: {}
       type: ITEM
   next-page:
-    slot: 1
+    slot: 5
     content:
       item:
         material: paper
@@ -215,7 +215,7 @@ gui:
 ```
 
 #### Data
-**Data** GUIs are an extension of [Pageable](#pageable) ones 
+**Data GUIs** are an extension of [Pageable](#pageable) ones 
 that help the developer display multiple information in GUIs in a simple and convenient way.
 They have the same configuration as Pageable, so for the server admin these types are basically the same.
 ```yaml
