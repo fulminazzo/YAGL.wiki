@@ -181,80 +181,44 @@ GUI gui = GUI.newGUI(GUIType.ANVIL);
 ```
 
 #### Pageable
-This is a special type of GUI that allows to create **links among many interfaces**.
-What this means is that it is possible to define **one general GUI** with **common contents**,
-**title**, **size** and **type**.
-Then, you can add as **many pages** as you'd like,
-and they will all have the previously defined values (unless overwritten).
-For example, it is possible to define a content just for the first page, one for the second and so on.
-```yaml
-gui:
-  type: PAGEABLE
-  pages: 4
-  # These settings apply to all the pages
-  contents: {} # The common contents
-  movable-slots: [] # The common movable slots
-  variables:
-    hello: "friend"
-  size: 9
-  gui-type: DEFAULT # The type of the GUIs, from the previously defined ones
-  # Individual GUIs settings
-  gui-pages:
-    # Settings for the first page
-    '0':
-      title: "First page"
-    # Settings for the second page; will override the previous variable
-    '2':
-      variables:
-        hello: "world"
-    # Settings for the third page
-    '3':
-      movable-slots:
-        - 3
+**Pageable** is the most interesting and useful type of **GUI** present in the library.
+It allows creating **multiple GUIs** as seen before, and **linking them like the pages of a book**.
+It is possible to define **one general GUI** with **common contents**, **title**, **size** and **type** for all the pages.
+Then, the developer might add different specific content for each page.
+```java
+GUIContent content1;
+GUIContent content2;
+/* ... */
+// Initialize a new GUI of size 9
+PageableGUI pageableGUI = PageableGUI.newGUI(9)
+        // Set the title for ALL pages
+        .setTitle("Pageable GUI")
+        // Set the variable "hello"="friend" for ALL pages
+        .setVariable("hello", "friend")
+        // Set content1 to slot 1 for ALL pages
+        .setContents(1, content1)
+        // Add four pages
+        .setPages(4);
+// Set the title just for the FIRST page. 
+// This will NOT alter the other pages title.
+pageableGUI.getPage(0).setTitle("First page");
+// Set content2 to slot2 ONLY FOR the SECOND page.
+pageableGUI.getPage(1).setContents(2, content2);
+// Set the variable "hello"="world" ONLY FOR the THIRD page.
+// This means that every other page will still retain the value "friend".
+pageableGUI.getPage(2).setVariable("hello", "world");
+// Set the slot 3 movable JUST FOR the FOURTH page.
+pageableGUI.getPage(3).setMovable(3, true);
 ```
 **NOTE:**
-in order to access the previous or the next page, two other options are available: `next-page` and `previous-page`.
-They require a number as the slot where they will be placed in, and a [content](GUI-Contents-For-Server-Admins):
-```yaml
-gui:
-  type: PAGEABLE
-  # ...
-  previous-page:
-    slot: 1
-    content:
-      item:
-        material: paper
-        amount: 1
-        durability: 0
-        display-name: '&ePrevious Page'
-        lore: []
-        enchantments:
-          - unbreaking:3
-        item-flags:
-          - hide_unbreakable
-        unbreakable: false
-        custom-model-data: 0
-      priority: 0
-      variables: {}
-      type: ITEM
-  next-page:
-    slot: 1
-    content:
-      item:
-        material: paper
-        amount: 1
-        durability: 0
-        display-name: '&eNext Page'
-        lore: []
-        enchantments:
-          - unbreaking:3
-        item-flags:
-          - hide_unbreakable
-        unbreakable: false
-        custom-model-data: 0
-      priority: 0
-      variables: {}
-      type: ITEM
+to access the previous or next page, it is possible to define **two special contents** named **next page** and **previous page**.
+Keep in mind that if the viewer is at the **first page**, the **previous page element** will not appear,
+if they are at the **last page**, the **next page element** will not be present:
+```java
+GUIContent previousPage;
+GUIContent nextPage;
+/* ... */
+pageableGUI.setPreviousPage(3, previousPage).setNextPage(5, nextPage);
 ```
 
 #### Data
