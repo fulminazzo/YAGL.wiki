@@ -93,23 +93,58 @@ This is extremely helpful for two reasons:
 This is also very helpful when working with [more advanced GUIs](#pageable).
 
 ### Actions
-As the name suggests, **actions** are tasks executed in response to certain events happening.
-At the time of writing, there are four supported events:
-- **opening the GUI** (`open-gui-action`);
-- **closing the GUI** (`close-gui-action`);
-- **closing the GUI because another one is being opened** (`change-gui-action`);
-- **clicking on a content** (check the [dedicated section](GUI-Contents-For-Server-Admins#actions)).
+**Actions** represent functions that are executed in response to certain events happening.
+They can be controlled using **lambda functions** in association with each method. 
+There are currently four supported events:
+- **opening the GUI**: it is triggered upon opening the **GUI**.
+  It can be controlled using the `GUI#onOpenGUI` method:
+  ```java
+  GUI gui;
+  /* ... */
+  // g is the GUI that triggered the action
+  gui.onOpenGUI((viewer, g) -> viewer.executeCommand("say Opened the GUI!"));
+  // Or, less verbose
+  gui.onOpenGUI("say Opened the GUI!");
+  ```
+- **closing the GUI**: it is triggered upon closing the **GUI**.
+  It can be controlled using the `GUI#onCloseGUI` method:
+  ```java
+  GUI gui;
+  /* ... */
+  // g is the GUI that triggered the action
+  gui.onCloseGUI((viewer, g) -> viewer.executeCommand("say Closed the GUI!"));
+  // Or, less verbose
+  gui.onCloseGUI("say Closed the GUI!");
+  ```
+- **changing the GUI**: it is triggered upon closing the **GUI** because another one is being opened.
+  This can happen when, clicking on a certain content, redirects to another page.
+  It can be controlled using the `GUI#onChangeGUI` method:
+  ```java
+  GUI gui;
+  /* ... */
+  // g1 is the GUI being closed, g2 is the one being opened
+  gui.onChangeGUI((viewer, g1, g2) -> viewer.executeCommand("say I am changing GUIs"));
+  // Or, less verbose
+  gui.onChangeGUI("say I am changing GUIs");
+  ```
+- **clicking on a content** (check the [dedicated section](GUI-Contents-For-Developers#actions)).
 
-To define an action, you can specify one of the given `keywords` as a section, and declare its type and content:
+**NOTE:** when saving the **GUI** on **file**, **YAGL** will try to **serialize** the **lambda functions**, but this process might fail.
+If the action is the **execution of a command**, it is preferred to use the **String version of the methods** shown above,
+to avoid errors and ensure a correct saving method (and also help the admin with the configuration):
+```java
+// NO!
+gui.onOpen((v, g) -> v.executeCommand("say Hello"));
+// Prefer this instead
+gui.onOpen("say Hello");
+```
+The result will be:
 ```yaml
 gui:
   open-gui-action:
     type: GUI_COMMAND
-    content: "say I opened the GUI!"
+    content: "say Hello"
 ```
-
-At the moment, only the type `GUI_COMMAND` (`BI_GUI_COMMAND` for `change-gui-action`) is allowed,
-that will force the viewer to execute the specified command.
 
 ### Types
 Now that we overlooked all the common features of the GUIs, we can focus on specific types with different uses.
