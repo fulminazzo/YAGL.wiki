@@ -222,12 +222,26 @@ pageableGUI.setPreviousPage(3, previousPage).setNextPage(5, nextPage);
 ```
 
 #### Data
-**Data** GUIs are an extension of [Pageable](#pageable) ones
-that help the developer display multiple information in GUIs in a simple and convenient way.
-They have the same configuration as Pageable, so for the server admin these types are basically the same.
-```yaml
-gui:
-  type: DATA
-  pages: 4
-  # ...
+**Data GUIs** are an expansion of the [Pageable GUI](#pageable) that ease the creation of menus **associated with collection**.
+To be more precise, **Data GUIs** help displaying groups of objects without the pain of manually creating contents for each one of them.
+
+To better understand this type of **GUI**, let's make an example:
+imagine a menu that allows banning online players by simply clicking on them.
+The menu should be structured so that the **head of each online player** should appear as contents of the **GUI**.
+
+Instead of using a loop for each player to create the content, it is possible to use the **Data GUI**:
+```java
+DataGUI<Player> dataGUI = DataGUI.newGUI(27, player -> {
+    return ItemGUIContent.newInstance("PLAYER_HEAD")
+            .setDisplayName("&e" + player.getName())
+            .onClickItem("ban " + player.getName() + " The ban hammer has spoken");
+}, onlinePlayers);
 ```
+
+The `DataGUI#newGUI` function requires three parameters:
+- `size|type`: to define the type of **GUI** (as previously seen);
+- `dataConverter`: a function that converts an **object from the group** to a **gui content**;
+- `data`: the group itself.
+
+When opening the **GUI**, it will **automatically fill any empty slots** with **data from the group** converted using the `converter` **function**,
+allowing the developer to focus on the layout of the **GUI** rather than the position of every element of it.
