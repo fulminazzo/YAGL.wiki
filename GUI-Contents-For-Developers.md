@@ -1,28 +1,28 @@
-**This section is dedicated to server admins. If you are looking for the developers' page, [click here](GUI-Contents-For-Server-Admins)**
+**This section is dedicated to developers. If you are looking for the developers' page, [click here](GUI-Contents-For-Server-Admins)**
 
 **Many of the fields referenced on this page might be or require platform-specific values. [Check the glossary](Glossary)**
 
 <br/>
 
-In this guide, we will go over the creation and management of GUI contents, 
-the elements that will be displayed upon opening the GUIs.
+In this guide, we will go over the creation and management of **GUI contents**, 
+the elements that will be displayed upon opening the **GUIs**.
 The goal of this page is to teach the developer how they can create, manage interactions and special effects 
-with these special objects.
+with these objects.
 
 At the moment, only one implementation is present:
 [ItemGUIContent](../tree/main/gui/base/src/main/java/it/angrybear/yagl/contents/ItemGUIContent.java).
-Since this class inherits from [Item](Item-For-Developers#items), its creation is very similar to the one of items,
+Since this class inherits from [Item](Item-For-Developers#items), its creation is very similar to one of them,
 thanks to the method chaining system:
 ```java
 ItemGUIContent.newInstance("stone_sword").setDisplayName("Strong sword").setDurability(1337);
 ```
 This means that all the [Item](Item-For-Developers#items) methods are available, and the content can be handled as such.
-One might even create an Item first, and then convert it to an ItemGUIContent thanks to the `copy(Class)` method:
+One might even create an `Item` first, and then convert it to an `ItemGUIContent` using the `copy(Class)` method:
 ```java
 Item.newItem().setMaterial("dye").setDurability(4).setDisplayName("&9Custom Lapis Lazuli").copy(ItemGUIContent.class);
 ```
 
-However, GUI contents allow further customization and more control over normal items.
+However, **GUI contents** allow further customization and more control over normal items.
 We will go through each option one by one to analyze them deeply and understand their meaning:
 
 | Table of contents             |
@@ -34,7 +34,7 @@ We will go through each option one by one to analyze them deeply and understand 
 | [Variables](#variables)       |
 
 ### Requirements
-The display of GUI contents can be controlled thanks to **requirements**.
+The display of **GUI contents** can be controlled thanks to **requirements**.
 It is possible for certain elements
 to be **hidden** or **replaced** for users who do not meet some conditions.
 This can be done with the `GUIContent#setViewRequirements(RequirementChecker)` method in two ways:
@@ -48,12 +48,12 @@ This can be done with the `GUIContent#setViewRequirements(RequirementChecker)` m
 - using [RequirementChecker](../tree/main/gui/base/src/main/java/it/angrybear/yagl/contents/requirements/RequirementChecker.java),
   a general functional interface that accepts a lambda function with the viewer as the parameter and requires a boolean to be returned.
   ```java
-  ItemGUIContent.newInstance().setViewRequirements(v -> v.getName().equals("Fulminazzo"));
+  ItemGUIContent.newInstance().setViewRequirements(viewer -> viewer.getName().equals("Fulminazzo"));
   ```
 
 ### Priorities
 The **priority** allows defining which content should be displayed first in the case of a conflict.
-Being of type `int`, negative values are allowed, but natural numbers are to be preferred.
+Being of type `int`, negative values are allowed, but **natural numbers** are to be preferred.
 The content with **higher priority** will be displayed **first**.
 ```java
 GUIContent content = ItemGUIContent.newInstance(); 
@@ -62,7 +62,8 @@ content.setPriority(10);
 ```
 
 ### Sound
-As the name of the method suggests, a **sound** for clicking with the content can be specified.
+As the name of the method suggests, the developer can define a **sound** that will be played upon interacting
+(clicking) the **content**.
 The sound has to be of type [Sound](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Sound.java)
 from the [wrappers](Wrappers-For-Developers) module.
 ```java
@@ -72,7 +73,8 @@ content.setClickSound(new Sound("VILLAGER_HAPPY", 10.0F, 1.0F));
 ```
 
 ### Actions
-It is possible to define various **actions** upon interacting with the content. 
+It is possible to define various **actions** upon interacting with the content, 
+in addition to the [already viewed click sound](#sound).
 At the time of writing, there are three types available:
 - [GUIItemCommand](../tree/main/gui/base/src/main/java/it/angrybear/yagl/actions/GUIItemCommand.java),
   will force the user to execute the given command;
@@ -93,10 +95,16 @@ At the time of writing, there are three types available:
   the gui and the content itself as the parameters.
   ```java
   ItemGUIContent.newInstance().onClickItem((v, g, c) -> v.sendMessage("You clicked me!"));
+  // Or, for commands only
+  ItemGUIContent.newInstance().onClickItem("say I clicked on a content!");
   ```
 
+**NOTE:** when **serializing** the content, it will **NOT** always be possible to translate **lambda functions**.
+Therefore, if the only action being executed is the **forced execution of commands**, **string methods** are to be preferred,
+in order to have a clean and minimal saving of the object.
+
 ### Variables
-Similarly to what happens for GUIs, also contents accept **variables** that can be declared in this section.
+Similarly to what happens for [GUIs](GUI-For-Developers#variables), also **contents** accept **variables** that can be declared in this section.
 They will be then replaced upon displaying the full content:
 ```java
 GUIContent content = ItemGUIContent.newInstance(); 
