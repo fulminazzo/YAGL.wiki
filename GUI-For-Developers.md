@@ -116,6 +116,16 @@ There are currently four supported events:
   // Or, less verbose
   gui.onCloseGUI("say Closed the GUI!");
   ```
+- **clicking outside the GUI**: it is triggered upon clicking outside the **GUI**.
+  It can be controlled using the `GUI#onClickOutside` method:
+  ```java
+  GUI gui;
+  /* ... */
+  // g is the GUI that triggered the action
+  gui.onClickOutside((viewer, g) -> viewer.executeCommand("say Clicked outside the GUI!"));
+  // Or, less verbose
+  gui.onClickOutside("say Clicked outside the GUI!");
+  ```
 - **changing the GUI**: it is triggered upon closing the **GUI** because another one is being opened.
   This can happen when, clicking on a certain content, redirects to another page.
   It can be controlled using the `GUI#onChangeGUI` method:

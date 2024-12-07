@@ -97,6 +97,7 @@ As the name suggests, **actions** are tasks executed in response to certain even
 At the time of writing, there are four supported events:
 - **opening the GUI** (`open-gui-action`);
 - **closing the GUI** (`close-gui-action`);
+- **clicking outside the GUI** (`click-outside-action`);
 - **closing the GUI because another one is being opened** (`change-gui-action`);
 - **clicking on a content** (check the [dedicated section](GUI-Contents-For-Server-Admins#actions)).
 
