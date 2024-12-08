@@ -2,15 +2,15 @@ In this page, you will find all the possible values for many fields described in
 They are divided in **general** and **platform-specific**.
 
 ## General
-### [Particles](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleType.java)
+### [Particles](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/ParticleType.java)
 
-### [Colors](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/Color.java)
+### [Colors](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/Color.java)
 
-### [Item fields](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/items/fields/ItemField.java)
+### [Item fields](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/items/fields/ItemField.java)
 
-### [Item flags](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/items/fields/ItemFlag.java)
+### [Item flags](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/items/fields/ItemFlag.java)
 
-### [Special GUI types](../tree/main/gui/base/src/main/java/it/angrybear/yagl/guis/GUIType.java)
+### [Special GUI types](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/guis/GUIType.java)
 Note that some of these will not available in all Minecraft versions.
 
 ## General Bukkit/Spigot

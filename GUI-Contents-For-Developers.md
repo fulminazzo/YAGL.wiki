@@ -10,7 +10,7 @@ The goal of this page is to teach the developer how they can create, manage inte
 with these objects.
 
 At the moment, only one implementation is present:
-[ItemGUIContent](../tree/main/gui/base/src/main/java/it/angrybear/yagl/contents/ItemGUIContent.java).
+[ItemGUIContent](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/contents/ItemGUIContent.java).
 Since this class inherits from [Item](Item-For-Developers#items), its creation is very similar to one of them,
 thanks to the method chaining system:
 ```java
@@ -38,14 +38,14 @@ The display of **GUI contents** can be controlled thanks to **requirements**.
 It is possible for certain elements
 to be **hidden** or **replaced** for users who do not meet some conditions.
 This can be done with the `GUIContent#setViewRequirements(RequirementChecker)` method in two ways:
-- using [PermissionRequirement](../tree/main/gui/base/src/main/java/it/angrybear/yagl/contents/requirements/PermissionRequirement.java):
+- using [PermissionRequirement](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/contents/requirements/PermissionRequirement.java):
   a special type of requirement that will check if the viewer has the specified **Minecraft permission**;
   ```java
   ItemGUIContent.newInstance().setViewRequirements(new PermissionRequirement("bukkit.command.version"));
   // Or, short version
   ItemGUIContent.newInstance().setViewRequirements("bukkit.command.version");
   ```
-- using [RequirementChecker](../tree/main/gui/base/src/main/java/it/angrybear/yagl/contents/requirements/RequirementChecker.java),
+- using [RequirementChecker](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/contents/requirements/RequirementChecker.java),
   a general functional interface that accepts a lambda function with the viewer as the parameter and requires a boolean to be returned.
   ```java
   ItemGUIContent.newInstance().setViewRequirements(viewer -> viewer.getName().equals("Fulminazzo"));
@@ -64,7 +64,7 @@ content.setPriority(10);
 ### Sound
 As the name of the method suggests, the developer can define a **sound** that will be played upon interacting
 (clicking) the **content**.
-The sound has to be of type [Sound](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/wrappers/Sound.java)
+The sound has to be of type [Sound](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/wrappers/Sound.java)
 from the [wrappers](Wrappers-For-Developers) module.
 ```java
 GUIContent content = ItemGUIContent.newInstance(); 
@@ -76,21 +76,21 @@ content.setClickSound(new Sound("VILLAGER_HAPPY", 10.0F, 1.0F));
 It is possible to define various **actions** upon interacting with the content, 
 in addition to the [already viewed click sound](#sound).
 At the time of writing, there are three types available:
-- [GUIItemCommand](../tree/main/gui/base/src/main/java/it/angrybear/yagl/actions/GUIItemCommand.java),
+- [GUIItemCommand](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/GUIItemCommand.java),
   will force the user to execute the given command;
   ```java
   ItemGUIContent.newInstance().onClickItem(new GUIItemCommand("say Hello"));
   // Or, short version
   ItemGUIContent.newInstance().onClickItem("say Hello");
   ```
-- [GUIItemClose](../tree/main/gui/base/src/main/java/it/angrybear/yagl/actions/GUIItemClose.java),
+- [GUIItemClose](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/GUIItemClose.java),
   will close the GUI;
   ```java
   ItemGUIContent.newInstance().onClickItem(new GUIItemClose());
   // Or, short version
   ItemGUIContent.newInstance().onClickItemClose();
   ```
-- [GUIItemAction](../tree/main/gui/base/src/main/java/it/angrybear/yagl/actions/GUIItemAction.java),
+- [GUIItemAction](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/GUIItemAction.java),
   a general functional interface that accepts a lambda function with the viewer,
   the gui and the content itself as the parameters.
   ```java

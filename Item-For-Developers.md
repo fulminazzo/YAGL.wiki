@@ -30,7 +30,7 @@ Any reference to **bukkit** requires the [bukkit module](../tree/main/item/bukki
 | [Recipes](#recipes)   |
 
 ## Items
-The core class of this module is [Item](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/Item.java).
+The core class of this module is [Item](../tree/main/item/base/src/main/java/it/fulminazzo/yagl/items/Item.java).
 This interface introduces various methods to add, edit or remove attributes in the current item.
 
 In this section, we will go over every implementation of [Item](#item), how they can be used and what are their capabilities.
@@ -51,7 +51,7 @@ Before proceeding, the reader must know the two most important functions:
 | [PersistentItem](#persistentitem)               |
 
 ### Item
-[Item](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/Item.java) is the parent of all other items.
+[Item](../tree/main/item/base/src/main/java/it/fulminazzo/yagl/items/Item.java) is the parent of all other items.
 As previously anticipated,
 it provides a huge number of utilities to facilitate the developer in the creation and declaration of items.
 It does so by allowing **method chaining** for every **setter**,
@@ -69,7 +69,7 @@ The following is a list of the **remarkable ones** with their usages:
 - `setCustomModelData(int)`: for **Minecraft 1.14+**, this value allows setting **custom texture packs** for the item in question;
 - `isSimilar(Item, ItemField[])`: compares the current item with the given one.
   They match only
-  if all the [ItemFields](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/fields/ItemField.java)
+  if all the [ItemFields](../tree/main/item/base/src/main/java/it/fulminazzo/yagl/items/fields/ItemField.java)
   not specified in the second parameter are equal.
   ```java
   Item i1 = Item.newItem().setMaterial("stone_sword").addEnchantments("sharpness", "unbreaking");
@@ -80,7 +80,7 @@ The following is a list of the **remarkable ones** with their usages:
 
 #### BukkitItem
 When using the [item-bukkit module](../tree/main/item/bukkit), the developer will be able to convert the item in [ItemStacks](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html).
-To do so, it is required to _copy_ the current item to a [BukkitItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/BukkitItem.java) and then invoke the `BukkitItem#create` method:
+To do so, it is required to _copy_ the current item to a [BukkitItem](../tree/main/item/bukkit/src/main/java/it/fulminazzo/yagl/items/BukkitItem.java) and then invoke the `BukkitItem#create` method:
 ```java
 ItemStack stack = Item.newItem("diamond_sword").setAmount(1).copy(BukkitItem.class).create();
 ```
@@ -98,7 +98,7 @@ ItemStack skull = BukkitItem.newItem(Material.PLAYER_HEAD).create(SkullMeta.clas
 ```
 
 ### RecipeItem
-[RecipeItem](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/RecipeItem.java), which directly inherits from [Item](#item), introduces only one feature: **custom crafting recipes**.
+[RecipeItem](../tree/main/item/base/src/main/java/it/fulminazzo/yagl/items/RecipeItem.java), which directly inherits from [Item](#item), introduces only one feature: **custom crafting recipes**.
 While we will look later at [how to create different recipes](#recipes), 
 it is worth nothing that this special implementation allows specifying as many recipes as the user desires, 
 thanks to the `setRecipes(Recipe[])` and `addRecipes(Recipe[])` methods.
@@ -110,14 +110,14 @@ for (Recipe recipe : item)
     /* ... */
 ```
 
-A [RecipeItem](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/RecipeItem.java) can be created by _copying_ the current item or by using `Item#newRecipeItem`.
+A [RecipeItem](../tree/main/item/base/src/main/java/it/fulminazzo/yagl/items/RecipeItem.java) can be created by _copying_ the current item or by using `Item#newRecipeItem`.
 
 **WARNING**: by default, the added recipes **will not be registered**.
 To actually add them in the server,
 an instance of [BukkitRecipeItem](#bukkitrecipeitem) is required.
 
 #### BukkitRecipeItem
-[BukkitRecipeItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/BukkitRecipeItem.java) 
+[BukkitRecipeItem](../tree/main/item/bukkit/src/main/java/it/fulminazzo/yagl/items/BukkitRecipeItem.java) 
 is an implementation fusion of [RecipeItem](#recipeitem) and [BukkitItem](#bukkititem);
 it supplies real functionality for the methods `registerRecipes` and `unregisterRecipes`.
 
@@ -134,20 +134,20 @@ recipeItem.clearRecipes();
 ### PersistentItem
 **WARNING**: this section requires the [bukkit module](../tree/main/item/bukkit) to be imported.
 
-The [PersistentItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/PersistentItem.java) is a special type of item that,
+The [PersistentItem](../tree/main/item/bukkit/src/main/java/it/fulminazzo/yagl/items/PersistentItem.java) is a special type of item that,
 once in the player inventory, it **cannot be moved**, **dropped** or **given**.
 Instead, the developer can choose **actions** for **click** or **interact** events,
 as well as behaviours in the player's inventory and upon death.
 
-A [PersistentItem](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/PersistentItem.java) can be directly created
+A [PersistentItem](../tree/main/item/bukkit/src/main/java/it/fulminazzo/yagl/items/PersistentItem.java) can be directly created
 using its constructor,
 or by _copying_ it from an [Item](#item) (useful when loading from configuration files).
 Once created,
 it can always be retrieved by its corresponding [ItemStack](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/inventory/ItemStack.html) using `PersistentItem#getPersistentItem(ItemStack)`.
 
 Here is a list of important methods provided by this implementation:
-- `setMobility(Mobility)`: uses [Mobility](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/Mobility.java) to specify if the item should be **movable** inside the **player's inventory** or **totally static**;
-- `setDeathAction(DeathAction)`: uses [DeathAction](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/items/DeathAction.java) to specify if, upon the **player's death**, the item should **disappear** or **be respawned**;
+- `setMobility(Mobility)`: uses [Mobility](../tree/main/item/bukkit/src/main/java/it/fulminazzo/yagl/items/Mobility.java) to specify if the item should be **movable** inside the **player's inventory** or **totally static**;
+- `setDeathAction(DeathAction)`: uses [DeathAction](../tree/main/item/bukkit/src/main/java/it/fulminazzo/yagl/items/DeathAction.java) to specify if, upon the **player's death**, the item should **disappear** or **be respawned**;
 - `onClick(ClickItemAction)`: executes the given action upon the [InventoryClickEvent](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/inventory/InventoryClickEvent.html) being called.
   It supplies:
   - the [Player](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Player.html) that clicked;
@@ -162,7 +162,7 @@ Here is a list of important methods provided by this implementation:
 
 **NOTE**: in order for the [PersistentItem](#persistentitem) to work properly,
 it is **mandatory**
-to register [PersistentListener](../tree/main/item/bukkit/src/main/java/it/angrybear/yagl/listeners/PersistentListener.java)
+to register [PersistentListener](../tree/main/item/bukkit/src/main/java/it/fulminazzo/yagl/listeners/PersistentListener.java)
 in the `onEnable` plugin method.
 
 ```java
@@ -183,7 +183,7 @@ When using [RecipeItem](#recipeitem) and derivatives, you will have access to th
 You are enabled
 to add different recipes that will be later loaded in the server and used by players to create your custom items.
 
-[Recipe](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/recipes/Recipe.java) is the core interface for each one of the implementations that provides the most important methods:
+[Recipe](../tree/main/item/base/src/main/java/it/fulminazzo/yagl/items/recipes/Recipe.java) is the core interface for each one of the implementations that provides the most important methods:
 - `setOutput(Item)`: sets the result in the crafting table (not necessary when using [RecipeItem](#recipeitem));
 - `size()`: shows the number of ingredients currently added;
 - `iterator()` (and more generally, it extends [Iterable](https://docs.oracle.com/javase/8/docs/api/java/lang/Iterable.html)):
@@ -199,7 +199,7 @@ Every recipe can be **automatically loaded** and **saved** using the [serializer
 As per **Minecraft specification**, there are **three** types of recipes:
 
 ### ShapedRecipe
-A [ShapedRecipe](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/recipes/ShapedRecipe.java) requires a **certain order**
+A [ShapedRecipe](../tree/main/item/base/src/main/java/it/fulminazzo/yagl/items/recipes/ShapedRecipe.java) requires a **certain order**
 for which the ingredients are inserted in the crafting table.
 This is the typical case for **swords**, **tools**, **armors** and similar items.
 
@@ -244,7 +244,7 @@ Here are some examples:
 
 ### ShapelessRecipe
 Contrary to [ShapedRecipe](#shapedrecipe),
-[ShapelessRecipe](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/recipes/ShapelessRecipe.java)
+[ShapelessRecipe](../tree/main/item/base/src/main/java/it/fulminazzo/yagl/items/recipes/ShapelessRecipe.java)
 allows to define a recipe where the **order** of the **ingredients** **does not matter**.
 An example is every **Minecraft dye** or **every mineral block converted to its corresponding mineral**.
 
@@ -255,7 +255,7 @@ ShapelessRecipe recipe = new ShapelessRecipe("gem-shapeless-recipe");
 Then, every ingredient can be added using `addIngredient(Item)` up to **9** ingredients.
 
 ### FurnaceRecipe
-A [FurnaceRecipe](../tree/main/item/base/src/main/java/it/angrybear/yagl/items/recipes/FurnaceRecipe.java)
+A [FurnaceRecipe](../tree/main/item/base/src/main/java/it/fulminazzo/yagl/items/recipes/FurnaceRecipe.java)
 is a particular type of recipe, as it does not work in the crafting table, but rather in the **furnace**.
 
 It allows three fields to be specified:

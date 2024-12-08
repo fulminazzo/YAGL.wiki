@@ -65,7 +65,7 @@ categorized-sound: "villager_happy:1.0:2.0:hostiles"
 ## Particles
 **Particles** can be specified simply by their **name**.
 
-You can find a **full list** [here](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/ParticleType.java).
+You can find a **full list** [here](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/ParticleType.java).
 
 ```yaml
 simple-particle: 
@@ -153,7 +153,7 @@ In older versions of Minecraft, **particles** were handled differently, and they
 Although some **effects** remained during the course of the years, many were dropped in favor of **particles**.
 Luckily, their configuration methods are unchanged: both `type` and `option` are still valid (and required) fields.
 
-[Here](../tree/main/wrappers/base/src/main/java/it/angrybear/yagl/particles/LegacyParticleType.java)
+[Here](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/LegacyParticleType.java)
 you will find a **full list** of supported effects, with a clear separation between _1.13-_ and _1.20+_ specific effects.
 
 ```yaml
