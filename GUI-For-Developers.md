@@ -10,6 +10,11 @@ There are **many types** of **GUIs** available, which will be [later introduced]
 
 For now, we will focus on the common aspects for all of them.
 
+If you want to store or load data on files, you will need to import the [serializer module](../tree/main/gui/serializer)
+and use `GUIYAGLParser#addAllParsers()` **JUST ONCE** before starting any IO operation
+(it also includes calls to `WrappersYAGLParser#addAllParsers()` and `ItemYAGLParser#addAllParsers()` so you are not required to specify that).
+Any reference to **bukkit** requires the [bukkit module](../tree/main/gui/bukkit) imported.
+
 | Table of Contents               |
 |---------------------------------|
 | [Contents](#contents)           |
