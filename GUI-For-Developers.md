@@ -191,7 +191,7 @@ GUI gui = GUI.newResizableGUI(9).resize(27);
 This **GUI** is a **special menu** from one of the **inventories** already present in **game**.
 This is useful for creating custom **anvils**, **workbenches**, **furnaces**, **hoppers** and **more**.
 Check out the [glossary](Glossary) to see all the available **special GUI types**.
-```yaml
+```java
 GUI gui = GUI.newGUI(GUIType.ANVIL);
 ```
 
