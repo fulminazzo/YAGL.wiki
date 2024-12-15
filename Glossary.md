@@ -2,6 +2,25 @@ In this page, you will find all the possible values for many fields described in
 They are divided in **general** and **platform-specific**.
 
 ## General
+
+### Variables
+These values belong to **YAGL** itself. 
+They are proprieties automatically distributed and available to both 
+[admins](GUI-For-Server-Admins#variables) and 
+[developers](GUI-For-Developers#variables).
+
+The following is a table with all the available **variables** and their **context** of use.
+
+| Variable          | Meaning                                                             | Context                                                                                                                                |
+|-------------------|---------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| `<player_name>`   | The name of the player currently viewing the GUI                    | [GUIs](GUI-For-Server-Admins) and [contents](GUI-Contents-For-Server-Admins)                                                           |
+| `<player_uuid>`   | The UUID of the player currently viewing the GUI                    | [GUIs](GUI-For-Server-Admins) and [contents](GUI-Contents-For-Server-Admins)                                                           |
+| `<players_count>` | The number of players currently playing in the server of the viewer | [GUIs](GUI-For-Server-Admins) and [contents](GUI-Contents-For-Server-Admins)                                                           |
+| `<page>`          | The number of the current page                                      | [Pageable](GUI-For-Server-Admins#pageable) and [Data](GUI-For-Server-Admins#data) GUIs  and [contents](GUI-Contents-For-Server-Admins) |
+| `<pages>`         | The number of pages available                                       | [Pageable](GUI-For-Server-Admins#pageable) and [Data](GUI-For-Server-Admins#data) GUIs and [contents](GUI-Contents-For-Server-Admins)  |
+| `<previous_page>` | The number of the previous page                                     | [Pageable](GUI-For-Server-Admins#pageable) and [Data](GUI-For-Server-Admins#data) GUIs and [contents](GUI-Contents-For-Server-Admins)  |
+| `<next_page>`     | The number of the next page                                         | [Pageable](GUI-For-Server-Admins#pageable) and [Data](GUI-For-Server-Admins#data) GUIs and [contents](GUI-Contents-For-Server-Admins)  |
+
 ### [Particles](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/ParticleType.java)
 
 ### [Colors](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/Color.java)
