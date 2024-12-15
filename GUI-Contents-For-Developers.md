@@ -111,3 +111,5 @@ GUIContent content = ItemGUIContent.newInstance();
 // ...
 content.setVariable("name", "Strong sword");
 ```
+
+To view the **default variables**, please [check out the Glossary](Glossary#Variables).

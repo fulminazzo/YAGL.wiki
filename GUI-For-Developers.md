@@ -96,6 +96,7 @@ This is extremely helpful for two reasons:
   ```
 
 This is also very helpful when working with [more advanced GUIs](#pageable).
+To view the **default variables**, please [check out the Glossary](Glossary#Variables).
 
 ### Actions
 **Actions** represent functions that are executed in response to certain events happening.

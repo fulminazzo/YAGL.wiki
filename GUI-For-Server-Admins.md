@@ -91,6 +91,7 @@ it will be replaced with `Super cool GUI`.
 This is useful both for server admins,
 for example, when setting the name of a server or to display the name of the player,
 but also for developers, that might use this technique [for more advanced GUIs](#pageable).
+To view the **default variables**, please [check out the Glossary](Glossary#Variables).
 
 ### Actions
 As the name suggests, **actions** are tasks executed in response to certain events happening.

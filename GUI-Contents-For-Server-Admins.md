@@ -122,3 +122,4 @@ gui:
           name: "Strong sword"
         type: ITEM
 ```
+To view the **default variables**, please [check out the Glossary](Glossary#Variables).
