@@ -1,7 +1,5 @@
 **Welcome to the official YAGL Wiki page**
 
-First of all,
-
 ## What is YAGL?
 
 **Yet Another GUI Library** (**YAGL**) is a **Minecraft Java library** created with 
