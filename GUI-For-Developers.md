@@ -8,12 +8,31 @@
 They offer an **easy to use**, **fast** and **reliable** system to **create** and **manage** **user menus**.
 There are **many types** of **GUIs** available, which will be [later introduced](#types).
 
-For now, we will focus on the common aspects for all of them.
-
 If you want to store or load data on files, you will need to import the [serializer module](../tree/main/gui/serializer)
 and use `GUIYAGLParser#addAllParsers()` **JUST ONCE** before starting any IO operation
 (it also includes calls to `WrappersYAGLParser#addAllParsers()` and `ItemYAGLParser#addAllParsers()` so you are not required to specify that).
-Any reference to **bukkit** requires the [bukkit module](../tree/main/gui/bukkit) imported.
+
+To actually open the **GUI** in **Minecraft Bukkit**, the [bukkit module](../tree/main/gui/bukkit) will need to be imported.
+The most important class introduced by this submodule is [GUIAdapter](../tree/main/gui/bukkit/src/main/java/it/fulminazzo/yagl/GUIAdapter.java),
+which provides various **conversion methods** from **YAGL** to **Bukkit**.
+
+It is important to note that the target of methods like `openGUI` is not **Player**, but rather
+[Viewer](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/viewers/Viewer.java).
+
+The **Viewer** is a **wrapper class for the actual player**, 
+that is necessary to **YAGL** for implementing most of its features, like
+**permission checking**, **forced command execution**, **play of sounds** and more.
+
+To obtain an instance, a
+[BukkitViewer](../tree/main/gui/bukkit/src/main/java/it/fulminazzo/yagl/viewers/BukkitViewer.java)
+is provided with the `newViewer(HumanEntity)` function.
+
+<br/>
+<br/>
+
+After a quick glance on **GUI** submodules, 
+it is now time to actually learn all the contents and features the `base` **module** offers.
+The following is a summary table of this page:
 
 | Table of Contents               |
 |---------------------------------|
