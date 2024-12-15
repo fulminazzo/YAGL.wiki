@@ -76,3 +76,31 @@ This means that, if the base package name is `it.developer.superplugin`, all **Y
 (with base package `it.fulminazzo.yagl`) will be **moved to the base package**.
 
 This process can happen automatically if using **Maven** or **Gradle**, here are guides for that:
+
+- **Gradle**: the **shadow jar plugin** is required in order for this to work.
+  ```groovy
+  plugins {
+      /* ... */
+      id 'com.github.johnrengelman.shadow' version '{LATEST}'
+  }
+  ```
+  Once imported, all that's left is to **relocate**. Just add a new **shadowJar** task with the following lines:
+  ```groovy
+  shadowJar {
+      // YAGL
+      relocate("it.fulminazzo.yagl", "it.developer.superplugin.yagl")
+      /*
+         YAMLParser, a library used by YAGL for file management.
+         Check https://github.com/Fulminazzo/YAMLParser for more.
+       */
+      relocate("it.fulminazzo.yamlparser", "it.developer.superplugin.yamlparser")
+      dependencies {
+          exclude(dependency('org.yaml:snakeyaml'))
+      }
+      // FulmiCollection, another library.
+      relocate("it.fulminazzo.fulmicollection", "it.developer.superplugin.fulmicollection")
+  
+      archiveFileName = "${project.name}-${project.version}.jar"
+  }
+  ```
+  That's it! You can check if it worked by **opening the generated JAR file** with an **archive manager** like **WinRar**.
