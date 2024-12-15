@@ -77,7 +77,7 @@ This means that, if the base package name is `it.developer.superplugin`, all **Y
 
 This process can happen automatically if using **Maven** or **Gradle**, here are guides for that:
 
-- **Gradle**: the **shadow jar plugin** is required in order for this to work.
+- **Gradle**: the **shadow plugin** is required in order for this to work.
   ```groovy
   plugins {
       /* ... */
@@ -102,5 +102,61 @@ This process can happen automatically if using **Maven** or **Gradle**, here are
   
       archiveFileName = "${project.name}-${project.version}.jar"
   }
+  ```
+  That's it! You can check if it worked by **opening the generated JAR file** with an **archive manager** like **WinRar**.
+
+- **Maven**: the **shadow plugin** is required in order for this to work.
+  ```xml
+  <plugins>
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-shade-plugin</artifactId>
+      <version>{LATEST}</version>
+    </plugin>
+  </plugins>
+  ```
+  Once imported, all that's left is to **relocate**. 
+  This can be done by creating a new **execution** with a specific **configuration**: 
+  ```xml
+  <plugins>
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-shade-plugin</artifactId>
+      <version>{LATEST}</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+                <goal>shade</goal>
+            </goals>
+            <configuration>
+              <artifactSet>
+                <excludes>
+                  <exclude>org.yaml.snakeyaml</exclude>
+                </excludes>
+              </artifactSet>
+              <relocations>
+                <!-- YAGL -->
+                <relocation>
+                    <pattern>it.fulminazzo.yagl</pattern>
+                    <shadedPattern>it.developer.superplugin.yagl</shadedPattern>
+                </relocation>
+                <!-- YAMLParser, a library used by YAGL for file management. -->
+                <!-- Check https://github.com/Fulminazzo/YAMLParser for more. -->
+                <relocation>
+                    <pattern>it.fulminazzo.yamlparser</pattern>
+                    <shadedPattern>it.developer.superplugin.yamlparser</shadedPattern>
+                </relocation>
+                <relocation>
+                <!-- FulmiCollection, another library. -->
+                    <pattern>it.fulminazzo.fulmicollection</pattern>
+                    <shadedPattern>it.developer.superplugin.fulmicollection</shadedPattern>
+                </relocation>
+              </relocations>
+            </configuration>
+          </execution>
+        </executions>
+    </plugin>
+  </plugins>
   ```
   That's it! You can check if it worked by **opening the generated JAR file** with an **archive manager** like **WinRar**.
