@@ -1,3 +1,7 @@
+- [What is YAGL?](Home#what-is-yagl)
+- [What does it contain](Home#what-does-it-contain)
+- [How to import YAGL (for developers)](Home#how-to-import-yagl-for-developers)
+
 ### [Item for server admins](Item-For-Server-Admins)
 - [Items](Item-For-Server-Admins#items)
 - [Recipes](Item-For-Server-Admins#item-recipes)
