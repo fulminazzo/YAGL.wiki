@@ -56,3 +56,23 @@ for everybody.
 In this Wiki there are pages for **all** the **three modules** divided by **developers** (coders that will use the
 **Java part** of **YAGL**) and **server admins** (non-coders who are given the possibility to edit **YAGL objects**
 from **data files** as **YAML**, **JSON** and more).
+
+### How to import YAGL (for developers)
+**YAGL** can be imported in one of three ways: **Gradle**, **Maven** and using the **JAR** (not recommended).
+
+Guides for each are found in the [main page](../../), but it is important to note that the developer **should not
+import the whole YAGL project just to access one module**;
+meaning that if only the `wrappers` module is needed, it is advised to check the relative documentation found in
+[https://github.com/Fulminazzo/YAGL/tree/main/wrappers](https://github.com/Fulminazzo/YAGL/tree/main/wrappers).
+There are pages for both [`item`](https://github.com/Fulminazzo/YAGL/tree/main/item) and 
+[`gui`](https://github.com/Fulminazzo/YAGL/tree/main/gui) as well.
+
+**NOTE**: if the project is a **Bukkit plugin**, it should be noted that **importing the library will not be enough**.
+Because of how **Spigot** works, **two plugins cannot load the same classes** (if they can, issues may arise later).
+
+To avoid conflicts, the suggested solution is to **relocate YAGL classes**, so that plugins using **YAGL** will not
+conflict. 
+This means that, if the base package name is `it.developer.superplugin`, all **YAGL** classes
+(with base package `it.fulminazzo.yagl`) will be **moved to the base package**.
+
+This process can happen automatically if using **Maven** or **Gradle**, here are guides for that:
