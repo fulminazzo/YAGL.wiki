@@ -2,7 +2,7 @@
 
 First of all,
 
-### What is YAGL?
+## What is YAGL?
 
 **Yet Another GUI Library** (**YAGL**) is a **Minecraft Java library** created with 
 **multi-platform support** and **retro-compatibility** in mind.
@@ -11,7 +11,7 @@ It gives both the **developer** and the **server admin** endless possibilities,
 with a **pletora of features** to choose from, while maintaining **simplicity and accessibility**
 for everybody.
 
-### What does it contain?
+## What does it contain?
 
 **YAGL** is currently divided into **three modules**:
 
@@ -57,7 +57,7 @@ In this Wiki there are pages for **all** the **three modules** divided by **deve
 **Java part** of **YAGL**) and **server admins** (non-coders who are given the possibility to edit **YAGL objects**
 from **data files** as **YAML**, **JSON** and more).
 
-### How to import YAGL (for developers)
+## How to import YAGL (for developers)
 **YAGL** can be imported in one of three ways: **Gradle**, **Maven** and using the **JAR** (not recommended).
 
 Guides for each are found in the [main page](../../), but it is important to note that the developer **should not
