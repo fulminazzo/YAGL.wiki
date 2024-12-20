@@ -61,9 +61,9 @@ from **data files** as **YAML**, **JSON** and more).
 Guides for each are found in the [main page](../../), but it is important to note that the developer **should not
 import the whole YAGL project just to access one module**;
 meaning that if only the `wrappers` module is needed, it is advised to check the relative documentation found in
-[https://github.com/Fulminazzo/YAGL/tree/main/wrappers](https://github.com/Fulminazzo/YAGL/tree/main/wrappers).
-There are pages for both [`item`](https://github.com/Fulminazzo/YAGL/tree/main/item) and 
-[`gui`](https://github.com/Fulminazzo/YAGL/tree/main/gui) as well.
+[`wrappers`](../tree/main/wrappers).
+There are pages for both [`item`](../tree/main/item) and 
+[`gui`](../tree/main/gui) as well.
 
 **NOTE**: if the project is a **Bukkit plugin**, it should be noted that **importing the library will not be enough**.
 Because of how **Spigot** works, **two plugins cannot load the same classes** (if they can, issues may arise later).
