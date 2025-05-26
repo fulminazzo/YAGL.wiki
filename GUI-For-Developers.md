@@ -13,19 +13,23 @@ and use `GUIYAGLParser#addAllParsers()` **JUST ONCE** before starting any IO ope
 (it also includes calls to `WrappersYAGLParser#addAllParsers()` and `ItemYAGLParser#addAllParsers()` so you are not required to specify that).
 
 To actually open the **GUI** in **Minecraft Bukkit**, the [bukkit module](../tree/main/gui/bukkit) will need to be imported.
-The most important class introduced by this submodule is [GUIAdapter](../tree/main/gui/bukkit/src/main/java/it/fulminazzo/yagl/GUIAdapter.java),
-which provides various **conversion methods** from **YAGL** to **Bukkit**.
-
-It is important to note that the target of methods like `openGUI` is not **Player**, but rather
-[Viewer](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/viewers/Viewer.java).
+Then, it is possible to use the `GUI#openGUI(Viewer)` method which requires a viewer.
 
 The **Viewer** is a **wrapper class for the actual player**, 
 that is necessary to **YAGL** for implementing most of its features, like
 **permission checking**, **forced command execution**, **play of sounds** and more.
 
 To obtain an instance, a
-[BukkitViewer](../tree/main/gui/bukkit/src/main/java/it/fulminazzo/yagl/viewers/BukkitViewer.java)
-is provided with the `newViewer(HumanEntity)` function.
+[Viewer](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/viewers/Viewer.java)
+is provided with the `GUIManager#getViewer(HumanEntity)` function.
+
+```java
+Player player; // obtain player logic
+GUI gui; // obtain gui logic
+
+Viewer viewer = GUIManager.getViewer(player);
+gui.open(viewer);
+```
 
 <br/>
 <br/>
