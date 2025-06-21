@@ -2,7 +2,7 @@
 
 ## What is YAGL?
 
-**Yet Another GUI Library** (**YAGL**) is a **Minecraft Java library** created with 
+**Yet Another GUI Library** (**YAGL**) is a **Minecraft Java library** created with
 **multi-platform support** and **retro-compatibility** in mind.
 
 It gives both the **developer** and the **server admin** endless possibilities,
@@ -22,13 +22,13 @@ for everybody.
 
   What `wrappers` does is **fix the problem to the base**:
   instead of using **Minecraft versions related objects**, the **developers** will use
-  **YAGL internal objects**. 
+  **YAGL internal objects**.
   This way, the only wait will be for **YAGL** to **update for the latest version**.
   The **developer** will only need to **modify its reference to the newly released YAGL** without
   **editing or checking code** on his project, thus greatly accelerating the update process of its works.
 
-  `wrappers` also adds the possibility to create projects **working automatically** from **Minecraft 1.8** and **above**,
-  therefore adding **retro-compatibility** for any creation.
+  `wrappers` also adds the possibility to create projects **working automatically** from **Minecraft 1.8** and 
+  **above**, therefore adding **retro-compatibility** for any creation.
 
 - The second module, **dependent on the first**, offers the possibility to create **custom items** offering
   **many features** such as **name**, **lore**, **enchantments**, **custom data** and more.
@@ -38,7 +38,7 @@ for everybody.
   **easy yet complete** system.
 
 - The third and last module introduces **YAGL** main focus: **Graphical User Interfaces** (**GUI**).
-  They are essentially **custom inventories** created to **display data**, **offer actions**, 
+  They are essentially **custom inventories** created to **display data**, **offer actions**,
   **store information** and more.
 
   Since `gui` uses (and **depends on**) `item` and `wrappers`, all the previously seen features remains and are
@@ -56,33 +56,37 @@ In this Wiki there are pages for **all** the **three modules** divided by **deve
 from **data files** as **YAML**, **JSON** and more).
 
 ## How to import YAGL (for developers)
+
 **YAGL** can be imported in one of three ways: **Gradle**, **Maven** and using the **JAR** (not recommended).
 
 Guides for each are found in the [main page](../../), but it is important to note that the developer **should not
 import the whole YAGL project just to access one module**;
 meaning that if only the `wrappers` module is needed, it is advised to check the relative documentation found in
 [`wrappers`](../tree/main/wrappers).
-There are pages for both [`item`](../tree/main/item) and 
+There are pages for both [`item`](../tree/main/item) and
 [`gui`](../tree/main/gui) as well.
 
 **NOTE**: if the project is a **Bukkit plugin**, it should be noted that **importing the library will not be enough**.
 Because of how **Spigot** works, **two plugins cannot load the same classes** (if they can, issues may arise later).
 
 To avoid conflicts, the suggested solution is to **relocate YAGL classes**, so that plugins using **YAGL** will not
-conflict. 
+conflict.
 This means that, if the base package name is `it.developer.superplugin`, all **YAGL** classes
 (with base package `it.fulminazzo.yagl`) will be **moved to the base package**.
 
 This process can happen automatically if using **Maven** or **Gradle**, here are guides for that:
 
 - **Gradle**: the **shadow plugin** is required in order for this to work.
+
   ```groovy
   plugins {
       /* ... */
       id 'com.github.johnrengelman.shadow' version '{LATEST}'
   }
   ```
+
   Once imported, all that's left is to **relocate**. Just add a new **shadowJar** task with the following lines:
+
   ```groovy
   shadowJar {
       // YAGL
@@ -101,9 +105,12 @@ This process can happen automatically if using **Maven** or **Gradle**, here are
       archiveFileName = "${project.name}-${project.version}.jar"
   }
   ```
-  That's it! You can check if it worked by **opening the generated JAR file** with an **archive manager** like **WinRar**.
+
+  That's it! You can check if it worked by **opening the generated JAR file** with an **archive manager** 
+  like **WinRar**.
 
 - **Maven**: the **shadow plugin** is required in order for this to work.
+
   ```xml
   <plugins>
     <plugin>
@@ -113,8 +120,10 @@ This process can happen automatically if using **Maven** or **Gradle**, here are
     </plugin>
   </plugins>
   ```
-  Once imported, all that's left is to **relocate**. 
-  This can be done by creating a new **execution** with a specific **configuration**: 
+
+  Once imported, all that's left is to **relocate**.
+  This can be done by creating a new **execution** with a specific **configuration**:
+
   ```xml
   <plugins>
     <plugin>
@@ -157,4 +166,6 @@ This process can happen automatically if using **Maven** or **Gradle**, here are
     </plugin>
   </plugins>
   ```
-  That's it! You can check if it worked by **opening the generated JAR file** with an **archive manager** like **WinRar**.
+
+  That's it! You can check if it worked by **opening the generated JAR file** with an **archive manager**
+  like **WinRar**.
