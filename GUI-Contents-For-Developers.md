@@ -95,6 +95,13 @@ At the time of writing, there are three types available:
   ```java
   ItemGUIContent.newInstance().onClickItem(new GUIItemConsoleCommand("say Hello"));
   ```
+- [GUIItemBack](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/GUIItemBack.java),
+  will open the previously closed GUI;
+  ```java
+  ItemGUIContent.newInstance().onClickItem(new GUIItemBack());
+  // Or, short version
+  ItemGUIContent.newInstance().onClickItemBack();
+  ```
 - [GUIItemClose](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/GUIItemClose.java),
   will close the GUI;
   ```java

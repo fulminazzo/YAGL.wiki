@@ -120,6 +120,11 @@ An action can be defined with its type and its content, and there are three type
     type: GUI_ITEM_CONSOLE_COMMAND
     content: "say Hello, <player>!"
   ```
+- **GUI_ITEM_BACK**: opens the previously closed **GUI**;
+  ```yaml
+  click-action:
+    type: GUI_ITEM_BACK
+  ```
 - **GUI_ITEM_CLOSE**: closes the current GUI (the content can be not declared);
   ```yaml
   click-action:
