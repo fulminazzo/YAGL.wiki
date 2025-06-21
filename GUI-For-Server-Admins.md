@@ -111,6 +111,13 @@ gui:
 ```
 
 These are the current available types:
+- **GUI_MESSAGE** (**BI_GUI_MESSAGE** for `change-gui-action`): requires a message to be specified in the content section.
+  Sends the specified message to the player clicking the content;
+  ```yaml
+  open-gui-action:
+    type: GUI_MESSAGE
+    content: "say Hello, <player>!"
+  ```
 - **GUI_COMMAND** (**BI_GUI_COMMAND** for `change-gui-action`): requires a command to be specified in the content section.
   Forces the execution of the specified command from the **player** viewing the GUI;
   ```yaml

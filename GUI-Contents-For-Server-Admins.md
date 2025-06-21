@@ -99,12 +99,19 @@ gui:
 ### Actions
 The **action** option allows defining the behavior of the content upon interacting (clicking) with it.
 An action can be defined with its type and its content, and there are three types of actions:
+- **GUI_ITEM_MESSAGE**: requires a message to be specified in the content section.
+  Sends the specified message to the player clicking the content;
+  ```yaml
+  click-action:
+    type: GUI_ITEM_MESSAGE
+    content: "say Hello, <player>!"
+  ```
 - **GUI_ITEM_COMMAND**: requires a command to be specified in the content section.
   Forces the execution of the specified command from the player clicking the content;
   ```yaml
   click-action:
     type: GUI_ITEM_COMMAND
-    content: "say Hello me!"
+    content: "say Hello, me!"
   ```
 - **GUI_ITEM_CONSOLE_COMMAND**: requires a command to be specified in the content section.
   Forces the execution of the specified command from the console;
