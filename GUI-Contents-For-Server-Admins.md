@@ -87,6 +87,15 @@ gui:
 The **sound** option can be specified as [previously described](Wrappers-For-Server-Admins#sounds)
 and represents the sound that will be played when the user clicks on the content.
 
+```yaml
+gui:
+  contents:
+    '0':
+      - item: {}
+        click-sound: 'entity.villager.yes:10.0:1.0:neutral'
+        type: ITEM
+```
+
 ### Actions
 The **action** option allows defining the behavior of the content upon interacting (clicking) with it.
 An action can be defined with its type and its content, and there are three types of actions:
