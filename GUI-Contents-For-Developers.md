@@ -83,6 +83,11 @@ At the time of writing, there are three types available:
   // Or, short version
   ItemGUIContent.newInstance().onClickItem("say Hello");
   ```
+- [GUIItemCommand](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/GUIItemConsoleCommand.java),
+  will force the console to execute the given command;
+  ```java
+  ItemGUIContent.newInstance().onClickItem(new GUIItemConsoleCommand("say Hello"));
+  ```
 - [GUIItemClose](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/GUIItemClose.java),
   will close the GUI;
   ```java
