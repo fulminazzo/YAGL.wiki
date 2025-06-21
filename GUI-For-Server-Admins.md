@@ -110,8 +110,21 @@ gui:
     content: "say I opened the GUI!"
 ```
 
-At the moment, only the type `GUI_COMMAND` (`BI_GUI_COMMAND` for `change-gui-action`) is allowed,
-that will force the viewer to execute the specified command.
+These are the current available types:
+- **GUI_COMMAND** (**BI_GUI_COMMAND** for `change-gui-action`): requires a command to be specified in the content section.
+  Forces the execution of the specified command from the **player** viewing the GUI;
+  ```yaml
+  open-gui-action:
+    type: GUI_COMMAND
+    content: "say I opened the GUI!"
+  ```
+- **GUI_CONSOLE_COMMAND** (**BI_GUI_CONSOLE_COMMAND** for `change-gui-action`): requires a command to be specified in the content section.
+  Forces the execution of the specified command from the **console**;
+  ```yaml
+  open-gui-action:
+    type: GUI_CONSOLE_COMMAND
+    content: "say <player> opened the GUI!"
+  ```
 
 ### Types
 Now that we overlooked all the common features of the GUIs, we can focus on specific types with different uses.
