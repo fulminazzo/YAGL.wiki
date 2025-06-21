@@ -76,6 +76,13 @@ content.setClickSound(new Sound("VILLAGER_HAPPY", 10.0F, 1.0F));
 It is possible to define various **actions** upon interacting with the content, 
 in addition to the [already viewed click sound](#sound).
 At the time of writing, there are three types available:
+- [GUIItemCommand](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/GUIItemMessage.java),
+  will send the given message to the user;
+  ```java
+  ItemGUIContent.newInstance().onClickItem(new GUIItemMessage("Hello"));
+  // Or, short version
+  ItemGUIContent.newInstance().onClickItemSend("Hello");
+  ```
 - [GUIItemCommand](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/GUIItemCommand.java),
   will force the user to execute the given command;
   ```java

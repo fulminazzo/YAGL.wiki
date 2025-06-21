@@ -134,6 +134,8 @@ There are currently four supported events:
   gui.onOpenGUI((viewer, g) -> viewer.executeCommand("say Opened the GUI!"));
   // Or, less verbose
   gui.onOpenGUI("say Opened the GUI!");
+  // Or simply send the message
+  gui.onOpenGUISend("Opened the GUI!");
   ```
 - **closing the GUI**: it is triggered upon closing the **GUI**.
   It can be controlled using the `GUI#onCloseGUI` method:
@@ -144,6 +146,8 @@ There are currently four supported events:
   gui.onCloseGUI((viewer, g) -> viewer.executeCommand("say Closed the GUI!"));
   // Or, less verbose
   gui.onCloseGUI("say Closed the GUI!");
+  // Or simply send the message
+  gui.onCloseGUISend("Closed the GUI!");
   ```
 - **clicking outside the GUI**: it is triggered upon clicking outside the **GUI**.
   It can be controlled using the `GUI#onClickOutside` method:
@@ -154,6 +158,8 @@ There are currently four supported events:
   gui.onClickOutside((viewer, g) -> viewer.executeCommand("say Clicked outside the GUI!"));
   // Or, less verbose
   gui.onClickOutside("say Clicked outside the GUI!");
+  // Or simply send the message
+  gui.onClickOutsideSend("Clicked outside the GUI!");
   ```
 - **changing the GUI**: it is triggered upon closing the **GUI** because another one is being opened.
   This can happen when, clicking on a certain content, redirects to another page.
@@ -165,6 +171,8 @@ There are currently four supported events:
   gui.onChangeGUI((viewer, g1, g2) -> viewer.executeCommand("say I am changing GUIs"));
   // Or, less verbose
   gui.onChangeGUI("say I am changing GUIs");
+  // Or simply send the message
+  gui.onChangeGUISend("I am changing GUIs");
   ```
 - **clicking on a content** (check the [dedicated section](GUI-Contents-For-Developers#actions)).
 
