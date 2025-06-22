@@ -371,3 +371,28 @@ The `DataGUI#newGUI` function requires three parameters:
 When opening the **GUI**, it will **automatically fill any empty slots** with **data from the group** converted using
 the `converter` **function**,
 allowing the developer to focus on the layout of the **GUI** rather than the position of every element of it.
+
+#### SearchGUI
+
+**Search GUIs** are a special type of guis combination of [Fullscreen](#fullscreen) and [Data](#data).
+They provide an **anvil inventory** with a **rename text box** used to search and filter out the contents
+displayed in the **player inventory**.
+
+Their initialization is very similar to [DataGUI](#data), with the requirement of a **filtering function**,
+that will specify how to filter the contents based on the input:
+
+```java
+SearchGUI<Player> searchGUI = SearchGUI.newGUI(
+    27, // Size of the lower GUI
+    player -> {
+        return ItemGUIContent.newInstance("PLAYER_HEAD")
+                .setDisplayName("&e" + player.getName())
+                .onClickItem("ban " + player.getName() + " The ban hammer has spoken");
+    },
+    (player, search) -> {
+        // Display only the players whose name contain the query
+        return player.getName().toLowerCase().contains(search.toLowerCase());
+    },
+    onlinePlayers
+);
+```
