@@ -308,6 +308,17 @@ They have the same configuration as Pageable, so for the server admin these type
 ```yaml
 gui:
   type: DATA
-  pages: 4
   # ...
+```
+
+#### Search
+
+**Search GUI** is a special type of **GUI** that allows **real-time filtering** of the shown contents.
+It is the union of [Fullscreen](#fullscreen) and [Data](#data) used in combination to display data in the
+**player inventory**.
+
+```yaml
+gui:
+  type: SEARCH
+  lower-gui-size: 9
 ```
