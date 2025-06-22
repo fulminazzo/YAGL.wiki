@@ -228,13 +228,14 @@ After looking at all the different common features that **GUIs** offer, it is no
 *initialize** them.
 There are several versions of **GUIs** which are all described in the following section.
 
-| **Table of Contents**       |
-|-------------------------|
-| [Default](#default)     |
-| [Resizable](#resizable) |
-| [Type](#type)           |
-| [Pageable](#pageable)   |
-| [Data](#data)           |
+| **Table of Contents**     |
+|---------------------------|
+| [Default](#default)       |
+| [Resizable](#resizable)   |
+| [Type](#type)             |
+| [Fullscreen](#fullscreen) |
+| [Pageable](#pageable)     |
+| [Data](#data)             |
 
 #### Default
 
@@ -263,6 +264,35 @@ Check out the [glossary](Glossary) to see all the available **special GUI types*
 
 ```java
 GUI gui = GUI.newGUI(GUIType.ANVIL);
+```
+
+#### Fullscreen
+
+**Fullscreen** is a special type of **GUI** that allows displaying contents over the **player inventory**,
+giving the illusion of a **fullscreen GUI**.
+In fact, the **GUI** is made of:
+
+- one **upper GUI**, displayed above and with the type specified upon creation;
+- one **lower GUI**, shown in the **player inventory**, is a [Resizable GUI](#resizable).
+  Specifying a size will exclude some slots of the player inventory.
+  For example, using as size `27`, will occupy all the **containers slots** leaving aside the **hotbar** ones.
+
+```java
+FullscreenGUI fullscreenGUI = GUI.FullscreenGUI(
+        27, // The size of the upper GUI. Can also specify type
+        27 // The size of the lower GUI
+);
+// Resize lower GUI after creation
+fullscreenGUI.getLowerGUI().resize(36);
+
+// It is also possible to access the upperGUI,
+// however it is recommended to use methods primarily from
+// the FullscreenGUI itself.
+GUIContent content;
+// For example, to set a content, do...
+fullscreenGUI.setContent(0, content);
+// instead of...
+fullscreenGUI.getUpperGUI().setContent(0, content);
 ```
 
 #### Pageable
