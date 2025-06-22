@@ -24,7 +24,7 @@ that is necessary to **YAGL** for implementing most of its features, like
 **permission checking**, **forced command execution**, **play of sounds** and more.
 
 To obtain an instance, a
-[Viewer](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/viewers/Viewer.java)
+[Viewer](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/viewer/Viewer.java)
 is provided with the `GUIManager#getViewer(HumanEntity)` function.
 
 ```java

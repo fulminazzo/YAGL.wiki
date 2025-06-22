@@ -20,14 +20,14 @@ for everybody.
   **rewrite lines, chunks or even whole files from scratch**.
   This will then cause delays for **server admins** which will not be able to use the project until it is upgraded.
 
-  What `wrappers` does is **fix the problem to the base**:
+  What `wrapper` does is **fix the problem to the base**:
   instead of using **Minecraft versions related objects**, the **developers** will use
   **YAGL internal objects**.
   This way, the only wait will be for **YAGL** to **update for the latest version**.
   The **developer** will only need to **modify its reference to the newly released YAGL** without
   **editing or checking code** on his project, thus greatly accelerating the update process of its works.
 
-  `wrappers` also adds the possibility to create projects **working automatically** from **Minecraft 1.8** and 
+  `wrapper` also adds the possibility to create projects **working automatically** from **Minecraft 1.8** and 
   **above**, therefore adding **retro-compatibility** for any creation.
 
 - The second module, **dependent on the first**, offers the possibility to create **custom items** offering
@@ -41,7 +41,7 @@ for everybody.
   They are essentially **custom inventories** created to **display data**, **offer actions**,
   **store information** and more.
 
-  Since `gui` uses (and **depends on**) `item` and `wrappers`, all the previously seen features remains and are
+  Since `gui` uses (and **depends on**) `item` and `wrapper`, all the previously seen features remains and are
   extended to the module. This means that **creating a GUI** is a **simple process** for both **developers**
   and **admins**, but, most importantly, they can be **easily managed** throughout the life-cycle of a project.
   **YAGL** allows the two to focus only on the **aspects of interest**, taking care of the **mechanical part**
@@ -61,8 +61,8 @@ from **data files** as **YAML**, **JSON** and more).
 
 Guides for each are found in the [main page](../../), but it is important to note that the developer **should not
 import the whole YAGL project just to access one module**;
-meaning that if only the `wrappers` module is needed, it is advised to check the relative documentation found in
-[`wrappers`](../tree/main/wrappers).
+meaning that if only the `wrapper` module is needed, it is advised to check the relative documentation found in
+[`wrapper`](../tree/main/wrapper).
 There are pages for both [`item`](../tree/main/item) and
 [`gui`](../tree/main/gui) as well.
 

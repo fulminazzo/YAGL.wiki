@@ -6,12 +6,12 @@ values. [Check the glossary](Glossary)**
 
 <br/>
 
-All the objects described in this section are part of the [base module](../tree/main/wrappers/base),
+All the objects described in this section are part of the [base module](../tree/main/wrapper/base),
 which is totally independent of any platform.
 If you want to store or load data on files, you will need to import
-the [serializer module](../tree/main/wrappers/serializer)
+the [serializer module](../tree/main/wrapper/serializer)
 and use `WrappersYAGLParser#addAllParsers()` **JUST ONCE** before starting any IO operation.
-Any reference to **bukkit** requires the [bukkit module](../tree/main/wrappers/bukkit) imported.
+Any reference to **bukkit** requires the [bukkit module](../tree/main/wrapper/bukkit) imported.
 
 | **Table of Contents**         |
 |-------------------------------|
@@ -22,7 +22,7 @@ Any reference to **bukkit** requires the [bukkit module](../tree/main/wrappers/b
 
 ## Enchantment
 
-The [Enchantment](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/wrappers/Enchantment.java)
+The [Enchantment](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/wrapper/Enchantment.java)
 class allows creating a wrapper for an enchantment.
 These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
 Check the [relative server admins section](Wrappers-For-Server-Admins#enchants) to understand the default values of the
@@ -35,7 +35,7 @@ Enchantment enchantment = new Enchantment("sharpness", 3);
 ```
 
 To convert from and to Bukkit, you can use functions from
-[WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/WrappersAdapter.java):
+[WrappersAdapter](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/WrappersAdapter.java):
 
 - `enchantToWEnchant(Enchantment, int)`: allows converting a **Bukkit** enchantment and a level to a **YAGL**
   Enchantment;
@@ -44,7 +44,7 @@ To convert from and to Bukkit, you can use functions from
 
 ## PotionEffect
 
-The [PotionEffect](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/wrappers/PotionEffect.java)
+The [PotionEffect](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/wrapper/PotionEffect.java)
 class allows creating a wrapper for a potion effect.
 These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
 Check the [relative server admins section](Wrappers-For-Server-Admins#potions) to understand the default values of the
@@ -57,14 +57,14 @@ PotionEffect potionEffect = new PotionEffect("strength", 2, 2, false, true);
 ```
 
 To convert from and to Bukkit, you can use functions from
-[WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/WrappersAdapter.java):
+[WrappersAdapter](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/WrappersAdapter.java):
 
 - `potionEffectToWPotionEffect(PotionEffect)`: allows converting a **Bukkit** PotionEffect to a **YAGL** PotionEffect;
 - `wPotionEffectToPotionEffect(PotionEffect)`: allows converting a **YAGL** PotionEffect to a **Bukkit** PotionEffect;
 
 ## Sound
 
-The [Sound](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/wrappers/Sound.java)
+The [Sound](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/wrapper/Sound.java)
 class allows creating a wrapper for a sound.
 These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
 Check the [relative server admins section](Wrappers-For-Server-Admins#sounds) to understand the default values of the
@@ -78,7 +78,7 @@ Sound sound = new Sound("entity_cat_ambient", 1.0f, 2.0f, "ambient");
 
 You cannot directly convert a **YAGL** Sound to Bukkit, but you can play it for players.
 To do so, you can use functions from
-[WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/WrappersAdapter.java):
+[WrappersAdapter](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/WrappersAdapter.java):
 
 - `playSound(Player, Location, Sound)`: plays the specified sound for the player at the given location;
 - `playCustomSound(Player, Location, Sound)`: contrary to its normal variant, this function allows playing a sound for
@@ -87,16 +87,16 @@ To do so, you can use functions from
 
 ## Particle
 
-[Particles](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/Particle.java)
+[Particles](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/Particle.java)
 cannot be directly created, but instead they can be chosen from
-[ParticleType](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/ParticleType.java)
+[ParticleType](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/ParticleType.java)
 (**Minecraft 1.13+**).
 To create one, a `ParticleType#createParticle()` method is provided.
 
 **WARNING**: for **older versions** of Minecraft, check out the [effects section](#effect).
 
 There are many functions to convert **YAGL** Particle to **Bukkit** in
-[WrappersAdapter](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/WrappersAdapter.java):
+[WrappersAdapter](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/WrappersAdapter.java):
 
 - `wParticleToParticle(Particle)`: converts the given **YAGL** particle to a tuple containing the corresponding **Bukkit
   ** particle and its particle option (if specified, see below for more);
@@ -116,15 +116,15 @@ There are many functions to convert **YAGL** Particle to **Bukkit** in
 The majority of the types will not allow an option to be passed to the `ParticleType#createParticle(ParticleOption)`
 method.
 However, some can have optional parameters passed that will change their default behaviour.
-To do so, a [ParticleOption](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/ParticleOption.java)
+To do so, a [ParticleOption](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/ParticleOption.java)
 class is provided with many implementations.
 
 Here is a full list of particles allowing options with examples:
 
 - `REDSTONE`, requires
-  a [DustParticleOption](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/DustParticleOption.java)
+  a [DustParticleOption](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/DustParticleOption.java)
   with two parameters:
-    - the [Color](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/Color.java) of the particle, either with
+    - the [Color](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/Color.java) of the particle, either with
       `Color#fromARGB(String)` or by one of the default values:
       _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_,
       _FUCHSIA_, _PURPLE_, _ORANGE_;
@@ -135,7 +135,7 @@ Particle particle = ParticleType.REDSTONE.createParticle(new DustParticleOption(
 ```
 
 - `ITEM_CRACK`, requires
-  a [ItemParticleOption](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/ItemParticleOptiom.java)
+  a [ItemParticleOption](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/ItemParticleOptiom.java)
   with an **Item** from the [item](/Item-For-Server-Admins) module to be passed.
   For more specific documentation, check [the official documentation](/Item-For-Server-Admins).
 
@@ -144,7 +144,7 @@ Particle particle = ParticleType.ITEM_CRACK.create(new ItemParticleOption(item))
 ```
 
 - `BLOCK_CRACK`, requires
-  a [BlockDataOption](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/BlockDataOption.java),
+  a [BlockDataOption](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/BlockDataOption.java),
   specifying either the material and the nbt, or both in the format `<material>[<nbt>]`:
 
 ```java
@@ -152,7 +152,7 @@ Particle particle = ParticleType.BLOCK_CRACK.createParticle(new BlockDataOption(
 ```
 
 - `BLOCK_DUST`, requires
-  a [BlockDataOption](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/BlockDataOption.java),
+  a [BlockDataOption](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/BlockDataOption.java),
   specifying either the material and the nbt, or both in the format `<material>[<nbt>]`:
 
 ```java
@@ -160,7 +160,7 @@ Particle particle = ParticleType.BLOCK_DUST.createParticle(new BlockDataOption("
 ```
 
 - `FALLING_DUST`, requires
-  a [BlockDataOption](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/BlockDataOption.java),
+  a [BlockDataOption](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/BlockDataOption.java),
   specifying either the material and the nbt, or both in the format `<material>[<nbt>]`:
 
 ```java
@@ -168,13 +168,13 @@ Particle particle = ParticleType.FALLING_DUST.createParticle(new BlockDataOption
 ```
 
 - `DUST_COLOR_TRANSITION`, requires
-  a [DustTransitionParticleOption](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/DustTransitionParticleOption.java)
+  a [DustTransitionParticleOption](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/DustTransitionParticleOption.java)
   with two parameters:
-    - the starting [Color](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/Color.java) of the particle,
+    - the starting [Color](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/Color.java) of the particle,
       either with `Color#fromARGB(String)` or by one of the default values:
       _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_,
       _FUCHSIA_, _PURPLE_, _ORANGE_;
-    - the ending [Color](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/Color.java);
+    - the ending [Color](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/Color.java);
     - the size of the particle as a float.
 
 ```java
@@ -182,7 +182,7 @@ Particle particle = ParticleType.DUST_COLOR_TRANSITION.createParticle(new DustTr
 ```
 
 - `SCULK_CHARGE`, requires
-  a [PrimitiveParticleOption](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/PrimitiveParticleOption.java)
+  a [PrimitiveParticleOption](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/PrimitiveParticleOption.java)
   with a float as argument:
 
 ```java
@@ -190,7 +190,7 @@ Particle particle = ParticleType.SCULK_CHARGE.createParticle(new PrimitivePartic
 ```
 
 - `SHRIEK`, requires
-  a [PrimitiveParticleOption](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/PrimitiveParticleOption.java)
+  a [PrimitiveParticleOption](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/PrimitiveParticleOption.java)
   with an integer as argument:
 
 ```java
@@ -199,7 +199,7 @@ Particle particle = ParticleType.SHRIEK.createParticle(new PrimitiveParticleOpti
 
 - `VIBRATION`, requires a [Vibration](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Vibration.html) object.
   There is no
-  official [ParticleOption](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/ParticleOption.java)
+  official [ParticleOption](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/ParticleOption.java)
   nor parser for this particle.
   This decision was taken because of the little use case that this particle has, but in the future this might change.
 
@@ -215,7 +215,7 @@ In older versions of Minecraft, **particles** were handled differently, and they
 Although some **effects** remained during the course of the years, many were dropped in favor of **particles**.
 
 The class from which they can be created
-is [LegacyParticleType](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/LegacyParticleType.java)
+is [LegacyParticleType](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/LegacyParticleType.java)
 which, despite its name, it contains effects present in both Minecraft _1.8_ and _1.20+_.
 
 Similarly to its [Particle](#particle) counterpart, to create one, a `LegacyParticleType#createParticle()` method is
@@ -240,8 +240,8 @@ Particle particle = ParticleType.SMOKE.createParticle(new PrimitiveParticleOptio
 ```
 
 - `POTION_BREAK`, requires
-  a [PotionParticleOption](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/PotionParticleOption.java)
-  with a [Potion](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/wrappers/Potion.java) passed.
+  a [PotionParticleOption](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/PotionParticleOption.java)
+  with a [Potion](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/wrapper/Potion.java) passed.
   These will **NOT** be checked, so any invalid name can be specified (and should be treated with caution).
 
 ```java
@@ -261,7 +261,7 @@ Particle particle = ParticleType.ITEM_BREAK.createParticle(new PrimitiveParticle
 ```
 
 - `TILE_BREAK`, requires
-  a [MaterialDataOption](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/MaterialDataOption.java),
+  a [MaterialDataOption](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/MaterialDataOption.java),
   specifying either the material and its data in byte, or both in the format `<material>[<data>]`.
   **WARNING**: this option is deprecated for Minecraft _1.13+_.
 
@@ -270,7 +270,7 @@ Particle particle = ParticleType.TILE_BREAK.createParticle(new MaterialDataOptio
 ```
 
 - `TILE_DUST`, requires
-  a [MaterialDataOption](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/MaterialDataOption.java),
+  a [MaterialDataOption](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/MaterialDataOption.java),
   specifying either the material and its data in byte, or both in the format `<material>[<data>]`
   **WARNING**: this option is deprecated for Minecraft _1.13+_.
 
@@ -297,8 +297,8 @@ Particle particle = ParticleType.ELECTRIC_SPARK.createParticle(new PrimitivePart
 ```
 
 - `INSTANT_POTION_BREAK`, requires
-  a [ColorParticleOption](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/ColorParticleOption.java)
-  with a [Color](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/Color.java), either with
+  a [ColorParticleOption](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/ColorParticleOption.java)
+  with a [Color](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/Color.java), either with
   `Color#fromARGB(String)` or by one of the default values:
   _WHITE_, _SILVER_, _GRAY_, _BLACK_, _RED_, _MAROON_, _YELLOW_, _OLIVE_, _GREEN_, _AQUA_, _TEAL_, _BLUE_, _NAVY_,
   _FUCHSIA_, _PURPLE_, _ORANGE_.

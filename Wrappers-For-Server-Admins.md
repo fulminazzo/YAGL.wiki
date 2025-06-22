@@ -6,11 +6,11 @@ values. [Check the glossary](Glossary)**
 
 <br/>
 
-The [wrappers module](../tree/main/wrappers) is a general subproject for holding multiple **Minecraft objects**.
+The [wrapper module](../tree/main/wrapper) is a general subproject for holding multiple **Minecraft objects**.
 Its main focus is to provide an **easy solution** for both **server admins** and **developers** to **store** and
 **load** Minecraft specific **data from any platform**.
 
-On this page we go over all the available wrappers and their usages.
+On this page we go over all the available wrapper and their usages.
 
 | **Table of Contents**   |
 |-------------------------|
@@ -78,7 +78,7 @@ categorized-sound: "villager_happy:1.0:2.0:hostiles"
 **Particles** can be specified simply by their **name**.
 
 You can find a **full list**
-[here](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/ParticleType.java).
+[here](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/ParticleType.java).
 
 ```yaml
 simple-particle:
@@ -190,7 +190,7 @@ In older versions of Minecraft, **particles** were handled differently, and they
 Although some **effects** remained during the course of the years, many were dropped in favor of **particles**.
 Luckily, their configuration methods are unchanged: both `type` and `option` are still valid (and required) fields.
 1
-[Here](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/LegacyParticleType.java)
+[Here](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/LegacyParticleType.java)
 you will find a **full list** of supported effects, with a clear separation between _1.13-_ and _1.20+_ specific
 effects.
 

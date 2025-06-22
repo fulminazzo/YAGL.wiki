@@ -12,7 +12,7 @@ The goal of this page is to teach the developer how they can create, manage inte
 with these objects.
 
 At the moment, only one implementation is present:
-[ItemGUIContent](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/contents/ItemGUIContent.java).
+[ItemGUIContent](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/content/ItemGUIContent.java).
 Since this class inherits from [Item](Item-For-Developers#items), its creation is very similar to one of them,
 thanks to the method chaining system:
 
@@ -46,7 +46,7 @@ to be **hidden** or **replaced** for users who do not meet some conditions.
 This can be done with the `GUIContent#setViewRequirements(RequirementChecker)` method in two ways:
 
 - using 
-  [PermissionRequirement](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/contents/requirements/PermissionRequirement.java):
+  [PermissionRequirement](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/content/requirement/PermissionRequirement.java):
   a special type of requirement that will check if the viewer has the specified **Minecraft permission**;
 
   ```java
@@ -56,7 +56,7 @@ This can be done with the `GUIContent#setViewRequirements(RequirementChecker)` m
   ```
 
 - using 
-  [RequirementChecker](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/contents/requirements/RequirementChecker.java),
+  [RequirementChecker](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/content/requirement/RequirementChecker.java),
   a general functional interface that accepts a lambda function with the viewer as the parameter and requires a boolean to
   be returned.
 
@@ -80,8 +80,8 @@ content.setPriority(10);
 
 As the name of the method suggests, the developer can define a **sound** that will be played upon interacting
 (clicking) the **content**.
-The sound has to be of type [Sound](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/wrappers/Sound.java)
-from the [wrappers](Wrappers-For-Developers) module.
+The sound has to be of type [Sound](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/wrapper/Sound.java)
+from the [wrapper](Wrappers-For-Developers) module.
 
 ```java
 GUIContent content = ItemGUIContent.newInstance();
@@ -95,7 +95,7 @@ It is possible to define various **actions** upon interacting with the content,
 in addition to the [already viewed click sound](#sound).
 At the time of writing, there are three types available:
 
-- [GUIItemMessage](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/commands/GUIItemMessage.java),
+- [GUIItemMessage](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/action/command/GUIItemMessage.java),
   will send the given message to the user;
 
   ```java
@@ -104,7 +104,7 @@ At the time of writing, there are three types available:
   ItemGUIContent.newInstance().onClickItemSend("Hello");
   ```
 
-- [GUIItemCommand](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/commands/GUIItemCommand.java),
+- [GUIItemCommand](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/action/command/GUIItemCommand.java),
   will force the user to execute the given command;
 
   ```java
@@ -113,14 +113,14 @@ At the time of writing, there are three types available:
   ItemGUIContent.newInstance().onClickItem("say Hello");
   ```
 
-- [GUIItemConsoleCommand](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/commands/GUIItemConsoleCommand.java),
+- [GUIItemConsoleCommand](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/action/command/GUIItemConsoleCommand.java),
   will force the console to execute the given command;
 
   ```java
   ItemGUIContent.newInstance().onClickItem(new GUIItemConsoleCommand("say Hello"));
   ```
 
-- [GUIItemBack](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/GUIItemBack.java),
+- [GUIItemBack](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/action/GUIItemBack.java),
   will open the previously closed GUI;
 
   ```java
@@ -129,7 +129,7 @@ At the time of writing, there are three types available:
   ItemGUIContent.newInstance().onClickItemBack();
   ```
 
-- [GUIItemClose](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/GUIItemClose.java),
+- [GUIItemClose](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/action/GUIItemClose.java),
   will close the GUI;
 
   ```java
@@ -138,7 +138,7 @@ At the time of writing, there are three types available:
   ItemGUIContent.newInstance().onClickItemClose();
   ```
 
-- [GUIItemAction](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/actions/GUIItemAction.java),
+- [GUIItemAction](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/action/GUIItemAction.java),
   a general functional interface that accepts a lambda function with the viewer,
   the gui and the content itself as the parameters.
 

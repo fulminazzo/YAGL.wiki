@@ -67,7 +67,7 @@ Here are a few notes for the fields:
 - `display-name` and `lore`: on versions higher than **Minecraft 1.16**, [HEX colors](https://g.co/kgs/vaHQ1re) can be
   used;
 - `enchantments`: these can be specified using the format described in
-  the [relative wrappers section](Wrappers-For-Server-Admins#enchants);
+  the [relative wrapper section](Wrappers-For-Server-Admins#enchants);
 
 ## Item recipes
 

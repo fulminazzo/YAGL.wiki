@@ -23,15 +23,15 @@ The following is a table with all the available **variables** and their **contex
 | `<previous_page>`       | The number of the previous page                                     | [Pageable](GUI-For-Server-Admins#pageable) and [Data](GUI-For-Server-Admins#data) GUIs and [contents](GUI-Contents-For-Server-Admins)  |
 | `<next_page>`           | The number of the next page                                         | [Pageable](GUI-For-Server-Admins#pageable) and [Data](GUI-For-Server-Admins#data) GUIs and [contents](GUI-Contents-For-Server-Admins)  |
 
-### [Particles](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/particles/ParticleType.java)
+### [Particles](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/particle/ParticleType.java)
 
-### [Colors](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/Color.java)
+### [Colors](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/Color.java)
 
-### [Item fields](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/items/fields/ItemField.java)
+### [Item fields](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/item/field/ItemField.java)
 
-### [Item flags](../tree/main/wrappers/base/src/main/java/it/fulminazzo/yagl/items/fields/ItemFlag.java)
+### [Item flags](../tree/main/wrapper/base/src/main/java/it/fulminazzo/yagl/item/field/ItemFlag.java)
 
-### [Special GUI types](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/guis/GUIType.java)
+### [Special GUI types](../tree/main/gui/base/src/main/java/it/fulminazzo/yagl/gui/GUIType.java)
 
 Note that some of these will not available in all Minecraft versions.
 
