@@ -194,6 +194,30 @@ gui:
   type: TYPE
 ```
 
+#### Fullscreen
+
+This special type of GUI allows displaying contents in the **player inventory**,
+giving the illusion of a **fullscreen** menu.
+It does so by creating **two distinct** guis: 
+the first, called **upper gui**, represents the gui on itself;
+the second, called **lower gui**, is the player inventory modified with contents.
+
+It is possible to specify a size both for the **upper gui** (you can also use [types](#type)) and
+the **lower gui**, which size represents how many slots of the player inventory should be taken.
+For example, specifying a size of `27` will display contents only in the player inventory **storage**,
+leaving the **hotbar** aside.
+
+```yaml
+gui:
+  type: FULLSCREEN
+  contents: {} # The common contents
+  movable-slots: [] # The common movable slots
+  variables: {}
+  size: 5 # The size of the upper gui
+  upper-gui-type: DEFAULT # The type of the upper gui
+  lower-gui-size: 9 # The size of the lower gui
+```
+
 #### Pageable
 
 This is a special type of GUI that allows to create **links among many interfaces**.
