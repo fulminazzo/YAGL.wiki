@@ -67,7 +67,27 @@ Here are a few notes for the fields:
 - `display-name` and `lore`: on versions higher than **Minecraft 1.16**, [HEX colors](https://g.co/kgs/vaHQ1re) can be
   used;
 - `enchantments`: these can be specified using the format described in
-  the [relative wrapper section](Wrappers-For-Server-Admins#enchants);
+  the [relative wrapper section](Wrappers-For-Server-Admins#enchants).
+
+### Potions
+
+Starting from **YAGL 5.1**, it is now possible to add potions to the items, 
+to create customized **potions** and **arrows**.
+
+To use this feature, the [potions from the wrapper module](Wrappers-For-Server-Admins#potions)
+must be used:
+
+```yaml
+item:
+  material: potion
+  display-name: '&6Cool potion'
+  lore:
+  - '&eDrink this to feel like'
+  - '&ea super hero!'
+  potion-effects:
+  - speed:20.0:1:true:true
+  - strength:10.0:2:true:true
+```
 
 ## Item recipes
 
