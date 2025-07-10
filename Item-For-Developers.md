@@ -91,6 +91,24 @@ The following is a list of the **remarkable ones** with their usages:
   i1.isSimilar(i2, ItemField.ENCHANTMENTS); // true, enchantments are ignored
   ```
 
+#### Potions
+
+Starting from **YAGL 5.1**, it is now possible to add potions to the items,
+to create customized **potions** and **arrows**.
+
+To use this feature, the [potions from the wrapper module](Wrappers-For-Developers#potioneffect)
+must be used:
+
+```java
+Item item = Item.newItem("potion")
+    .setDisplayName("&6Cool potion")
+    .setLore("&eDrink this to feel like", "&ea super hero!")
+    .setPotionEffects(
+            new PotionEffect("strength", 10, 2),
+            new PotionEffect("speed", 20, 1)
+    );
+```
+
 #### BukkitItem
 
 When using the [item-bukkit module](../tree/main/item/bukkit), the developer will be able to convert the item
