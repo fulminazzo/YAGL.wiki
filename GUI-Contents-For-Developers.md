@@ -143,7 +143,7 @@ At the time of writing, there are three types available:
   the gui and the content itself as the parameters.
 
   ```java
-  ItemGUIContent.newInstance().onClickItem((v, g, c) -> v.sendMessage("You clicked me!"));
+  ItemGUIContent.newInstance().onClickItem(e -> e.getViewer().sendMessage("You clicked me!"));
   // Or, for commands only
   ItemGUIContent.newInstance().onClickItem("say I clicked on a content!");
   ```
